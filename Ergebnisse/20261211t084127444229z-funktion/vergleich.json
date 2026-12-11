@@ -1,0 +1,894 @@
+{
+  "lauf": "20261211t084127444229z-funktion",
+  "umfang": "funktion",
+  "backend": "wsl2",
+  "eingabe_im_container": "/versuch/eingaben-funktion",
+  "rohbytes": 37775650,
+  "staging_s": 5.513881399994716,
+  "aufbau": [
+    {
+      "variant": "duck1",
+      "host": "ade-worker3",
+      "input_raw_B": 37775650,
+      "in_engine_s": 0.17686596300001156,
+      "map_s": 0.13457726799998682,
+      "score_s": 0.042288695000024745,
+      "envelopes": 5140,
+      "headers": 5140,
+      "unsupported_headers": 0,
+      "rows_read": 70422,
+      "with_plan": 70422,
+      "partial_stop_keys": 33288,
+      "native_cpu_s": 0.082825,
+      "hosts": [
+        "ade-worker3"
+      ],
+      "telemetry": {},
+      "profile_rows": 802,
+      "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "wall_s": 0.5301274999947054,
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "gateway",
+            "rolle": "steuerung",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker3",
+            "rolle": "duckdb",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker3",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ]
+      },
+      "ordner_im_container": "/versuch/eingaben-funktion/runs/20261211t084127444229z-funktion/20261211t084127444229z-funktion-duck1-788a1621"
+    },
+    {
+      "variant": "spark1",
+      "host": "ade-gateway",
+      "input_raw_B": 37775650,
+      "in_engine_s": 6.632208222000031,
+      "map_s": 1.5605563770000117,
+      "score_s": 5.071651845000019,
+      "envelopes": 5140,
+      "headers": 5140,
+      "unsupported_headers": 0,
+      "rows_read": 70422,
+      "with_plan": 70422,
+      "partial_stop_keys": 33288,
+      "native_cpu_s": 0.109371,
+      "hosts": [
+        "ade-worker3"
+      ],
+      "telemetry": {
+        "tasks": 14,
+        "shuffle_read_B": 1364385,
+        "shuffle_write_B": 1364385,
+        "disk_spill_B": 0,
+        "memory_spill_B": 0
+      },
+      "profile_rows": 802,
+      "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "wall_s": 14.117299200006528,
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "gateway",
+            "rolle": "gateway",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker3",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker3",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ],
+        "spark_worker": [
+          {
+            "host": "192.168.248.8",
+            "cores": 2,
+            "memory_mib": 1536
+          }
+        ]
+      },
+      "ordner_im_container": "/versuch/eingaben-funktion/runs/20261211t084127444229z-funktion/20261211t084127444229z-funktion-spark1-32a026ad"
+    },
+    {
+      "variant": "duck3",
+      "host": "ade-gateway",
+      "input_raw_B": 37775650,
+      "in_engine_s": 0.04333724200000688,
+      "map_s": 0.0,
+      "score_s": 0.04333724200000688,
+      "telemetry": {},
+      "profile_rows": 802,
+      "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "rows_read": 70422,
+      "with_plan": 70422,
+      "headers": 5140,
+      "unsupported_headers": 0,
+      "envelopes": 5140,
+      "partial_stop_keys": 33288,
+      "native_cpu_s": 0.13071,
+      "hosts": [
+        "ade-worker1",
+        "ade-worker2",
+        "ade-worker3"
+      ],
+      "maps": [
+        {
+          "variant": "duck3-map",
+          "host": "ade-worker1",
+          "input_raw_B": 37775650,
+          "in_engine_s": 0.11627491300004067,
+          "map_s": 0.09031826900002216,
+          "score_s": 0.025956644000018514,
+          "envelopes": 1957,
+          "headers": 1957,
+          "unsupported_headers": 0,
+          "rows_read": 22597,
+          "with_plan": 22597,
+          "partial_stop_keys": 8769,
+          "native_cpu_s": 0.038865,
+          "hosts": [
+            "ade-worker1"
+          ],
+          "telemetry": {}
+        },
+        {
+          "variant": "duck3-map",
+          "host": "ade-worker2",
+          "input_raw_B": 37775650,
+          "in_engine_s": 0.12369836199997053,
+          "map_s": 0.09713500499998418,
+          "score_s": 0.026563356999986354,
+          "envelopes": 1789,
+          "headers": 1789,
+          "unsupported_headers": 0,
+          "rows_read": 23234,
+          "with_plan": 23234,
+          "partial_stop_keys": 11080,
+          "native_cpu_s": 0.048013,
+          "hosts": [
+            "ade-worker2"
+          ],
+          "telemetry": {}
+        },
+        {
+          "variant": "duck3-map",
+          "host": "ade-worker3",
+          "input_raw_B": 37775650,
+          "in_engine_s": 0.12060499400001845,
+          "map_s": 0.0920836160000249,
+          "score_s": 0.028521377999993547,
+          "envelopes": 1394,
+          "headers": 1394,
+          "unsupported_headers": 0,
+          "rows_read": 24591,
+          "with_plan": 24591,
+          "partial_stop_keys": 13439,
+          "native_cpu_s": 0.043831999999999996,
+          "hosts": [
+            "ade-worker3"
+          ],
+          "telemetry": {}
+        }
+      ],
+      "wall_s": 1.001524299994344,
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "gateway",
+            "rolle": "steuerung",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker1",
+            "rolle": "duckdb",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker1",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker2",
+            "rolle": "duckdb",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker2",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker3",
+            "rolle": "duckdb",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker3",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ]
+      },
+      "ordner_im_container": "/versuch/eingaben-funktion/runs/20261211t084127444229z-funktion/20261211t084127444229z-funktion-duck3-6372767f"
+    },
+    {
+      "variant": "spark3",
+      "host": "ade-gateway",
+      "input_raw_B": 37775650,
+      "in_engine_s": 8.094500237000034,
+      "map_s": 1.7747099190000313,
+      "score_s": 6.319790318000003,
+      "envelopes": 5140,
+      "headers": 5140,
+      "unsupported_headers": 0,
+      "rows_read": 70422,
+      "with_plan": 70422,
+      "partial_stop_keys": 33288,
+      "native_cpu_s": 0.14957399999999998,
+      "hosts": [
+        "ade-worker1",
+        "ade-worker2",
+        "ade-worker3"
+      ],
+      "telemetry": {
+        "tasks": 17,
+        "shuffle_read_B": 1569499,
+        "shuffle_write_B": 1569499,
+        "disk_spill_B": 0,
+        "memory_spill_B": 0
+      },
+      "profile_rows": 802,
+      "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "wall_s": 15.874168599999393,
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "gateway",
+            "rolle": "gateway",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker1",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker1",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker2",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker2",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker3",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker3",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ],
+        "spark_worker": [
+          {
+            "host": "192.168.248.6",
+            "cores": 2,
+            "memory_mib": 1536
+          },
+          {
+            "host": "192.168.248.7",
+            "cores": 2,
+            "memory_mib": 1536
+          },
+          {
+            "host": "192.168.248.8",
+            "cores": 2,
+            "memory_mib": 1536
+          }
+        ]
+      },
+      "ordner_im_container": "/versuch/eingaben-funktion/runs/20261211t084127444229z-funktion/20261211t084127444229z-funktion-spark3-9e3b2764"
+    }
+  ],
+  "abruf": [
+    {
+      "engine": "duckdb",
+      "release": "v2.0.1",
+      "profile_setup_s": 0.005655332999992879,
+      "rows_verified": 802,
+      "latency": {
+        "1": {
+          "queries": 32,
+          "median_ms": 1.2157655,
+          "p95_ms": 1.479501,
+          "wall_s": 0.03971373600001016,
+          "samples_ms": [
+            1.246667,
+            1.11098,
+            1.169031,
+            1.03684,
+            0.984279,
+            1.479501,
+            1.301142,
+            1.143432,
+            1.013916,
+            1.110269,
+            0.950095,
+            1.225179,
+            1.20555,
+            1.048252,
+            1.335848,
+            1.408947,
+            1.355926,
+            1.244214,
+            1.248255,
+            1.121415,
+            1.309637,
+            1.417793,
+            1.488313,
+            1.43203,
+            1.244213,
+            0.992175,
+            0.923615,
+            0.950827,
+            1.297164,
+            1.40024,
+            1.088588,
+            1.206352
+          ]
+        },
+        "8": {
+          "queries": 32,
+          "median_ms": 4.141308,
+          "p95_ms": 5.590502,
+          "wall_s": 0.017164343999979792,
+          "samples_ms": [
+            2.241479,
+            1.838268,
+            3.009597,
+            2.508826,
+            1.349963,
+            5.286743,
+            4.381002,
+            2.986975,
+            5.128989,
+            4.052803,
+            5.005549,
+            5.268093,
+            5.590502,
+            4.884635,
+            5.074129,
+            4.477776,
+            6.237924,
+            4.789167,
+            3.951952,
+            4.927531,
+            4.335114,
+            4.918154,
+            4.199056,
+            4.772346,
+            3.145165,
+            4.08356,
+            3.556968,
+            3.23774,
+            3.114474,
+            2.401302,
+            2.544625,
+            2.152886
+          ]
+        }
+      },
+      "range": [
+        "2024-07-14",
+        "2024-07-16"
+      ],
+      "key": [
+        "GVB",
+        "1",
+        "Tram"
+      ],
+      "lookup_rows": [
+        [
+          "2024-07-15",
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "2024-07-16",
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "profile_sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "gateway",
+            "rolle": "steuerung",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker3",
+            "rolle": "duckdb",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker3",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "spark",
+      "release": "4.0.1",
+      "profile_setup_s": 4.127004741999997,
+      "rows_verified": 802,
+      "latency": {
+        "1": {
+          "queries": 32,
+          "median_ms": 113.5621955,
+          "p95_ms": 183.804756,
+          "wall_s": 3.940108871999996,
+          "samples_ms": [
+            181.958908,
+            227.21288,
+            170.533614,
+            183.804756,
+            143.06299,
+            158.451066,
+            145.847752,
+            133.504559,
+            144.088717,
+            139.93751,
+            112.17089,
+            114.953501,
+            96.961605,
+            151.584967,
+            89.064636,
+            93.274084,
+            104.590788,
+            146.210338,
+            150.721913,
+            104.350772,
+            91.937766,
+            115.004108,
+            117.784276,
+            88.176309,
+            79.485584,
+            109.415911,
+            93.248222,
+            87.459015,
+            84.13217,
+            104.255765,
+            96.120395,
+            79.179633
+          ]
+        },
+        "8": {
+          "queries": 32,
+          "median_ms": 426.402303,
+          "p95_ms": 588.517402,
+          "wall_s": 1.8344451940000113,
+          "samples_ms": [
+            487.011516,
+            588.517402,
+            406.877514,
+            415.707679,
+            485.967858,
+            406.649681,
+            390.982219,
+            419.267951,
+            413.439321,
+            480.124826,
+            472.373316,
+            572.720772,
+            489.913162,
+            495.675893,
+            597.893537,
+            503.827834,
+            481.341542,
+            420.37319,
+            423.5251,
+            468.038509,
+            434.99979,
+            408.50315,
+            499.928684,
+            406.124915,
+            407.773394,
+            413.072345,
+            466.201126,
+            429.279506,
+            403.442325,
+            395.449113,
+            326.148129,
+            249.24835
+          ]
+        }
+      },
+      "cached_partitions": 1,
+      "range": [
+        "2024-07-14",
+        "2024-07-16"
+      ],
+      "key": [
+        "GVB",
+        "1",
+        "Tram"
+      ],
+      "lookup_rows": [
+        [
+          "2024-07-15",
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "2024-07-16",
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "profile_sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "gateway",
+            "rolle": "gateway",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker1",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker1",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker2",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker2",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          },
+          {
+            "dienst": "worker3",
+            "rolle": "worker",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-worker3",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ],
+        "spark_worker": [
+          {
+            "host": "192.168.248.6",
+            "cores": 2,
+            "memory_mib": 1536
+          },
+          {
+            "host": "192.168.248.7",
+            "cores": 2,
+            "memory_mib": 1536
+          },
+          {
+            "host": "192.168.248.8",
+            "cores": 2,
+            "memory_mib": 1536
+          }
+        ]
+      }
+    },
+    {
+      "engine": "cassandra",
+      "release": "5.0.9",
+      "nodes": [
+        "192.168.248.3",
+        "192.168.248.4",
+        "192.168.248.5"
+      ],
+      "rf": 2,
+      "consistency": "LOCAL_QUORUM",
+      "replicas": [
+        "192.168.248.3",
+        "192.168.248.5"
+      ],
+      "profile_setup_s": 0.5156877809999969,
+      "partitions_verified": 429,
+      "rows_verified": 802,
+      "latency": {
+        "1": {
+          "queries": 32,
+          "median_ms": 2.7175304999999996,
+          "p95_ms": 7.970586,
+          "wall_s": 0.11194185300007575,
+          "samples_ms": [
+            3.966341,
+            2.928854,
+            3.637129,
+            3.691068,
+            2.344058,
+            2.913085,
+            2.239907,
+            2.218264,
+            2.680093,
+            2.679468,
+            2.348707,
+            2.583437,
+            2.72387,
+            2.104258,
+            3.232285,
+            2.787302,
+            1.940357,
+            2.601556,
+            2.245794,
+            2.224591,
+            2.899338,
+            2.711191,
+            2.367217,
+            2.690301,
+            2.58708,
+            3.915046,
+            10.322548,
+            6.55131,
+            3.576631,
+            4.89047,
+            7.970586,
+            5.704178
+          ]
+        },
+        "8": {
+          "queries": 32,
+          "median_ms": 7.509968000000001,
+          "p95_ms": 13.596389,
+          "wall_s": 0.0348288139999795,
+          "samples_ms": [
+            5.635074,
+            11.837403,
+            13.844961,
+            13.596389,
+            12.820416,
+            12.266694,
+            7.216069,
+            9.584317,
+            7.803867,
+            5.29599,
+            3.811186,
+            4.995692,
+            9.415153,
+            9.40803,
+            12.039971,
+            10.15891,
+            9.426,
+            8.203948,
+            8.864612,
+            8.567253,
+            5.474886,
+            3.941649,
+            6.334576,
+            8.709197,
+            5.441674,
+            5.483482,
+            6.657193,
+            6.089189,
+            6.245861,
+            5.932526,
+            3.472423,
+            4.32852
+          ]
+        }
+      },
+      "range": [
+        "2024-07-14",
+        "2024-07-16"
+      ],
+      "key": [
+        "GVB",
+        "1",
+        "Tram"
+      ],
+      "lookup_rows": [
+        [
+          "2024-07-15",
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "2024-07-16",
+          38,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "profile_sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0",
+      "topologie": {
+        "aktive_container": [
+          {
+            "dienst": "cassandra1",
+            "rolle": "cassandra",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/zustand": "ade-kv8-wsl2-cassandra1-20261211t084127444229z-funktion-ed8a2316"
+            }
+          },
+          {
+            "dienst": "cassandra2",
+            "rolle": "cassandra",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/zustand": "ade-kv8-wsl2-cassandra2-20261211t084127444229z-funktion-ed8a2316"
+            }
+          },
+          {
+            "dienst": "cassandra3",
+            "rolle": "cassandra",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/zustand": "ade-kv8-wsl2-cassandra3-20261211t084127444229z-funktion-ed8a2316"
+            }
+          },
+          {
+            "dienst": "gateway",
+            "rolle": "steuerung",
+            "cpu": 2,
+            "ram_bytes": 3221225472,
+            "kernel_boot_id": "449538be-7f0e-4ed2-baa8-d11e0865604f",
+            "volumes": {
+              "/scratch": "ade-kv8-wsl2_scratch-gateway",
+              "/versuch": "ade-kv8-wsl2_arbeitsdaten"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "profil_identisch": true,
+  "abruf_abgeschlossen": true,
+  "abruf_identisch": true,
+  "profile_sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"
+}

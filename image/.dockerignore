@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!rolle.sh
+!cassandra_konfiguration.py
+!programme
+!programme/*
+!pakete
+!pakete/ubuntu-root.tar.xz
+!pakete/java.tgz
+!pakete/cassandra.tgz
+!pakete/python-runtime.tar
+**/__pycache__/
+**/*.pyc

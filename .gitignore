@@ -1,0 +1,20 @@
+# Maschinenzustand, Paketcache und private Desktop-Einstellungen
+/Docker-Datentraeger/
+/WSL-Swap/
+/image/pakete/
+/Setup/*
+!/Setup/software.json
+__pycache__/
+*.py[cod]
+*.vhd
+*.vhdx
+*.qcow2
+*.lock
+*.part
+*.writing
+*.download-*
+.env
+.env.*
+# Der abgeschlossene Referenzlauf gehört zum Versuch. Neue Läufe bleiben lokal.
+/Ergebnisse/*
+!/Ergebnisse/20261211t084127444229z-funktion/

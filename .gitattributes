@@ -1,0 +1,13 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yaml text eol=lf
+*.ps1 text eol=lf
+*.cc text eol=lf
+Dockerfile text eol=lf
+# Bytegenaue Eingaben, geprüfte Programmkopien und archivierte Messdateien.
+image/programme/** -text
+Eingaben/** -text
+Ergebnisse/** -text
+Setup/software.json -text

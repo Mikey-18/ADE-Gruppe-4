@@ -1,0 +1,106 @@
+name: ade-kv8-wsl2
+x-basis: &basis
+  image: ade-kv8:ubuntu24-wsl2-v1
+  pull_policy: never
+  init: true
+  cpus: 2.0
+  mem_limit: 3g
+  memswap_limit: 3g
+  stop_grace_period: 90s
+services:
+  gateway:
+    <<: *basis
+    hostname: ade-gateway
+    build:
+      context: ./image
+    command: ["${ADE_GATEWAY_ROLE:-steuerung}", "192.168.248.2"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.2
+    volumes:
+      - arbeitsdaten:/versuch
+      - scratch-gateway:/scratch
+  worker1:
+    <<: *basis
+    hostname: ade-worker1
+    command: ["${ADE_WORKER_ROLE:-duckdb}", "192.168.248.6"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.6
+    volumes:
+      - arbeitsdaten:/versuch
+      - scratch-worker1:/scratch
+  worker2:
+    <<: *basis
+    hostname: ade-worker2
+    command: ["${ADE_WORKER_ROLE:-duckdb}", "192.168.248.7"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.7
+    volumes:
+      - arbeitsdaten:/versuch
+      - scratch-worker2:/scratch
+  worker3:
+    <<: *basis
+    hostname: ade-worker3
+    command: ["${ADE_WORKER_ROLE:-duckdb}", "192.168.248.8"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.8
+    volumes:
+      - arbeitsdaten:/versuch
+      - scratch-worker3:/scratch
+  cassandra1:
+    <<: *basis
+    hostname: ade-cassandra1
+    profiles: [abruf]
+    ulimits:
+      nofile: 100000
+    command: ["cassandra", "192.168.248.3"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.3
+    volumes:
+      - cassandra1:/zustand
+  cassandra2:
+    <<: *basis
+    hostname: ade-cassandra2
+    profiles: [abruf]
+    ulimits:
+      nofile: 100000
+    command: ["cassandra", "192.168.248.4"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.4
+    volumes:
+      - cassandra2:/zustand
+  cassandra3:
+    <<: *basis
+    hostname: ade-cassandra3
+    profiles: [abruf]
+    ulimits:
+      nofile: 100000
+    command: ["cassandra", "192.168.248.5"]
+    networks:
+      versuchsnetz:
+        ipv4_address: 192.168.248.5
+    volumes:
+      - cassandra3:/zustand
+networks:
+  versuchsnetz:
+    internal: true
+    ipam:
+      config:
+        - subnet: 192.168.248.0/28
+volumes:
+  arbeitsdaten:
+  scratch-gateway:
+  scratch-worker1:
+  scratch-worker2:
+  scratch-worker3:
+  cassandra1:
+    name: ade-kv8-wsl2-cassandra1-${ADE_CASS_LAUF:-manuell}
+  cassandra2:
+    name: ade-kv8-wsl2-cassandra2-${ADE_CASS_LAUF:-manuell}
+  cassandra3:
+    name: ade-kv8-wsl2-cassandra3-${ADE_CASS_LAUF:-manuell}

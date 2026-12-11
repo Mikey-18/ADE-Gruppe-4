@@ -1,0 +1,23 @@
+{"variant": "spark1", "host": "ade-gateway", "input_raw_B": 37775650, "in_engine_s": 6.632208222000031, "map_s": 1.5605563770000117, "score_s": 5.071651845000019, "envelopes": 5140, "headers": 5140, "unsupported_headers": 0, "rows_read": 70422, "with_plan": 70422, "partial_stop_keys": 33288, "native_cpu_s": 0.109371, "hosts": ["ade-worker3"], "telemetry": {"tasks": 14, "shuffle_read_B": 1364385, "shuffle_write_B": 1364385, "disk_spill_B": 0, "memory_spill_B": 0}, "profile_rows": 802, "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"}
+
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/11 08:41:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 0:>                                                          (0 + 2) / 9]
+
+[Stage 0:=============>                                             (2 + 2) / 9]
+
+[Stage 0:=======================================>                   (6 + 2) / 9]
+
+                                                                                
+
+[Stage 2:>                                                          (0 + 2) / 2]
+
+[Stage 2:=============================>                             (1 + 1) / 2]
+
+[Stage 4:>                                                          (0 + 1) / 1]
+
+                                                                                

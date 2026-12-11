@@ -1,0 +1,2 @@
+{"variant": "duck1", "host": "ade-worker3", "input_raw_B": 37775650, "in_engine_s": 0.17686596300001156, "map_s": 0.13457726799998682, "score_s": 0.042288695000024745, "envelopes": 5140, "headers": 5140, "unsupported_headers": 0, "rows_read": 70422, "with_plan": 70422, "partial_stop_keys": 33288, "native_cpu_s": 0.082825, "hosts": ["ade-worker3"], "telemetry": {}, "profile_rows": 802, "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"}
+
