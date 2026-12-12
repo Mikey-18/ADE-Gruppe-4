@@ -1,0 +1,24 @@
+{
+  "engine": "duck",
+  "phase": "profil",
+  "cores": 2,
+  "mem": 3,
+  "heap": 1664,
+  "workers": 1,
+  "jobs": [
+    {
+      "key": "2024-07-20",
+      "files": [
+        "block-0001/duck/prozess/2024-07-19-teile/partday=2024-07-20/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-20-teile/partday=2024-07-20/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-21",
+      "files": [
+        "block-0001/duck/prozess/2024-07-20-teile/partday=2024-07-21/data_0.parquet"
+      ]
+    }
+  ],
+  "cluster": false
+}

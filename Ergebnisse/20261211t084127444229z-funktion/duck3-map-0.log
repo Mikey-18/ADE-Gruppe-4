@@ -1,2 +1,0 @@
-{"variant": "duck3-map", "host": "ade-worker1", "input_raw_B": 37775650, "in_engine_s": 0.11627491300004067, "map_s": 0.09031826900002216, "score_s": 0.025956644000018514, "envelopes": 1957, "headers": 1957, "unsupported_headers": 0, "rows_read": 22597, "with_plan": 22597, "partial_stop_keys": 8769, "native_cpu_s": 0.038865, "hosts": ["ade-worker1"], "telemetry": {}}
-

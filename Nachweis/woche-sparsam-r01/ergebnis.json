@@ -1,0 +1,115 @@
+{
+  "utc": "2026-12-12T10:09:56.820368+00:00",
+  "profil_gleich": true,
+  "profile_rows": 9395,
+  "sha256": "439b47b84270f4250d0599c7cadda5ad326c9fa9458deeeb8d7691e8d90c2265",
+  "zaehler": {
+    "stops": 10130513,
+    "changed": 1312,
+    "cancel": 286680,
+    "multiday": 199473,
+    "n15": 8164677,
+    "tp15": 67023,
+    "fp15": 18049,
+    "fn15": 427174,
+    "n30": 8043861,
+    "tp30": 17517,
+    "fp30": 9832,
+    "fn30": 473199
+  },
+  "daten": {
+    "updates": 350946303,
+    "raw_B": 156304429927,
+    "parquet_B": 3260303201,
+    "messages": 2775204,
+    "short": 0,
+    "used": 350946303,
+    "parquet_erzeugt_s": 1195.3674,
+    "quellpruefung_und_download_s": 3.424,
+    "davon_gecachete_tage": 5,
+    "vorbereiten_in_dieser_runde_s": 297.2608
+  },
+  "messung": {
+    "duck": {
+      "sql_s": 101.0132,
+      "teil_s": 95.8532,
+      "profil_s": 5.16,
+      "mit_start_s": 104.3204,
+      "container_cpu_s": 196.874,
+      "peak_anon_B": 1781895168,
+      "scratch_peak_B": 161218560,
+      "shuffle_write_B": null,
+      "spill_kumuliert_B": 568131584,
+      "spark_tasks": null,
+      "peak_duck_temp_B": 221249536,
+      "stand_B": 498707285,
+      "version": [
+        "2.0.1"
+      ]
+    },
+    "spark": {
+      "sql_s": 850.6311,
+      "teil_s": 806.6266,
+      "profil_s": 44.0045,
+      "mit_start_s": 864.4009,
+      "container_cpu_s": 1588.22,
+      "peak_anon_B": 2252472320,
+      "scratch_peak_B": 503598127,
+      "shuffle_write_B": 1984760532,
+      "spill_kumuliert_B": 2873033525,
+      "spark_tasks": 288,
+      "peak_duck_temp_B": null,
+      "stand_B": 414161301,
+      "version": [
+        "4.0.1"
+      ]
+    }
+  },
+  "versuch": {
+    "zeitraum": "woche",
+    "modus": "sparsam",
+    "runde": 1,
+    "budget": {
+      "cores": 2,
+      "mem": 3,
+      "heap": 1664,
+      "workers": 1
+    },
+    "scope": {
+      "von": "2024-07-14",
+      "bis": "2024-07-20",
+      "kalendertage": 7,
+      "archivtage": 7,
+      "fehlend": [],
+      "defekt": [],
+      "xz_B": 6142222292,
+      "roh_B": 156304429927
+    },
+    "code": {
+      "aufbereitung.py": "36ed01a85ac2cec965a8225db1fc7bed66465d46ab87313dd2600d06ad89e46f",
+      "bereit.py": "ce9089a761185b8ca76324a2c0f13535622533e950848df50586101b5621467b",
+      "arbeit.py": "d0c04a58848c017d38d8e7010857b09352e9d0c5f91f19334d947764332a381f",
+      "teilstand.sql": "7525d37d56757cefa6b01b5fc48531e74c4c735010afc642d7a993dd1900b533",
+      "profil.sql": "0aa30bf2223c229b4b3a923bf889239d99fa819cd499bb02f542ad60cff1559c",
+      "zeit.py": "a4f826fbe4a0c0b30b200eb4d8ffc67760b001509a17783f15ebc65cf70582c4",
+      "quellen.py": "64c07fae236902d3cff7b57f3385c1a01dac5c54d1d866fd40fa749a7335ee3f",
+      "basis.py": "ee666215c015c3c14ec8e995efbb0f42742c220af1f776c09f1b470269cfcc9f",
+      "dockerjobs.py": "44ed1eec82188b2898af56de667731daa5890317f63c7359701bb9c026de167a",
+      "start.py": "503c7dc390ea6899d14a676112a500fb8b827bb81d5a43091a8c4c20502bfbcd",
+      "inventar.json": "9e475c6e342d2db5e5e02e6e63a0cf83648a7cbbb2b0f575ac68866922b56a66",
+      "referenz.json": "e93141d7565e1cba3d90bb2ce9e46fd6022ce0e827f0fec9daa21120e8d83a95"
+    },
+    "paketgroesse": 7
+  },
+  "umgebung": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "docker": "29.10.1",
+    "vcpus": 8,
+    "ram_B": 12544794624,
+    "image": "sha256:f137e0770473c804498fc3686104e515ec849fc6cda2fe676f8c710f3df84d21",
+    "ram_start_B": 8267898880,
+    "ssd_start_B": 2166731026432,
+    "utc": "2026-12-12T09:48:49.523386+00:00"
+  },
+  "messgrenze": "SQL ohne Start. Je Block längste Summe der SQL-Zeiten eines Prozesses, inklusive Lesen und Ausgabe. Bei verteiltem Spark beziehen sich cgroup-Werte nur auf das Gateway."
+}

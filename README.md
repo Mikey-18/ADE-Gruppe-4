@@ -1,72 +1,87 @@
-# ADE Gruppe 4 · Verspätungsprognosen im niederländischen Nahverkehr
+# HKA · Advanced Data Engineering · Gruppe 4
 
-> **Archiv des Dreitagesversuchs.** Dieser Stand enthält den C++-Decoder, den Profilabruf mit Cassandra und die damaligen Messergebnisse. Für den aktuellen Parquet-Vergleich und die offenen Langzeitversuche geht es [hier zum Hauptzweig](https://github.com/Mikey-18/ADE-Gruppe-4/tree/main).
+**Wie früh war eine Abfahrtsverspätung von mindestens fünf Minuten erkennbar?** Wir prüfen niederländische KV8-Fahrplanmeldungen 15 und 30 Minuten vor der geplanten Abfahrt. DuckDB und Spark SQL berechnen dafür dasselbe Profil. Erst wenn jede Zeile übereinstimmt, vergleichen wir die Laufzeiten.
 
-Wie oft war eine Abfahrtsverspätung von mindestens fünf Minuten bereits 15 oder 30 Minuten vor Plan erkennbar? DuckDB und Spark berechnen aus archivierten KV8-Meldungen dasselbe Profil je Betriebstag, Betreiber, Linie und Verkehrsmittel. DuckDB, Spark SQL und Cassandra beantworten anschließend dieselbe Linienabfrage. Cassandra importiert das fertige Profil in einen Cluster aus drei Knoten.
+[Offene Messläufe](docs/Messplan.md) · [Einrichtung und Fehlerhilfe](docs/Start.md) · [Versuchsbericht als PDF](docs/ADE-KV8-Skalierung.pdf) · [Messwerte der Woche](Nachweis/Vergleich.md)
 
-## Architektur mit gemeinsamer Datenaufbereitung
+## Was noch zu messen ist
 
-Im [neuen Architekturplan](Architektur/ADE-KV8-Architektur.md) bereitet das Gateway jeden Archivtag einmal auf. DuckDB und Spark sollen anschließend dieselben 17 Parquet-Spalten direkt lesen und die Warnungen selbst berechnen. Die geprüfte Arbeitskopie enthält alle 151.254.522 Meldungen auf 1,40 GB. Der direkte SQL-Vergleich steht noch aus. Die folgenden Laufzeiten gelten für den bisherigen Rohtextversuch mit gemeinsamem C++-Decoder.
+Vor dem Start [offene Aufträge prüfen](https://github.com/Mikey-18/ADE-Gruppe-4/issues) und bei Bedarf [einen Messlauf übernehmen](https://github.com/Mikey-18/ADE-Gruppe-4/issues/new?template=messlauf.md). So lässt sich doppelte Arbeit auf mehreren Rechnern vermeiden.
 
-[Datenfluss als Grafik](Architektur/ADE-KV8-Datenfluss.svg) · [Bearbeitbarer Plan mit sechs Ansichten](Architektur/ADE-KV8-Architektur.html) · Die HTML-Datei lokal im Browser öffnen.
+Jede Zelle steht für **einen Vergleich beider Systeme auf demselben Rechner**. Nur die erste Woche im Modus `sparsam` ist als vollständiger Messlauf belegt. Kleine Funktionstests zählen separat.
 
-## Ergebnis vom 12. Dezember 2026
+| Archivzeitraum | Nutzbare Tage | XZ-Download¹ | `sparsam` | `gross` | `verteilt` |
+|---|---:|---:|---|---|---|
+| 14.–20. Juli 2024 | 7 / 7 | 6,14 GB | [gemessen](Nachweis/woche-sparsam-r01/ergebnis.json) | [offen](docs/Messplan.md#woche) | [offen](docs/Messplan.md#woche) |
+| 14. Juli–12. August 2024 | 30 / 30 | 24,67 GB | [offen](docs/Messplan.md#monat) | [offen](docs/Messplan.md#monat) | [offen](docs/Messplan.md#monat) |
+| Kalenderjahr 2024 | 366 / 366 | 393,47 GB | [offen](docs/Messplan.md#jahr) | [offen](docs/Messplan.md#jahr) | [offen](docs/Messplan.md#jahr) |
+| 2020–2025 | 2.142 / 2.192 | 2.366,68 GB | [offen](docs/Messplan.md#sechs) | [offen](docs/Messplan.md#sechs) | [offen](docs/Messplan.md#sechs) |
 
-Alle zwölf regulären Docker-Läufe haben aus den drei vollständigen Tagesarchiven vom 14. bis 16. Juli 2024 jeweils **151.254.522 Meldungszeilen** verarbeitet und dieselben **4.209 Profilzeilen** geliefert. Die erste Bereitstellung dauerte separat 369,02 s. Die Tabelle zeigt den Median aus drei Durchläufen je Variante bei bereits gestarteten Diensten.
+¹ Maximaler Download der Verkehrsdaten beim ersten Durchlauf. Vorhandene geprüfte Eingaben werden wiederverwendet. Im sechsjährigen Bestand fehlen 42 Tagesdateien und acht XZ-Indizes sind beschädigt.
 
-| Profil aufbauen | 1 Worker | 3 Worker | Zeitersparnis |
-| --- | ---: | ---: | ---: |
-| DuckDB 2.0.1 | 65,71 s | 49,79 s | 24,2 % |
-| Spark 4.0.1 | 141,27 s | 66,24 s | 53,1 % |
+**Empfohlener Einstieg für die Gruppe** ist eine Woche mit `gross` und `verteilt` auf demselben Rechner. Beide Varianten haben zusammen sechs Rechenkerne für die Worker. So lässt sich mit nur einem Download prüfen, ob die Aufteilung auf drei Worker Zeit spart.
 
-Beim Wechsel von einem auf drei Worker stieg das Workerbudget von 2 auf 6 vCPU und von 3 auf 9 GiB. DuckDB nutzte drei extern koordinierte Prozesse. In der [separaten Kontrolle bei gleichem Gesamtbudget](Bericht/budget.csv) brauchte ein großer DuckDB-Worker mit 6 vCPU und 9 GiB im Median **28,07 s**, die drei kleineren Worker **38,73 s**. Alle sechs Profile stimmten überein. Das Ergebnis gilt für den gemeinsamen Windows-PC mit einer SSD.
+## Erste Schritte
 
-Nach dem Ausfall eines Spark-Workers übernahm ein anderer zwei unterbrochene Aufgaben. Bei Cassandra 5.0.9 waren mit einem gestoppten Knoten und zwei Kopien 22 von 48 Linien mit `LOCAL_QUORUM` und alle 48 mit `LOCAL_ONE` abrufbar. Nach seiner Rückkehr stimmte das vollständige Profil.
+Im privaten Repository brauchen alle Mitwirkenden Lesezugriff. Auf dem Host genügt für die erste Prüfung Python ab 3.11. Die folgenden Befehle starten weder Docker noch einen Archivdownload.
 
-Von 3.620.515 Halten mit zwei auswertbaren Vorlaufzeiten waren 205.207 mindestens fünf Minuten verspätet. 15 Minuten vor Plan waren 13,06 % dieser Verspätungen erkennbar, 30 Minuten vorher 3,32 %. Das sind Werte für das untersuchte niederländische Archivfenster.
+```powershell
+git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
+cd ADE-Gruppe-4
+python ade.py pruefen
+python ade.py plan
+```
 
-[PDF mit Architektur und Ergebnissen](Bericht/ADE-KV8-Docker-WSL2-Dreitagesversuch-2026-12-12.pdf) · [Messprotokoll und Methode](Bericht/ADE-KV8-Docker-WSL2-Dreitagesversuch-2026-12-12.md) · [Einzelmessungen](Bericht/messungen.csv) · [Profilabruf](Bericht/abruf.csv) · [Prüfung](Anleitung.md#9-ergebnisse-nachlesen-und-ohne-laufende-container-prüfen)
+`pruefen` kontrolliert 9.395 archivierte Profilzeilen und führt die Offline-Tests aus. `plan` zeigt Datenmengen, lokalen Fortschritt und Speicherplatz. Die Referenz im Git bleibt getrennt von eigenen Ergebnissen.
 
-Der frühere [Funktionstest vom 11. Dezember 2026](Ergebnisse/20261211t084127444229z-funktion/vergleich.json) verarbeitete **70.422 Meldungszeilen** und lieferte **802 Profilzeilen**. In der Testabfrage für GVB-Tram 1 waren keine Halte mit Prognose und registrierter Abfahrt bewertbar. Darum prüft der neue Funktionstest zusätzlich [acht reale Warnverläufe](tests/warnfaelle.json) bis hinunter zum einzelnen Halt.
+### Rechenumgebung einmal einrichten
 
-## Auf dem Windows-PC nachbauen
+Für den Referenzaufbau werden Windows mit Docker Desktop, WSL 2 und ein x86-64-Prozessor benötigt. Docker muss Linux-Container ausführen. Für das private Laufzeitpaket einmalig `gh auth login` verwenden oder die [Browser-Variante](docs/Start.md#ohne-github-cli) wählen. Drei geprüfte Softwarepakete umfassen zusammen etwa 1,11 GB.
 
-Windows Pro, Docker Desktop mit WSL 2 und Python ab 3.11 bilden die Grundlage. Die gemeinsame WSL-VM erhält 8 vCPU und bis zu 12 GiB RAM. Der Docker-Datenträger und die WSL-Auslagerungsdatei liegen auf E:. Die Einstellungen und die einzeln startbaren Versuchsschritte stehen in der [Handanleitung](Anleitung.md).
+```powershell
+python ade.py einrichten
+python ade.py test sparsam
+```
 
-1. Das private Repository in einen neuen Projektordner klonen und PowerShell dort öffnen.
+Standardmäßig liegen eigene Daten im ignorierten Ordner `.ade`. Für eine andere SSD gleich bei der ersten Einrichtung `python ade.py einrichten --basis "D:\ADE-Daten"` verwenden. Der Buchstabe ist frei wählbar. Der Funktionstest nutzt nur die mitgelieferten kleinen Proben. Erwartet werden unter anderem **802 identische Profilzeilen aus 70.422 Meldungszeilen**.
 
-   ```powershell
-   git clone --branch kv8-dreitagesversuch-2026-12-12 https://github.com/Mikey-18/ADE-Gruppe-4.git E:\ADE-KV8\Docker-WSL2
-   Set-Location E:\ADE-KV8\Docker-WSL2
-   ```
+### Einen offenen Lauf übernehmen
 
-2. Die Eingaben und Linux-Pakete abrufen. Dafür braucht die GitHub CLI (`gh`) Zugriff auf dieses Repository. Alternativ lässt sich das Release-Asset `python-runtime.tar` über den Browser nach `image\pakete` laden. Das Setup prüft vorhandene Dateien anhand ihrer SHA-256-Prüfsummen. [Laufzeitpaket des Referenztests](https://github.com/Mikey-18/ADE-Gruppe-4/releases/tag/kv8-wsl2-pilot-2026-12-11)
+Zuerst Zeitraum und Variante in der Gruppe absprechen. `--plan` zeigt den gewählten Aufruf. Erst ohne diese Option werden die benötigten Archive abgerufen und beide Systeme nacheinander ausgeführt.
 
-   ```powershell
-   .\Team-Setup.ps1
-   ```
+```powershell
+python ade.py lauf woche gross --stunden 8 --plan
+```
 
-   Bei einer frischen Einrichtung fallen rund 3,8 GB Download an. Davon entfallen rund 2,63 GB auf die drei komprimierten Tagesarchive in `..\Daten`. Der gemessene Ablauf prüft die Originalarchive und erzeugt daraus für den Funktionstest neun kleine Ausschnitte. Zum direkten Ansehen stehen diese bereits unter [Eingaben/ausschnitt/input](Eingaben/ausschnitt/input).
+**Beispiel für den tatsächlichen Start** mit einem großen Einzelcontainer.
 
-3. Docker Desktop starten, die Umgebung prüfen und den Funktionstest durchführen.
+```powershell
+python ade.py lauf woche gross --stunden 8
+```
 
-   ```powershell
-   python .\versuch.py status
-   python .\versuch.py funktion
-   ```
+Alternativ unter Windows [Nacht.cmd](Nacht.cmd) im geklonten Ordner doppelklicken. Nach Ablauf des Zeitbudgets beendet das Programm die begonnene Einheit und pausiert am nächsten Prüfpunkt. Derselbe Befehl setzt den Lauf am nächsten Abend fort. `python ade.py status --live` zeigt den Fortschritt in einer zweiten Konsole.
 
-Jeder Lauf legt sein Protokoll unter `Ergebnisse\<Laufkennung>\vergleich.json` ab. Der Funktionstest erzeugt zwei getrennte Ordner. Der erste enthält die acht Warnfälle, der zweite den bisherigen Ausschnitt.
+[Alle elf offenen Aufrufe, Platzbedarf, Wiederholungen und Ergebnisabgabe](docs/Messplan.md)
 
-## Drei ganze Archivtage
+## Was verglichen wird
 
-`python -X utf8 -u .\versuchsreihe.py` führt drei Runden mit wechselnder Reihenfolge aus. Die vier Varianten lesen pro Runde je 67.472.439.293 Byte. Alle vier müssen dieselben 4.209 Profilzeilen erzeugen. Die fertigen Werte werden pro System für eine einzelne Linie sowie für 48 unterschiedliche Linien abgefragt. Zusätzlich prüft das Skript einen gestoppten Cassandra-Knoten und den Verlust eines Spark-Workers. Beides geschieht innerhalb des lokalen Projektclusters. Details zum Wiederanlauf stehen in [Abschnitt 7 der Anleitung](Anleitung.md#7-alle-drei-archivtage-vergleichen).
+```mermaid
+flowchart TD
+    A["KV8-Tagesarchiv · XZ"] --> B["Einmalige Aufbereitung · Python und PyArrow"]
+    B --> C["17 Spalten · Parquet mit Zstandard"]
+    C --> D["DuckDB · ein oder drei Prozesse"]
+    C --> S["Spark SQL · lokal oder drei Worker"]
+    D --> V["Identische Schlüssel und zwölf Zähler prüfen"]
+    S --> V
+    V --> R["Profil, SQL-Zeiten, Ausführungspläne und Ressourcen"]
+```
 
-Für einen einzelnen Vergleich ohne zusätzliche Rechenrunden und ohne Spark-Ausfallprobe genügt `python -X utf8 -u .\versuch.py drei-tage`. Die Cassandra-Ausfallprobe gehört in beiden Fällen zum Dreitagesversuch.
+Im ersten Wochenlauf wurden 350.946.303 Meldungszeilen auf 3,26 GB Parquet aufbereitet. Bei jeweils 2 vCPU und 3 GiB RAM benötigte DuckDB **101,01 s**, Spark SQL **850,63 s** reine SQL-Zeit einschließlich Einlesen und Ergebnisausgabe. Die gemeinsame Aufbereitung dauerte in Summe 19 min 55 s. Das ist eine einzelne Messung. Die verteilten Laufzeiten bleiben offen.
 
-Die [Zeitannahmen](Messplan/zeitannahmen-20261212.json) wurden vor der Docker-Messung anhand älterer VM-Versuche festgehalten. Sie dienen als vorläufige Orientierung.
+- [Aufbereitung](Skalierung/aufbereitung.py), [Teilstände je Fahrthalt](Skalierung/teilstand.sql) und [Zusammenführung zum Profil](Skalierung/profil.sql)
+- [Messmethode und Datenqualität](docs/Methode.md) · [LaTeX-Quelle](docs/ADE-KV8-Skalierung.tex) · [Einzelmessungen als CSV](Nachweis/woche-sparsam-r01/messungen.csv)
+- [Früherer Dreitagesversuch mit C++ und Cassandra](https://github.com/Mikey-18/ADE-Gruppe-4/tree/kv8-dreitagesversuch-2026-12-12) · Dieser Archivstand misst eine andere Verarbeitungskette.
 
-## Daten und Programmstand
+## Datenquelle
 
-Die Ausschnitte stammen aus dem *Samengesteld archief reisinformatie Nederlands Openbaar Vervoer* von Adriaan van Natijne und Simon Pellegrom. Das Archiv nennt für die Sammlung CC BY 4.0 und verweist für die ursprünglichen Verkehrsmeldungen auf die jeweiligen Quellen. Verwendet wurden KV8passtimes vom 14. bis 16. Juli 2024. Aus jedem Tagesarchiv stammen drei aufeinanderfolgende Stücke, geschnitten an Meldungsgrenzen. [Archiv und Rechtehinweise](https://trein.fwrite.org/idx.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Quell-URLs und Prüfsummen](Eingaben/archivtage.json)
-
-Das Repository enthält den [C++-Decoder](src/kv8.cc), die [Auswertungsprogramme](image/programme) und die [Container-Konfiguration](compose.yaml). Das Python-Laufzeitpaket, die Herstellerpakete und der beim Test verwendete Decoder sind im [Softwaremanifest](Ergebnisse/20261211t084127444229z-funktion/software.json) durch Prüfsummen festgelegt.
+[KV8-Tagesarchive](https://trein.fwrite.org/idx/dedup_KV8passtimes.html) aus dem [Samengesteld archief reisinformatie Nederlands Openbaar Vervoer](https://trein.fwrite.org/idx.html) von Adriaan van Natijne und Simon Pellegrom. Die Sammlung steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Das Projekt enthält ausgewählte Rohzeilen, daraus abgeleitete Testdaten und Profile sowie synthetische Grenzfälle. [Inventar und bekannte Lücken](Skalierung/inventar.json)

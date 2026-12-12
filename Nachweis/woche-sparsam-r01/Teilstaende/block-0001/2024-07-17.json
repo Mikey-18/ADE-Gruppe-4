@@ -1,0 +1,219 @@
+{
+  "input": {
+    "day": "2024-07-17",
+    "raw_B": 24683875941,
+    "parquet_B": 523118470,
+    "fields": [
+      "ArchiveDay",
+      "ArchiveReceipt",
+      "DataOwnerCode",
+      "OperationDate",
+      "LinePlanningNumber",
+      "JourneyNumber",
+      "FortifyOrderNumber",
+      "UserStopOrderNumber",
+      "UserStopCode",
+      "TargetDepartureTime",
+      "ExpectedDepartureTime",
+      "RecordedDepartureTime",
+      "TripStopStatus",
+      "TransportType",
+      "CancelledJourney",
+      "CancelledCall",
+      "PredictionInaccurate"
+    ],
+    "dates": [
+      "2024-07-17",
+      "2024-07-18"
+    ],
+    "messages": 374766,
+    "updates": 55581359,
+    "header_width": {
+      "76": 374766
+    },
+    "missing_optional_headers": {},
+    "short": 0,
+    "canonical_sha256": "d9e4785f084cc59c5b2c837e722569b14293f8f8b5d1e3cf90a2479322ad1b91",
+    "parts": [
+      {
+        "name": "2024-07-17-000.parquet",
+        "rows": 2097152,
+        "size": 19806579,
+        "sha256": "ecb8830c074dd01d57931328ce250c2c188109a06fc9516adf1f40ed9bbeb363"
+      },
+      {
+        "name": "2024-07-17-001.parquet",
+        "rows": 2097152,
+        "size": 19863247,
+        "sha256": "5826d875d6a472375a337f3c057a0c0852eb9ae1a57f7eb5c4ee2b0a97ebf361"
+      },
+      {
+        "name": "2024-07-17-002.parquet",
+        "rows": 2097152,
+        "size": 19847277,
+        "sha256": "007810646a2ce067a4c13149b3e7f1215068be792d2f3f1d7ac1a15e491e4831"
+      },
+      {
+        "name": "2024-07-17-003.parquet",
+        "rows": 2097152,
+        "size": 19881105,
+        "sha256": "9495dadb22853ffd15f9fb77641ea3d663c41ffb7ea5599b4d8afb43e094b36e"
+      },
+      {
+        "name": "2024-07-17-004.parquet",
+        "rows": 2097152,
+        "size": 19904189,
+        "sha256": "baa53168e1f353bfa6a75c2cbb424abbd167a5f0ad1eaf663510819f5d2b4419"
+      },
+      {
+        "name": "2024-07-17-005.parquet",
+        "rows": 2097152,
+        "size": 19886417,
+        "sha256": "0f8ed676213b1ae939a118f4bc66174d4fd3c8e1d1afe8be1c14d4b7b8aa1847"
+      },
+      {
+        "name": "2024-07-17-006.parquet",
+        "rows": 2097152,
+        "size": 19871274,
+        "sha256": "d08404a640dcb4b22eeb070b4614b930814422fa657855d6dd408b3a42a544c2"
+      },
+      {
+        "name": "2024-07-17-007.parquet",
+        "rows": 2097152,
+        "size": 19859444,
+        "sha256": "54ba9d96093905c952c509a7b523c12af80e5972ddebe56ceb8a5f6141f74c24"
+      },
+      {
+        "name": "2024-07-17-008.parquet",
+        "rows": 2097152,
+        "size": 19890786,
+        "sha256": "2b85e6b49b18985af59fe34b20394b06289bdddd994d5ec5a9d4bfb4ed405778"
+      },
+      {
+        "name": "2024-07-17-009.parquet",
+        "rows": 2097152,
+        "size": 19906527,
+        "sha256": "0c95aa9408ba450d04e83ff57b6a8401776feba9e39206de9fe71b30c8f1d749"
+      },
+      {
+        "name": "2024-07-17-010.parquet",
+        "rows": 2097152,
+        "size": 19889408,
+        "sha256": "e3535a75e0e4c35a8e311295935537808d37d0733b090d926889cdcf7e2689e3"
+      },
+      {
+        "name": "2024-07-17-011.parquet",
+        "rows": 2097152,
+        "size": 19915928,
+        "sha256": "0ddf14ea7d4e857546ebe65d672ab14902c3a42382ac824894d2381138830e7f"
+      },
+      {
+        "name": "2024-07-17-012.parquet",
+        "rows": 2097152,
+        "size": 19924156,
+        "sha256": "a22d997318b8d01bbb1bdc1323698300ca526f403d86a6084ebba1428f8ddb06"
+      },
+      {
+        "name": "2024-07-17-013.parquet",
+        "rows": 2097152,
+        "size": 19958273,
+        "sha256": "7180758677edf33577d672e5bb04f98249fc216eead3e525a126d2131dc02fb5"
+      },
+      {
+        "name": "2024-07-17-014.parquet",
+        "rows": 2097152,
+        "size": 19978021,
+        "sha256": "e5b1ff211c68c4f20255464e993dacf60b0ff4c63bb4611dcac475d7a043fba7"
+      },
+      {
+        "name": "2024-07-17-015.parquet",
+        "rows": 2097152,
+        "size": 20079482,
+        "sha256": "88eda21919076e152dd8b14ba7f0df8d48ce72344ec8dd564ed53dd0470ae0e8"
+      },
+      {
+        "name": "2024-07-17-016.parquet",
+        "rows": 2097152,
+        "size": 20003013,
+        "sha256": "4a6d869d8f52717ed8dc5ecdffde909a9e3b1e4a4b029f6a310037afb0378b60"
+      },
+      {
+        "name": "2024-07-17-017.parquet",
+        "rows": 2097152,
+        "size": 20007169,
+        "sha256": "066066fc52c25479f06d694c72e620f87cd123dcd474fddd19ce76dfe9437030"
+      },
+      {
+        "name": "2024-07-17-018.parquet",
+        "rows": 2097152,
+        "size": 19993680,
+        "sha256": "600deae37d1240dbdd308ea1c6059dc44e9f4cf9743f9c84eb285a70c7cecbba"
+      },
+      {
+        "name": "2024-07-17-019.parquet",
+        "rows": 2097152,
+        "size": 20013412,
+        "sha256": "65b5b520aa85b71ae39a083e8100613aef845b1bb6cde03839f45aa7f213a53b"
+      },
+      {
+        "name": "2024-07-17-020.parquet",
+        "rows": 2097152,
+        "size": 19866523,
+        "sha256": "c92471f4b774985ae1b2889436146987b16215fc0a51aaa4f95da219f72bf723"
+      },
+      {
+        "name": "2024-07-17-021.parquet",
+        "rows": 2097152,
+        "size": 19531334,
+        "sha256": "114be03035267e434918010ed7c8618eb32230e2528380e9f4305116afab49e3"
+      },
+      {
+        "name": "2024-07-17-022.parquet",
+        "rows": 2097152,
+        "size": 19254714,
+        "sha256": "75f9f0ee315eb0188e7ea8fbe8dfb6a065a107b3410b3a1a4fbe85560b9960ed"
+      },
+      {
+        "name": "2024-07-17-023.parquet",
+        "rows": 2097152,
+        "size": 19006119,
+        "sha256": "692d54cb41417df9537564d7f17bc06f2622b82cb3b4a981e3d957c95dfd0cce"
+      },
+      {
+        "name": "2024-07-17-024.parquet",
+        "rows": 2097152,
+        "size": 18955981,
+        "sha256": "da17e720349255ee47958917ae2d97c82a2744b4cdf64646d79ef5ba830b69fb"
+      },
+      {
+        "name": "2024-07-17-025.parquet",
+        "rows": 2097152,
+        "size": 18711541,
+        "sha256": "2df897fcdfbe9a60941b80deaa101404e7f5c91fb9a5e16b76471881cb3ba9db"
+      },
+      {
+        "name": "2024-07-17-026.parquet",
+        "rows": 1055407,
+        "size": 9312871,
+        "sha256": "e095030b81cf2a539be3fe33ac5bb4f9c65da8ebb59329ca3952c1f4e4de7381"
+      }
+    ],
+    "engine_s": 194.3087,
+    "parser": "36ed01a85ac2cec965a8225db1fc7bed66465d46ab87313dd2600d06ad89e46f",
+    "wall_s": 194.7645,
+    "source": {
+      "day": "2024-07-17",
+      "url": "https://trein.fwrite.org/dedup/2024-07/KV8passtimes_2024-07-17.csv.xz",
+      "xz_bytes": 1009972068,
+      "raw_bytes": 24683875941,
+      "sha256": "f3ebb37af1f69080fece6f64ba194e4dbe67daa3f2a42423eae3c23e08dbdb56",
+      "download_B": 0,
+      "fetch_s": 0.545
+    }
+  },
+  "keep": true,
+  "own_download": false,
+  "ok_hash": "4ecf73a95a9955a1421a3432524586bbb187131188ad9b854111aa864ca794ae",
+  "cached": true,
+  "tatsache_s": 0.2995
+}

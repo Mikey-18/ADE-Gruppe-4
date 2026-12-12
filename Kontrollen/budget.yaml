@@ -1,6 +1,0 @@
-# Nur für die getrennte Zusatzmessung. Der reguläre Versuch behält 2 vCPU / 3 GiB.
-services:
-  worker3:
-    cpus: 6.0
-    mem_limit: 9g
-    memswap_limit: 9g

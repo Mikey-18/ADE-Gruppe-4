@@ -1,0 +1,201 @@
+{
+  "input": {
+    "day": "2024-07-19",
+    "raw_B": 22136384078,
+    "parquet_B": 463885866,
+    "fields": [
+      "ArchiveDay",
+      "ArchiveReceipt",
+      "DataOwnerCode",
+      "OperationDate",
+      "LinePlanningNumber",
+      "JourneyNumber",
+      "FortifyOrderNumber",
+      "UserStopOrderNumber",
+      "UserStopCode",
+      "TargetDepartureTime",
+      "ExpectedDepartureTime",
+      "RecordedDepartureTime",
+      "TripStopStatus",
+      "TransportType",
+      "CancelledJourney",
+      "CancelledCall",
+      "PredictionInaccurate"
+    ],
+    "dates": [
+      "2024-07-19",
+      "2024-07-20"
+    ],
+    "messages": 361734,
+    "updates": 49934117,
+    "header_width": {
+      "76": 361734
+    },
+    "missing_optional_headers": {},
+    "short": 0,
+    "canonical_sha256": "93daa8245c9689fb4564f33deab080225b8daa59465bf109e7bc50be43b966bf",
+    "parts": [
+      {
+        "name": "2024-07-19-000.parquet",
+        "rows": 2097152,
+        "size": 19386143,
+        "sha256": "eb08bbe2fb3e66e31be6a1a0e246ec1600d7c7a66f02b75d95122bb6e67d2dd7"
+      },
+      {
+        "name": "2024-07-19-001.parquet",
+        "rows": 2097152,
+        "size": 19627831,
+        "sha256": "4ade26a2c76bf9e7da071f683ad3cc66ac8e612fb1fbff1e71ca7acd5e145034"
+      },
+      {
+        "name": "2024-07-19-002.parquet",
+        "rows": 2097152,
+        "size": 19537714,
+        "sha256": "aee75901e4c822ec9ea1e846ede2f5317d43aa191e8d5e7fc6a39326d9000b0d"
+      },
+      {
+        "name": "2024-07-19-003.parquet",
+        "rows": 2097152,
+        "size": 19500557,
+        "sha256": "497b5b06600a665e9452a55e15e883120529d4fb682b3e1bd570551e9684dc73"
+      },
+      {
+        "name": "2024-07-19-004.parquet",
+        "rows": 2097152,
+        "size": 19542806,
+        "sha256": "1d2ee874c19083d1f7e12e804b1e8f008b8ce7960ee36b297aef42b54b78a2cd"
+      },
+      {
+        "name": "2024-07-19-005.parquet",
+        "rows": 2097152,
+        "size": 19583047,
+        "sha256": "f07129a20309e1fc5261affbf705f2a2c874a1ad164015575f79c74cf651d61a"
+      },
+      {
+        "name": "2024-07-19-006.parquet",
+        "rows": 2097152,
+        "size": 19614348,
+        "sha256": "80ae881983e5b297a41f70289472e944845df9c6026c6152302ed5cee9a8f509"
+      },
+      {
+        "name": "2024-07-19-007.parquet",
+        "rows": 2097152,
+        "size": 19592837,
+        "sha256": "03d217838990f2cb291028e965010904939e497a5e12ae1881ebcdf0991140a3"
+      },
+      {
+        "name": "2024-07-19-008.parquet",
+        "rows": 2097152,
+        "size": 19621264,
+        "sha256": "b17672fae01de367b4691c9bb08edd62926e31043e12847fd4d2f45fc29f8edc"
+      },
+      {
+        "name": "2024-07-19-009.parquet",
+        "rows": 2097152,
+        "size": 19621889,
+        "sha256": "6e364a7b7487cc274f70b18f5263eec54ddf25f0fe516e4ea73e8f214cf3f3fc"
+      },
+      {
+        "name": "2024-07-19-010.parquet",
+        "rows": 2097152,
+        "size": 19668484,
+        "sha256": "a8b5c714da7596cf7c79afbf8241f5b945540644cba8f32302efc6bbf0233e6a"
+      },
+      {
+        "name": "2024-07-19-011.parquet",
+        "rows": 2097152,
+        "size": 19645550,
+        "sha256": "79ca43c4a66292c6c48965588365a145114c67aef222a50c47d9d6164d40e1b8"
+      },
+      {
+        "name": "2024-07-19-012.parquet",
+        "rows": 2097152,
+        "size": 19654065,
+        "sha256": "eced0e15dd48fa202ecd24b2545bad8a58a84ded5f7332e4b1773678021bd495"
+      },
+      {
+        "name": "2024-07-19-013.parquet",
+        "rows": 2097152,
+        "size": 19942379,
+        "sha256": "687012f7e664ff436f7496f15e32c2ae02709d234666975cc42d236a33f98c34"
+      },
+      {
+        "name": "2024-07-19-014.parquet",
+        "rows": 2097152,
+        "size": 19873485,
+        "sha256": "f5131a7c35dfb9a73a4d4bb10516833bc141d00835d0f656fcd7872a4e75857b"
+      },
+      {
+        "name": "2024-07-19-015.parquet",
+        "rows": 2097152,
+        "size": 19915196,
+        "sha256": "c04a3f084db533f3d289e881c7081353ab88d8c4b10913f7d2ffc28f83cc48e0"
+      },
+      {
+        "name": "2024-07-19-016.parquet",
+        "rows": 2097152,
+        "size": 19785813,
+        "sha256": "a57d248387e8fa35ef41b1f644f3c3cafa287aed6f9bb0a0dc1d546cd1ac45c4"
+      },
+      {
+        "name": "2024-07-19-017.parquet",
+        "rows": 2097152,
+        "size": 19621745,
+        "sha256": "94bbe4d101acc865329799bb5173c290a78db720583c5f969199a648bbe37be2"
+      },
+      {
+        "name": "2024-07-19-018.parquet",
+        "rows": 2097152,
+        "size": 19491567,
+        "sha256": "519f355a4e0dcdb9a8bea2b4ebe6a816cdae079e907a029b61f54173ab66a211"
+      },
+      {
+        "name": "2024-07-19-019.parquet",
+        "rows": 2097152,
+        "size": 19164347,
+        "sha256": "ad3e491a131048777cb79afcb0115795406dfd8d71efd5a0082a7c69e8989d5e"
+      },
+      {
+        "name": "2024-07-19-020.parquet",
+        "rows": 2097152,
+        "size": 18960918,
+        "sha256": "447a3b342f57140a1aa7cfab450279ca853ebfb04667d70185c31f68fc9867f2"
+      },
+      {
+        "name": "2024-07-19-021.parquet",
+        "rows": 2097152,
+        "size": 18968831,
+        "sha256": "c35e401bfc63e668c0c25239d72381a1a9e4cdb3c530da3486f97ec6cdb3f92e"
+      },
+      {
+        "name": "2024-07-19-022.parquet",
+        "rows": 2097152,
+        "size": 18724039,
+        "sha256": "71172f2defbd4c32488621bfa60ba6ce5d88b7472edfef98d0a68aa650228e93"
+      },
+      {
+        "name": "2024-07-19-023.parquet",
+        "rows": 1699621,
+        "size": 14841011,
+        "sha256": "9878e81cc1b6d3673b9822f0a8ab53334ca56a03fe3d46a82c8f41af8dce98ce"
+      }
+    ],
+    "engine_s": 165.6135,
+    "parser": "36ed01a85ac2cec965a8225db1fc7bed66465d46ab87313dd2600d06ad89e46f",
+    "wall_s": 166.0487,
+    "source": {
+      "day": "2024-07-19",
+      "url": "https://trein.fwrite.org/dedup/2024-07/KV8passtimes_2024-07-19.csv.xz",
+      "xz_bytes": 872816496,
+      "raw_bytes": 22136384078,
+      "sha256": "302440d5ad20324d6466de8b52075861aa927f985b819de039accae6562a6640",
+      "download_B": 0,
+      "fetch_s": 0.474
+    }
+  },
+  "keep": true,
+  "own_download": false,
+  "ok_hash": "f0cfa1932206a2fd89eaa993f5e94c590687e5cf588292ba968427570058bb9e",
+  "cached": false,
+  "tatsache_s": 166.7908
+}

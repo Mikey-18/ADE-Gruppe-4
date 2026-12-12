@@ -1,0 +1,398 @@
+{
+    "io": {
+        "total_bytes_read": 84661356,
+        "total_bytes_written": 0,
+        "total_read_operations": 19,
+        "total_read_time": 0.663895,
+        "total_write_operations": 0,
+        "total_write_time": 0.0
+    },
+    "operator": [
+        {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "name": "RESULT_COLLECTOR",
+            "timing": 0.000039594999999999996,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+                {
+                    "extra_info": {
+                        "Order By": [
+                            "opday ASC",
+                            "owner ASC",
+                            "line ASC",
+                            "mode ASC"
+                        ],
+                        "Estimated Cardinality": "116220"
+                    },
+                    "intermediate_rows": 1471,
+                    "intermediate_size_bytes": 235360,
+                    "name": "ORDER_BY",
+                    "timing": 0.00030855300000000004,
+                    "type": "ORDER_BY",
+                    "children": [
+                        {
+                            "extra_info": {
+                                "Groups": [
+                                    "#0",
+                                    "#1",
+                                    "#2",
+                                    "#3"
+                                ],
+                                "Aggregates": [
+                                    "count_star()",
+                                    "count_star() FILTER (WHERE #0) Filter: #0",
+                                    "count_star() FILTER (WHERE #1) Filter: #1",
+                                    "count_star() FILTER (WHERE #2) Filter: #2",
+                                    "count_star() FILTER (WHERE #3) Filter: #3",
+                                    "count_star() FILTER (WHERE #4) Filter: #4",
+                                    "count_star() FILTER (WHERE #5) Filter: #5",
+                                    "count_star() FILTER (WHERE #6) Filter: #6",
+                                    "count_star() FILTER (WHERE #7) Filter: #7",
+                                    "count_star() FILTER (WHERE #8) Filter: #8",
+                                    "count_star() FILTER (WHERE #9) Filter: #9",
+                                    "count_star() FILTER (WHERE #10) Filter: #10"
+                                ],
+                                "Estimated Cardinality": "116220"
+                            },
+                            "intermediate_rows": 1471,
+                            "intermediate_size_bytes": 235360,
+                            "name": "HASH_GROUP_BY",
+                            "timing": 0.09923134999999998,
+                            "type": "HASH_GROUP_BY",
+                            "children": [
+                                {
+                                    "extra_info": {
+                                        "Projections": [
+                                            "opday",
+                                            "owner",
+                                            "line",
+                                            "mode",
+                                            "(pmin != pmax)",
+                                            "(storno = 1)",
+                                            "(dmin != dmax)",
+                                            "(#9 AND (w15 IS NOT NULL))",
+                                            "(#11 AND (w15 = 1))",
+                                            "(#12 AND (w15 = 1))",
+                                            "(#11 AND (w15 = 0))",
+                                            "(#9 AND (w30 IS NOT NULL))",
+                                            "(#11 AND (w30 = 1))",
+                                            "(#12 AND (w30 = 1))",
+                                            "(#11 AND (w30 = 0))"
+                                        ],
+                                        "Estimated Cardinality": "116220"
+                                    },
+                                    "intermediate_rows": 1689586,
+                                    "intermediate_size_bytes": 127986198,
+                                    "name": "PROJECTION",
+                                    "timing": 0.013444988000000005,
+                                    "type": "PROJECTION",
+                                    "children": [
+                                        {
+                                            "extra_info": {
+                                                "Projections": [
+                                                    "opday",
+                                                    "owner",
+                                                    "line",
+                                                    "mode",
+                                                    "pmin",
+                                                    "pmax",
+                                                    "storno",
+                                                    "dmin",
+                                                    "dmax",
+                                                    "(ist IS NOT NULL)",
+                                                    "w15",
+                                                    "(ist = 1)",
+                                                    "(ist = 0)",
+                                                    "w30"
+                                                ],
+                                                "Estimated Cardinality": "116220"
+                                            },
+                                            "intermediate_rows": 1689586,
+                                            "intermediate_size_bytes": 215423246,
+                                            "name": "PROJECTION",
+                                            "timing": 0.003637276000000002,
+                                            "type": "PROJECTION",
+                                            "children": [
+                                                {
+                                                    "extra_info": {
+                                                        "Projections": [
+                                                            "opday",
+                                                            "owner",
+                                                            "line",
+                                                            "mode",
+                                                            "dmin",
+                                                            "dmax",
+                                                            "pmin",
+                                                            "pmax",
+                                                            "storno",
+                                                            "ist",
+                                                            "w15",
+                                                            "w30"
+                                                        ],
+                                                        "Estimated Cardinality": "116220"
+                                                    },
+                                                    "intermediate_rows": 1689586,
+                                                    "intermediate_size_bytes": 223659720,
+                                                    "name": "PROJECTION",
+                                                    "timing": 0.04841211700000001,
+                                                    "type": "PROJECTION",
+                                                    "children": [
+                                                        {
+                                                            "extra_info": {
+                                                                "Projections": [
+                                                                    "opday",
+                                                                    "owner",
+                                                                    "line",
+                                                                    "mode",
+                                                                    "dmin",
+                                                                    "dmax",
+                                                                    "pmin",
+                                                                    "pmax",
+                                                                    "(hc % 4)",
+                                                                    "lc",
+                                                                    "hi",
+                                                                    "li",
+                                                                    "(h15 % 4)",
+                                                                    "l15",
+                                                                    "(h30 % 4)",
+                                                                    "l30"
+                                                                ],
+                                                                "Estimated Cardinality": "116220"
+                                                            },
+                                                            "intermediate_rows": 1689586,
+                                                            "intermediate_size_bytes": 285119184,
+                                                            "name": "PROJECTION",
+                                                            "timing": 0.009352641999999998,
+                                                            "type": "PROJECTION",
+                                                            "children": [
+                                                                {
+                                                                    "extra_info": {
+                                                                        "Projections": [
+                                                                            "opday",
+                                                                            "owner",
+                                                                            "line",
+                                                                            "mode",
+                                                                            "dmin",
+                                                                            "dmax",
+                                                                            "pmin",
+                                                                            "pmax",
+                                                                            "h15",
+                                                                            "l15",
+                                                                            "h30",
+                                                                            "l30",
+                                                                            "hi",
+                                                                            "li",
+                                                                            "hc",
+                                                                            "lc"
+                                                                        ],
+                                                                        "Estimated Cardinality": "116220"
+                                                                    },
+                                                                    "intermediate_rows": 1689586,
+                                                                    "intermediate_size_bytes": 285119184,
+                                                                    "name": "PROJECTION",
+                                                                    "timing": 0.00038593399999999983,
+                                                                    "type": "PROJECTION",
+                                                                    "children": [
+                                                                        {
+                                                                            "extra_info": {
+                                                                                "Groups": [
+                                                                                    "#0",
+                                                                                    "#1",
+                                                                                    "#2",
+                                                                                    "#3",
+                                                                                    "#4",
+                                                                                    "#5",
+                                                                                    "#6"
+                                                                                ],
+                                                                                "Aggregates": [
+                                                                                    "min(#7)",
+                                                                                    "min(#8)",
+                                                                                    "max(#9)",
+                                                                                    "min(#10)",
+                                                                                    "max(#11)",
+                                                                                    "max(#12)",
+                                                                                    "max(#13)",
+                                                                                    "max(#14)",
+                                                                                    "max(#15)",
+                                                                                    "max(#16)",
+                                                                                    "max(#17)",
+                                                                                    "max(#18)",
+                                                                                    "max(#19)"
+                                                                                ],
+                                                                                "Estimated Cardinality": "116220"
+                                                                            },
+                                                                            "intermediate_rows": 1689586,
+                                                                            "intermediate_size_bytes": 393252688,
+                                                                            "name": "HASH_GROUP_BY",
+                                                                            "timing": 0.8985579410000001,
+                                                                            "type": "HASH_GROUP_BY",
+                                                                            "children": [
+                                                                                {
+                                                                                    "extra_info": {
+                                                                                        "Projections": [
+                                                                                            "opday",
+                                                                                            "owner",
+                                                                                            "line",
+                                                                                            "journey",
+                                                                                            "extra",
+                                                                                            "pos",
+                                                                                            "stopid",
+                                                                                            "mode",
+                                                                                            "tag_min",
+                                                                                            "tag_max",
+                                                                                            "plan_min",
+                                                                                            "plan_max",
+                                                                                            "hi15",
+                                                                                            "lo15",
+                                                                                            "hi30",
+                                                                                            "lo30",
+                                                                                            "hi_ist",
+                                                                                            "lo_ist",
+                                                                                            "hi_cancel",
+                                                                                            "lo_cancel"
+                                                                                        ],
+                                                                                        "Estimated Cardinality": "116220"
+                                                                                    },
+                                                                                    "intermediate_rows": 1728722,
+                                                                                    "intermediate_size_bytes": 404043832,
+                                                                                    "name": "PROJECTION",
+                                                                                    "timing": 0.0005379429999999997,
+                                                                                    "type": "PROJECTION",
+                                                                                    "children": [
+                                                                                        {
+                                                                                            "bytes_scanned": 82763163,
+                                                                                            "extra_info": {
+                                                                                                "Function": "READ_PARQUET",
+                                                                                                "Projections": [
+                                                                                                    "opday",
+                                                                                                    "owner",
+                                                                                                    "line",
+                                                                                                    "journey",
+                                                                                                    "extra",
+                                                                                                    "pos",
+                                                                                                    "stopid",
+                                                                                                    "mode",
+                                                                                                    "tag_min",
+                                                                                                    "tag_max",
+                                                                                                    "plan_min",
+                                                                                                    "plan_max",
+                                                                                                    "hi15",
+                                                                                                    "lo15",
+                                                                                                    "hi30",
+                                                                                                    "lo30",
+                                                                                                    "hi_ist",
+                                                                                                    "lo_ist",
+                                                                                                    "hi_cancel",
+                                                                                                    "lo_cancel"
+                                                                                                ],
+                                                                                                "Estimated Cardinality": "116220",
+                                                                                                "Total Files Read": "3",
+                                                                                                "Filename(s)": "/eins/block-0001/duck/prozess/2024-07-14-teile/partday=2024-07-15/data_0.parquet, /eins/block-0001/duck/prozess/2024-07-15-teile/partday=2024-07-15/data_0.parquet, /eins/block-0001/duck/prozess/2024-07-16-teile/partday=2024-07-15/data_0.parquet"
+                                                                                            },
+                                                                                            "intermediate_rows": 1728722,
+                                                                                            "intermediate_size_bytes": 404043832,
+                                                                                            "name": "READ_PARQUET",
+                                                                                            "row_groups_scanned": 16,
+                                                                                            "rows_scanned": 1728722,
+                                                                                            "timing": 0.23956733499999971,
+                                                                                            "total_row_groups_to_scan": 16,
+                                                                                            "type": "TABLE_SCAN"
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optimizer": {
+        "aggregate_function_rewriter": 0.000004859,
+        "aggregate_reuse": 0.000008466,
+        "build_side_probe_side": 0.000001864,
+        "column_lifetime": 0.000024246,
+        "common_aggregate": 0.000007344,
+        "common_subexpressions": 0.000130958,
+        "common_subplan": 0.000012003,
+        "cte_filter_pusher": 4.81e-7,
+        "cte_inlining": 0.00000532,
+        "deliminator": 6.9e-7,
+        "duplicate_groups": 0.000022563,
+        "empty_result_pullup": 3.8e-7,
+        "expression_rewriter": 0.000214266,
+        "filter_pullup": 8.81e-7,
+        "filter_pushdown": 0.000013716,
+        "grouping_sets": 0.000003967,
+        "in_clause": 0.000002214,
+        "join_elimination": 0.000013124,
+        "join_filter_pushdown": 0.000003486,
+        "join_order": 0.005846268,
+        "late_materialization": 6.21e-7,
+        "limit_pushdown": 4.91e-7,
+        "outer_join_simplification": 0.000008426,
+        "partial_aggregate_pushdown": 0.00000516,
+        "partitioned_execution": 4.31e-7,
+        "projection_placement": 0.000032932,
+        "projection_pullup": 0.000013475,
+        "redundant_order_keys": 0.00000541,
+        "regex_range": 6.31e-7,
+        "reorder_filter": 0.000006322,
+        "row_group_pruner": 2.11e-7,
+        "row_number_rewriter": 3.4e-7,
+        "sampling_pushdown": 2.21e-7,
+        "scalar_fn_pushdown": 0.00000524,
+        "self_join_aggregate": 0.000032892,
+        "statistics_propagation": 0.00010002,
+        "top_n": 4.51e-7,
+        "top_n_window_elimination": 0.000002003,
+        "total_time": 0.006651262,
+        "type_pushdown": 0.000006582,
+        "unnest_rewriter": 0.000001052,
+        "unused_columns": 0.000039695,
+        "window_self_join": 0.000001012
+    },
+    "physical_planner": {
+        "column_binding": 0.000014959,
+        "create_plan": 0.000045336,
+        "resolve_types": 6.21e-7,
+        "total_time": 0.000065785
+    },
+    "planner": {
+        "binding_time": 0.025101382,
+        "total_time": 0.025244532
+    },
+    "query": {
+        "cpu_time": 1.3134756739999998,
+        "sql": "-- Teilstände aus allen relevanten Archivtagen und ggf. mehreren Workern.\nWITH kombiniert AS (\n    SELECT opday, owner, line, journey, extra, pos, stopid,\n           min(mode) AS mode, min(tag_min) AS dmin, max(tag_max) AS dmax,\n           min(plan_min) AS pmin, max(plan_max) AS pmax,\n           max(hi15) AS h15, max(lo15) AS l15,\n           max(hi30) AS h30, max(lo30) AS l30,\n           max(hi_ist) AS hi, max(lo_ist) AS li,\n           max(hi_cancel) AS hc, max(lo_cancel) AS lc\n    FROM staende\n    GROUP BY opday, owner, line, journey, extra, pos, stopid\n), bewertet AS (\n    SELECT opday, owner, line, mode, dmin, dmax, pmin, pmax,\n           CASE WHEN hc%4 = 2 AND lc%4 = 0 THEN 1 ELSE 0 END AS storno,\n           CASE WHEN pmin=pmax AND hc%4=1 AND lc%4=1 AND hi%4+li%4=2\n                THEN hi%4-1 END AS ist,\n           CASE WHEN h15%4 + l15%4=2 AND h15%4>0 THEN h15%4-1 END AS w15,\n           CASE WHEN h30%4 + l30%4=2 AND h30%4>0 THEN h30%4-1 END AS w30\n    FROM kombiniert\n)\nSELECT opday, owner, line, mode,\n       count(*) AS stops,\n       count(*) FILTER (WHERE pmin<>pmax) AS changed,\n       count(*) FILTER (WHERE storno=1) AS cancel,\n       count(*) FILTER (WHERE dmin<>dmax) AS multiday,\n       count(*) FILTER (WHERE ist IS NOT NULL AND w15 IS NOT NULL) AS n15,\n       count(*) FILTER (WHERE ist=1 AND w15=1) AS tp15,\n       count(*) FILTER (WHERE ist=0 AND w15=1) AS fp15,\n       count(*) FILTER (WHERE ist=1 AND w15=0) AS fn15,\n       count(*) FILTER (WHERE ist IS NOT NULL AND w30 IS NOT NULL) AS n30,\n       count(*) FILTER (WHERE ist=1 AND w30=1) AS tp30,\n       count(*) FILTER (WHERE ist=0 AND w30=1) AS fp30,\n       count(*) FILTER (WHERE ist=1 AND w30=0) AS fn30\nFROM bewertet\nGROUP BY opday, owner, line, mode\nORDER BY opday, owner, line, mode",
+        "total_bytes_scanned": 82763163,
+        "total_intermediate_rows": 13597902,
+        "total_intermediate_size_bytes": 2339118604,
+        "total_row_groups_scanned": 16,
+        "total_row_groups_to_scan": 16,
+        "total_rows_scanned": 1728722,
+        "total_time": 0.760561482
+    },
+    "system": {
+        "blocked_thread_time": 0.067057,
+        "peak_buffer_memory": 769338400,
+        "peak_streaming_buffer_size": 235360,
+        "peak_temp_dir_size": 0,
+        "total_bytes_spilled": 0,
+        "total_memory_allocated": 1282408448
+    }
+}

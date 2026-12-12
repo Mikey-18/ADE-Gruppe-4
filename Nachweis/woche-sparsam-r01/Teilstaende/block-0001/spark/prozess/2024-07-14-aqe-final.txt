@@ -1,0 +1,188 @@
+== Physical Plan ==
+AdaptiveSparkPlan (34)
++- == Final Plan ==
+   ResultQueryStage (19), Statistics(sizeInBytes=8.0 EiB)
+   +- Execute InsertIntoHadoopFsRelationCommand (18)
+      +- WriteFiles (17)
+         +- * Sort (16)
+            +- * Project (15)
+               +- Coalesce (14)
+                  +- SortAggregate (13)
+                     +- * Sort (12)
+                        +- AQEShuffleRead (11)
+                           +- ShuffleQueryStage (10), Statistics(sizeInBytes=565.7 MiB, rowCount=2.12E+6)
+                              +- Exchange (9)
+                                 +- SortAggregate (8)
+                                    +- * Sort (7)
+                                       +- * Project (6)
+                                          +- * Project (5)
+                                             +- * Project (4)
+                                                +- * Filter (3)
+                                                   +- * ColumnarToRow (2)
+                                                      +- Scan parquet  (1)
++- == Initial Plan ==
+   Execute InsertIntoHadoopFsRelationCommand (33)
+   +- WriteFiles (32)
+      +- Sort (31)
+         +- Project (30)
+            +- Coalesce (29)
+               +- SortAggregate (28)
+                  +- Sort (27)
+                     +- Exchange (26)
+                        +- SortAggregate (25)
+                           +- Sort (24)
+                              +- Project (23)
+                                 +- Project (22)
+                                    +- Project (21)
+                                       +- Filter (20)
+                                          +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [17]: [ArchiveDay#422, ArchiveReceipt#423, DataOwnerCode#424, OperationDate#425, LinePlanningNumber#426, JourneyNumber#427, FortifyOrderNumber#428, UserStopOrderNumber#429, UserStopCode#430, TargetDepartureTime#431, ExpectedDepartureTime#432, RecordedDepartureTime#433, TripStopStatus#434, TransportType#435, CancelledJourney#436, CancelledCall#437, PredictionInaccurate#438]
+Batched: true
+Location: InMemoryFileIndex [file:/eins/2024-07-14/2024-07-14-000.parquet, ... 15 entries]
+PushedFilters: [IsNotNull(DataOwnerCode), IsNotNull(UserStopCode), IsNotNull(OperationDate), IsNotNull(ArchiveReceipt), Not(EqualTo(DataOwnerCode,)), Not(EqualTo(UserStopCode,))]
+ReadSchema: struct<ArchiveDay:string,ArchiveReceipt:string,DataOwnerCode:string,OperationDate:string,LinePlanningNumber:string,JourneyNumber:string,FortifyOrderNumber:string,UserStopOrderNumber:string,UserStopCode:string,TargetDepartureTime:string,ExpectedDepartureTime:string,RecordedDepartureTime:string,TripStopStatus:string,TransportType:string,CancelledJourney:string,CancelledCall:string,PredictionInaccurate:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [17]: [ArchiveDay#422, ArchiveReceipt#423, DataOwnerCode#424, OperationDate#425, LinePlanningNumber#426, JourneyNumber#427, FortifyOrderNumber#428, UserStopOrderNumber#429, UserStopCode#430, TargetDepartureTime#431, ExpectedDepartureTime#432, RecordedDepartureTime#433, TripStopStatus#434, TransportType#435, CancelledJourney#436, CancelledCall#437, PredictionInaccurate#438]
+
+(3) Filter [codegen id : 1]
+Input [17]: [ArchiveDay#422, ArchiveReceipt#423, DataOwnerCode#424, OperationDate#425, LinePlanningNumber#426, JourneyNumber#427, FortifyOrderNumber#428, UserStopOrderNumber#429, UserStopCode#430, TargetDepartureTime#431, ExpectedDepartureTime#432, RecordedDepartureTime#433, TripStopStatus#434, TransportType#435, CancelledJourney#436, CancelledCall#437, PredictionInaccurate#438]
+Condition : ((((((((isnotnull(DataOwnerCode#424) AND isnotnull(UserStopCode#430)) AND isnotnull(OperationDate#425)) AND isnotnull(ArchiveReceipt#423)) AND NOT (DataOwnerCode#424 = )) AND NOT (UserStopCode#430 = )) AND (length(OperationDate#425) = 10)) AND CASE WHEN NOT (regexp_extract(TargetDepartureTime#431, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN isnotnull((((cast(substr(TargetDepartureTime#431, 1, 2) as int) * 3600) + (cast(substr(TargetDepartureTime#431, 4, 2) as int) * 60)) + cast(substr(TargetDepartureTime#431, 7, 2) as int))) ELSE false END) AND isnotnull(unix_micros(cast(ArchiveReceipt#423 as timestamp))))
+
+(4) Project [codegen id : 1]
+Output [16]: [OperationDate#425 AS opday#439, DataOwnerCode#424 AS owner#440, LinePlanningNumber#426 AS line#441, JourneyNumber#427 AS journey#442, FortifyOrderNumber#428 AS extra#443, UserStopOrderNumber#429 AS pos#444, UserStopCode#430 AS stopid#445, coalesce(if ((TransportType#435 = )) null else TransportType#435, Unknown) AS mode#446, ArchiveDay#422 AS src#447, unix_micros(cast(ArchiveReceipt#423 as timestamp)) AS t_us#448L, CASE WHEN NOT (regexp_extract(TargetDepartureTime#431, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN (((cast(substr(TargetDepartureTime#431, 1, 2) as int) * 3600) + (cast(substr(TargetDepartureTime#431, 4, 2) as int) * 60)) + cast(substr(TargetDepartureTime#431, 7, 2) as int)) END AS plan_s#449, CASE WHEN NOT (regexp_extract(ExpectedDepartureTime#432, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN (((cast(substr(ExpectedDepartureTime#432, 1, 2) as int) * 3600) + (cast(substr(ExpectedDepartureTime#432, 4, 2) as int) * 60)) + cast(substr(ExpectedDepartureTime#432, 7, 2) as int)) END AS expected_s#450, CASE WHEN NOT (regexp_extract(RecordedDepartureTime#433, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN (((cast(substr(RecordedDepartureTime#433, 1, 2) as int) * 3600) + (cast(substr(RecordedDepartureTime#433, 4, 2) as int) * 60)) + cast(substr(RecordedDepartureTime#433, 7, 2) as int)) END AS recorded_s#451, TripStopStatus#434 AS status_kv8#452, PredictionInaccurate#438 AS inaccurate#453, CASE WHEN ((CancelledJourney#436 IN (1,TRUE,true,J) OR CancelledCall#437 IN (1,TRUE,true,J)) OR TripStopStatus#434 IN (CANCEL,CANCELLED)) THEN 1 ELSE 0 END AS ausfall#454]
+Input [17]: [ArchiveDay#422, ArchiveReceipt#423, DataOwnerCode#424, OperationDate#425, LinePlanningNumber#426, JourneyNumber#427, FortifyOrderNumber#428, UserStopOrderNumber#429, UserStopCode#430, TargetDepartureTime#431, ExpectedDepartureTime#432, RecordedDepartureTime#433, TripStopStatus#434, TransportType#435, CancelledJourney#436, CancelledCall#437, PredictionInaccurate#438]
+
+(5) Project [codegen id : 1]
+Output [17]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, status_kv8#452, inaccurate#453, ausfall#454, CASE WHEN (opday#439 = 2024-07-13) THEN (cast(plan_s#449 as bigint) + 1720821600) WHEN (opday#439 = 2024-07-14) THEN (cast(plan_s#449 as bigint) + 1720908000) WHEN (opday#439 = 2024-07-15) THEN (cast(plan_s#449 as bigint) + 1720994400) END AS plan_utc#474L, CASE WHEN (opday#439 = 2024-07-13) THEN (cast(expected_s#450 as bigint) + 1720821600) WHEN (opday#439 = 2024-07-14) THEN (cast(expected_s#450 as bigint) + 1720908000) WHEN (opday#439 = 2024-07-15) THEN (cast(expected_s#450 as bigint) + 1720994400) END AS prognose_utc#475L, CASE WHEN (opday#439 = 2024-07-13) THEN (cast(recorded_s#451 as bigint) + 1720821600) WHEN (opday#439 = 2024-07-14) THEN (cast(recorded_s#451 as bigint) + 1720908000) WHEN (opday#439 = 2024-07-15) THEN (cast(recorded_s#451 as bigint) + 1720994400) END AS ist_utc#476L]
+Input [16]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, expected_s#450, recorded_s#451, status_kv8#452, inaccurate#453, ausfall#454]
+
+(6) Project [codegen id : 1]
+Output [15]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, ausfall#454, plan_utc#474L, CASE WHEN (((ausfall#454 = 1) OR isnull(prognose_utc#475L)) OR (isnull(plan_utc#474L) OR inaccurate#453 IN (1,TRUE,true,J))) THEN -1 WHEN ((prognose_utc#475L - plan_utc#474L) >= 300) THEN 1 ELSE 0 END AS warnung#92, CASE WHEN (((status_kv8#452 = PASSED) AND isnotnull(plan_utc#474L)) AND isnotnull(ist_utc#476L)) THEN CASE WHEN ((ist_utc#476L - plan_utc#474L) >= 300) THEN 1 ELSE 0 END END AS verspaetet#93]
+Input [17]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, status_kv8#452, inaccurate#453, ausfall#454, plan_utc#474L, prognose_utc#475L, ist_utc#476L]
+
+(7) Sort [codegen id : 1]
+Input [15]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, ausfall#454, plan_utc#474L, warnung#92, verspaetet#93]
+Arguments: [opday#439 ASC NULLS FIRST, owner#440 ASC NULLS FIRST, line#441 ASC NULLS FIRST, journey#442 ASC NULLS FIRST, extra#443 ASC NULLS FIRST, pos#444 ASC NULLS FIRST, stopid#445 ASC NULLS FIRST], false, 0
+
+(8) SortAggregate
+Input [15]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, ausfall#454, plan_utc#474L, warnung#92, verspaetet#93]
+Keys [7]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445]
+Functions [14]: [partial_min(mode#446), partial_min(src#447), partial_max(src#447), partial_min(plan_s#449), partial_max(plan_s#449), partial_count(1), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), partial_max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1)), partial_max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint))), partial_max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1)), partial_max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))]
+Aggregate Attributes [14]: [min#480, min#481, max#482, min#483, max#484, count#485L, max#486L, max#487L, max#488L, max#489L, max#490L, max#491L, max#492L, max#493L]
+Results [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+
+(9) Exchange
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Arguments: hashpartitioning(opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, 32), ENSURE_REQUIREMENTS, [plan_id=89]
+
+(10) ShuffleQueryStage
+Output [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Arguments: 0
+
+(11) AQEShuffleRead
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Arguments: coalesced
+
+(12) Sort [codegen id : 2]
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Arguments: [opday#439 ASC NULLS FIRST, owner#440 ASC NULLS FIRST, line#441 ASC NULLS FIRST, journey#442 ASC NULLS FIRST, extra#443 ASC NULLS FIRST, pos#444 ASC NULLS FIRST, stopid#445 ASC NULLS FIRST], false, 0
+
+(13) SortAggregate
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Keys [7]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445]
+Functions [14]: [min(mode#446), min(src#447), max(src#447), min(plan_s#449), max(plan_s#449), count(1), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1)), max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint))), max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1)), max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))]
+Aggregate Attributes [14]: [min(mode#446)#94, min(src#447)#95, max(src#447)#96, min(plan_s#449)#97, max(plan_s#449)#98, count(1)#53L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#99L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#100L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#101L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#102L, max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1))#103L, max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint)))#104L, max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1))#105L, max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))#106L]
+Results [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min(mode#446)#94 AS mode#17, min(src#447)#95 AS tag_min#18, max(src#447)#96 AS tag_max#19, min(plan_s#449)#97 AS plan_min#20, max(plan_s#449)#98 AS plan_max#21, count(1)#53L AS meldungen#22L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#99L AS hi15#23L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#100L AS lo15#24L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#101L AS hi30#25L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#102L AS lo30#26L, max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1))#103L AS hi_ist#27L, max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint)))#104L AS lo_ist#28L, max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1))#105L AS hi_cancel#29L, max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))#106L AS lo_cancel#30L, opday#439 AS partday#31]
+
+(14) Coalesce
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#31]
+Arguments: 3
+
+(15) Project [codegen id : 3]
+Output [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, empty2null(partday#31) AS partday#479]
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#31]
+
+(16) Sort [codegen id : 3]
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#479]
+Arguments: [partday#479 ASC NULLS FIRST], false, 0
+
+(17) WriteFiles
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#479]
+
+(18) Execute InsertIntoHadoopFsRelationCommand
+Input: []
+Arguments: file:/aus/2024-07-14-teile, false, [partday#479], Parquet, [__partition_columns=["partday"], path=/aus/2024-07-14-teile], ErrorIfExists, [opday, owner, line, journey, extra, pos, stopid, mode, tag_min, tag_max, plan_min, plan_max, meldungen, hi15, lo15, hi30, lo30, hi_ist, lo_ist, hi_cancel, lo_cancel, partday]
+
+(19) ResultQueryStage
+Output: []
+Arguments: 1
+
+(20) Filter
+Input [17]: [ArchiveDay#422, ArchiveReceipt#423, DataOwnerCode#424, OperationDate#425, LinePlanningNumber#426, JourneyNumber#427, FortifyOrderNumber#428, UserStopOrderNumber#429, UserStopCode#430, TargetDepartureTime#431, ExpectedDepartureTime#432, RecordedDepartureTime#433, TripStopStatus#434, TransportType#435, CancelledJourney#436, CancelledCall#437, PredictionInaccurate#438]
+Condition : ((((((((isnotnull(DataOwnerCode#424) AND isnotnull(UserStopCode#430)) AND isnotnull(OperationDate#425)) AND isnotnull(ArchiveReceipt#423)) AND NOT (DataOwnerCode#424 = )) AND NOT (UserStopCode#430 = )) AND (length(OperationDate#425) = 10)) AND CASE WHEN NOT (regexp_extract(TargetDepartureTime#431, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN isnotnull((((cast(substr(TargetDepartureTime#431, 1, 2) as int) * 3600) + (cast(substr(TargetDepartureTime#431, 4, 2) as int) * 60)) + cast(substr(TargetDepartureTime#431, 7, 2) as int))) ELSE false END) AND isnotnull(unix_micros(cast(ArchiveReceipt#423 as timestamp))))
+
+(21) Project
+Output [16]: [OperationDate#425 AS opday#439, DataOwnerCode#424 AS owner#440, LinePlanningNumber#426 AS line#441, JourneyNumber#427 AS journey#442, FortifyOrderNumber#428 AS extra#443, UserStopOrderNumber#429 AS pos#444, UserStopCode#430 AS stopid#445, coalesce(if ((TransportType#435 = )) null else TransportType#435, Unknown) AS mode#446, ArchiveDay#422 AS src#447, unix_micros(cast(ArchiveReceipt#423 as timestamp)) AS t_us#448L, CASE WHEN NOT (regexp_extract(TargetDepartureTime#431, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN (((cast(substr(TargetDepartureTime#431, 1, 2) as int) * 3600) + (cast(substr(TargetDepartureTime#431, 4, 2) as int) * 60)) + cast(substr(TargetDepartureTime#431, 7, 2) as int)) END AS plan_s#449, CASE WHEN NOT (regexp_extract(ExpectedDepartureTime#432, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN (((cast(substr(ExpectedDepartureTime#432, 1, 2) as int) * 3600) + (cast(substr(ExpectedDepartureTime#432, 4, 2) as int) * 60)) + cast(substr(ExpectedDepartureTime#432, 7, 2) as int)) END AS expected_s#450, CASE WHEN NOT (regexp_extract(RecordedDepartureTime#433, ^[0-9]{2}:[0-5][0-9]:[0-5][0-9], 0) = ) THEN (((cast(substr(RecordedDepartureTime#433, 1, 2) as int) * 3600) + (cast(substr(RecordedDepartureTime#433, 4, 2) as int) * 60)) + cast(substr(RecordedDepartureTime#433, 7, 2) as int)) END AS recorded_s#451, TripStopStatus#434 AS status_kv8#452, PredictionInaccurate#438 AS inaccurate#453, CASE WHEN ((CancelledJourney#436 IN (1,TRUE,true,J) OR CancelledCall#437 IN (1,TRUE,true,J)) OR TripStopStatus#434 IN (CANCEL,CANCELLED)) THEN 1 ELSE 0 END AS ausfall#454]
+Input [17]: [ArchiveDay#422, ArchiveReceipt#423, DataOwnerCode#424, OperationDate#425, LinePlanningNumber#426, JourneyNumber#427, FortifyOrderNumber#428, UserStopOrderNumber#429, UserStopCode#430, TargetDepartureTime#431, ExpectedDepartureTime#432, RecordedDepartureTime#433, TripStopStatus#434, TransportType#435, CancelledJourney#436, CancelledCall#437, PredictionInaccurate#438]
+
+(22) Project
+Output [17]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, status_kv8#452, inaccurate#453, ausfall#454, CASE WHEN (opday#439 = 2024-07-13) THEN (cast(plan_s#449 as bigint) + 1720821600) WHEN (opday#439 = 2024-07-14) THEN (cast(plan_s#449 as bigint) + 1720908000) WHEN (opday#439 = 2024-07-15) THEN (cast(plan_s#449 as bigint) + 1720994400) END AS plan_utc#474L, CASE WHEN (opday#439 = 2024-07-13) THEN (cast(expected_s#450 as bigint) + 1720821600) WHEN (opday#439 = 2024-07-14) THEN (cast(expected_s#450 as bigint) + 1720908000) WHEN (opday#439 = 2024-07-15) THEN (cast(expected_s#450 as bigint) + 1720994400) END AS prognose_utc#475L, CASE WHEN (opday#439 = 2024-07-13) THEN (cast(recorded_s#451 as bigint) + 1720821600) WHEN (opday#439 = 2024-07-14) THEN (cast(recorded_s#451 as bigint) + 1720908000) WHEN (opday#439 = 2024-07-15) THEN (cast(recorded_s#451 as bigint) + 1720994400) END AS ist_utc#476L]
+Input [16]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, expected_s#450, recorded_s#451, status_kv8#452, inaccurate#453, ausfall#454]
+
+(23) Project
+Output [15]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, ausfall#454, plan_utc#474L, CASE WHEN (((ausfall#454 = 1) OR isnull(prognose_utc#475L)) OR (isnull(plan_utc#474L) OR inaccurate#453 IN (1,TRUE,true,J))) THEN -1 WHEN ((prognose_utc#475L - plan_utc#474L) >= 300) THEN 1 ELSE 0 END AS warnung#92, CASE WHEN (((status_kv8#452 = PASSED) AND isnotnull(plan_utc#474L)) AND isnotnull(ist_utc#476L)) THEN CASE WHEN ((ist_utc#476L - plan_utc#474L) >= 300) THEN 1 ELSE 0 END END AS verspaetet#93]
+Input [17]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, status_kv8#452, inaccurate#453, ausfall#454, plan_utc#474L, prognose_utc#475L, ist_utc#476L]
+
+(24) Sort
+Input [15]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, ausfall#454, plan_utc#474L, warnung#92, verspaetet#93]
+Arguments: [opday#439 ASC NULLS FIRST, owner#440 ASC NULLS FIRST, line#441 ASC NULLS FIRST, journey#442 ASC NULLS FIRST, extra#443 ASC NULLS FIRST, pos#444 ASC NULLS FIRST, stopid#445 ASC NULLS FIRST], false, 0
+
+(25) SortAggregate
+Input [15]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#446, src#447, t_us#448L, plan_s#449, ausfall#454, plan_utc#474L, warnung#92, verspaetet#93]
+Keys [7]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445]
+Functions [14]: [partial_min(mode#446), partial_min(src#447), partial_max(src#447), partial_min(plan_s#449), partial_max(plan_s#449), partial_count(1), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), partial_max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), partial_max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1)), partial_max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint))), partial_max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1)), partial_max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))]
+Aggregate Attributes [14]: [min#480, min#481, max#482, min#483, max#484, count#485L, max#486L, max#487L, max#488L, max#489L, max#490L, max#491L, max#492L, max#493L]
+Results [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+
+(26) Exchange
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Arguments: hashpartitioning(opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, 32), ENSURE_REQUIREMENTS, [plan_id=49]
+
+(27) Sort
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Arguments: [opday#439 ASC NULLS FIRST, owner#440 ASC NULLS FIRST, line#441 ASC NULLS FIRST, journey#442 ASC NULLS FIRST, extra#443 ASC NULLS FIRST, pos#444 ASC NULLS FIRST, stopid#445 ASC NULLS FIRST], false, 0
+
+(28) SortAggregate
+Input [21]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min#494, min#495, max#496, min#497, max#498, count#499L, max#500L, max#501L, max#502L, max#503L, max#504L, max#505L, max#506L, max#507L]
+Keys [7]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445]
+Functions [14]: [min(mode#446), min(src#447), max(src#447), min(plan_s#449), max(plan_s#449), count(1), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END), max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END), max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1)), max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint))), max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1)), max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))]
+Aggregate Attributes [14]: [min(mode#446)#94, min(src#447)#95, max(src#447)#96, min(plan_s#449)#97, max(plan_s#449)#98, count(1)#53L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#99L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#100L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#101L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#102L, max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1))#103L, max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint)))#104L, max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1))#105L, max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))#106L]
+Results [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, min(mode#446)#94 AS mode#17, min(src#447)#95 AS tag_min#18, max(src#447)#96 AS tag_max#19, min(plan_s#449)#97 AS plan_min#20, max(plan_s#449)#98 AS plan_max#21, count(1)#53L AS meldungen#22L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#99L AS hi15#23L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 900) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#100L AS lo15#24L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + cast(warnung#92 as bigint)) + 1) END)#101L AS hi30#25L, max(CASE WHEN (t_us#448L <= ((plan_utc#474L - 1800) * 1000000)) THEN (((t_us#448L * 4) + 1) - cast(warnung#92 as bigint)) END)#102L AS lo30#26L, max((((t_us#448L * 4) + cast(verspaetet#93 as bigint)) + 1))#103L AS hi_ist#27L, max((((t_us#448L * 4) + 1) - cast(verspaetet#93 as bigint)))#104L AS lo_ist#28L, max((((t_us#448L * 4) + cast(ausfall#454 as bigint)) + 1))#105L AS hi_cancel#29L, max((((t_us#448L * 4) + 1) - cast(ausfall#454 as bigint)))#106L AS lo_cancel#30L, opday#439 AS partday#31]
+
+(29) Coalesce
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#31]
+Arguments: 3
+
+(30) Project
+Output [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, empty2null(partday#31) AS partday#479]
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#31]
+
+(31) Sort
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#479]
+Arguments: [partday#479 ASC NULLS FIRST], false, 0
+
+(32) WriteFiles
+Input [22]: [opday#439, owner#440, line#441, journey#442, extra#443, pos#444, stopid#445, mode#17, tag_min#18, tag_max#19, plan_min#20, plan_max#21, meldungen#22L, hi15#23L, lo15#24L, hi30#25L, lo30#26L, hi_ist#27L, lo_ist#28L, hi_cancel#29L, lo_cancel#30L, partday#479]
+
+(33) Execute InsertIntoHadoopFsRelationCommand
+Input: []
+Arguments: file:/aus/2024-07-14-teile, false, [partday#479], Parquet, [__partition_columns=["partday"], path=/aus/2024-07-14-teile], ErrorIfExists, [opday, owner, line, journey, extra, pos, stopid, mode, tag_min, tag_max, plan_min, plan_max, meldungen, hi15, lo15, hi30, lo30, hi_ist, lo_ist, hi_cancel, lo_cancel, partday]
+
+(34) AdaptiveSparkPlan
+Output: []
+Arguments: isFinalPlan=true
+

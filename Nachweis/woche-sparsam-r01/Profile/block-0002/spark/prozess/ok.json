@@ -1,0 +1,62 @@
+{
+  "version": "4.0.1",
+  "boot_s": 2.775022,
+  "settings": {
+    "spark.ui.enabled": "false",
+    "spark.ui.showConsoleProgress": "false",
+    "spark.sql.session.timeZone": "Europe/Amsterdam",
+    "spark.driver.host": "127.0.0.1",
+    "spark.driver.bindAddress": "127.0.0.1",
+    "spark.sql.parquet.compression.codec": "zstd",
+    "spark.sql.shuffle.partitions": "32",
+    "spark.sql.files.maxPartitionBytes": "32m",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "24m",
+    "spark.sql.warehouse.dir": "/tmp/warehouse",
+    "spark.eventLog.enabled": "true",
+    "spark.eventLog.dir": "file:///scratch/events",
+    "spark.eventLog.compress": "false",
+    "spark.eventLog.rolling.enabled": "false",
+    "spark.sql.sources.partitionColumnTypeInference.enabled": "false",
+    "spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version": "2",
+    "spark.driver.extraJavaOptions": "-XX:ActiveProcessorCount=2 -XX:+UseG1GC"
+  },
+  "jobs": [
+    {
+      "key": "2024-07-20",
+      "wall_s": 9.085811,
+      "cpu_s": 17.304793,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 1298329600,
+      "scratch_B": 63048069,
+      "rows": 999,
+      "sha256": "5259d817493c8842f8143a72d371b83bc37679bb1feedd8a6b074f98673c5375"
+    },
+    {
+      "key": "2024-07-21",
+      "wall_s": 0.657592,
+      "cpu_s": 1.225833,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 1302548480,
+      "scratch_B": 63227998,
+      "rows": 194,
+      "sha256": "a329a181ee2b4a47ebad04f03bbadadc0cd5fad3a84dde83913bc11c9eae720b"
+    }
+  ],
+  "engine": "spark",
+  "phase": "profil",
+  "events": {
+    "tasks": 17,
+    "disk_spill_B": 0,
+    "shuffle_write_B": 64455860,
+    "shuffle_read_B": 64600777,
+    "executor_cpu_s": 7.535486448,
+    "hosts": [
+      "localhost"
+    ]
+  },
+  "process_s": 12.795615
+}

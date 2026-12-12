@@ -1,0 +1,420 @@
+{
+    "io": {
+        "total_bytes_read": 743949756,
+        "total_bytes_written": 243315803,
+        "total_read_operations": 1949,
+        "total_read_time": 2.008467,
+        "total_write_operations": 1861,
+        "total_write_time": 1.333228
+    },
+    "operator": [
+        {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "name": "RESULT_COLLECTOR",
+            "timing": 0.000009548,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+                {
+                    "extra_info": {
+                        "FORMAT": "PARQUET"
+                    },
+                    "intermediate_rows": 1,
+                    "intermediate_size_bytes": 8,
+                    "name": "COPY_TO_FILE",
+                    "timing": 2.062613866,
+                    "type": "COPY_TO_FILE",
+                    "children": [
+                        {
+                            "extra_info": {
+                                "Projections": [
+                                    "opday",
+                                    "owner",
+                                    "line",
+                                    "journey",
+                                    "extra",
+                                    "pos",
+                                    "stopid",
+                                    "mode",
+                                    "tag_min",
+                                    "tag_max",
+                                    "plan_min",
+                                    "plan_max",
+                                    "meldungen",
+                                    "hi15",
+                                    "lo15",
+                                    "hi30",
+                                    "lo30",
+                                    "hi_ist",
+                                    "lo_ist",
+                                    "hi_cancel",
+                                    "lo_cancel",
+                                    "partday"
+                                ],
+                                "Estimated Cardinality": "2348810"
+                            },
+                            "intermediate_rows": 1725670,
+                            "intermediate_size_bytes": 443344384,
+                            "name": "PROJECTION",
+                            "timing": 0.0007489179999999998,
+                            "type": "PROJECTION",
+                            "children": [
+                                {
+                                    "extra_info": {
+                                        "Groups": [
+                                            "#0",
+                                            "#1",
+                                            "#2",
+                                            "#3",
+                                            "#4",
+                                            "#5",
+                                            "#6"
+                                        ],
+                                        "Aggregates": [
+                                            "min(#7)",
+                                            "min(#8)",
+                                            "max(#9)",
+                                            "min(#10)",
+                                            "max(#11)",
+                                            "count_star()",
+                                            "max(#12)",
+                                            "max(#13)",
+                                            "max(#14)",
+                                            "max(#15)",
+                                            "max(#16)",
+                                            "max(#17)",
+                                            "max(#18)",
+                                            "max(#19)"
+                                        ],
+                                        "Estimated Cardinality": "2348810"
+                                    },
+                                    "intermediate_rows": 1725670,
+                                    "intermediate_size_bytes": 415733664,
+                                    "name": "HASH_GROUP_BY",
+                                    "timing": 9.367562613000004,
+                                    "type": "HASH_GROUP_BY",
+                                    "children": [
+                                        {
+                                            "extra_info": {
+                                                "Projections": [
+                                                    "opday",
+                                                    "owner",
+                                                    "line",
+                                                    "journey",
+                                                    "extra",
+                                                    "pos",
+                                                    "stopid",
+                                                    "mode",
+                                                    "src",
+                                                    "src",
+                                                    "plan_s",
+                                                    "plan_s",
+                                                    "CASE  WHEN (#10) THEN ((#11 + CAST(warnung AS BIGINT))) ELSE NULL::BIGINT END",
+                                                    "CASE  WHEN (#10) THEN ((#11 - CAST(warnung AS BIGINT))) ELSE NULL::BIGINT END",
+                                                    "CASE  WHEN (#13) THEN ((#11 + CAST(warnung AS BIGINT))) ELSE NULL::BIGINT END",
+                                                    "CASE  WHEN (#13) THEN ((#11 - CAST(warnung AS BIGINT))) ELSE NULL::BIGINT END",
+                                                    "(#11 + #14)",
+                                                    "(#11 - #14)",
+                                                    "(#11 + #15)",
+                                                    "(#11 - #15)"
+                                                ],
+                                                "Estimated Cardinality": "2348810"
+                                            },
+                                            "intermediate_rows": 58686725,
+                                            "intermediate_size_bytes": 13739377752,
+                                            "name": "PROJECTION",
+                                            "timing": 0.8796921659999986,
+                                            "type": "PROJECTION",
+                                            "children": [
+                                                {
+                                                    "extra_info": {
+                                                        "Projections": [
+                                                            "opday",
+                                                            "owner",
+                                                            "line",
+                                                            "journey",
+                                                            "extra",
+                                                            "pos",
+                                                            "stopid",
+                                                            "mode",
+                                                            "src",
+                                                            "plan_s",
+                                                            "(t_us <= ((plan_utc - 900) * 1000000))",
+                                                            "((t_us * 4) + 1)",
+                                                            "warnung",
+                                                            "(t_us <= ((plan_utc - 1800) * 1000000))",
+                                                            "CAST(verspaetet AS BIGINT)",
+                                                            "CAST(ausfall AS BIGINT)"
+                                                        ],
+                                                        "Estimated Cardinality": "2348810"
+                                                    },
+                                                    "intermediate_rows": 58686725,
+                                                    "intermediate_size_bytes": 10533385762,
+                                                    "name": "PROJECTION",
+                                                    "timing": 0.7205540940000015,
+                                                    "type": "PROJECTION",
+                                                    "children": [
+                                                        {
+                                                            "extra_info": {
+                                                                "Projections": [
+                                                                    "opday",
+                                                                    "owner",
+                                                                    "line",
+                                                                    "journey",
+                                                                    "extra",
+                                                                    "pos",
+                                                                    "stopid",
+                                                                    "mode",
+                                                                    "src",
+                                                                    "t_us",
+                                                                    "plan_s",
+                                                                    "ausfall",
+                                                                    "plan_utc",
+                                                                    "warnung",
+                                                                    "verspaetet"
+                                                                ],
+                                                                "Estimated Cardinality": "2348810"
+                                                            },
+                                                            "intermediate_rows": 58686725,
+                                                            "intermediate_size_bytes": 10416012400,
+                                                            "name": "PROJECTION",
+                                                            "timing": 0.6066795199999997,
+                                                            "type": "PROJECTION",
+                                                            "children": [
+                                                                {
+                                                                    "extra_info": {
+                                                                        "Projections": [
+                                                                            "opday",
+                                                                            "owner",
+                                                                            "line",
+                                                                            "journey",
+                                                                            "extra",
+                                                                            "pos",
+                                                                            "stopid",
+                                                                            "mode",
+                                                                            "src",
+                                                                            "t_us",
+                                                                            "plan_s",
+                                                                            "status_kv8",
+                                                                            "inaccurate",
+                                                                            "ausfall",
+                                                                            "plan_utc",
+                                                                            "prognose_utc",
+                                                                            "ist_utc"
+                                                                        ],
+                                                                        "Estimated Cardinality": "2348810"
+                                                                    },
+                                                                    "intermediate_rows": 58686725,
+                                                                    "intermediate_size_bytes": 12771046584,
+                                                                    "name": "PROJECTION",
+                                                                    "timing": 0.7038209919999994,
+                                                                    "type": "PROJECTION",
+                                                                    "children": [
+                                                                        {
+                                                                            "extra_info": {
+                                                                                "Projections": [
+                                                                                    "opday",
+                                                                                    "owner",
+                                                                                    "line",
+                                                                                    "journey",
+                                                                                    "extra",
+                                                                                    "pos",
+                                                                                    "stopid",
+                                                                                    "mode",
+                                                                                    "src",
+                                                                                    "t_us",
+                                                                                    "plan_s",
+                                                                                    "status_kv8",
+                                                                                    "inaccurate",
+                                                                                    "ausfall",
+                                                                                    "(opday = '2024-07-14')",
+                                                                                    "expected_s",
+                                                                                    "recorded_s"
+                                                                                ],
+                                                                                "Estimated Cardinality": "2348810"
+                                                                            },
+                                                                            "intermediate_rows": 58686725,
+                                                                            "intermediate_size_bytes": 11898081645,
+                                                                            "name": "PROJECTION",
+                                                                            "timing": 0.027392877999999583,
+                                                                            "type": "PROJECTION",
+                                                                            "children": [
+                                                                                {
+                                                                                    "extra_info": {
+                                                                                        "Projections": [
+                                                                                            "opday",
+                                                                                            "owner",
+                                                                                            "line",
+                                                                                            "journey",
+                                                                                            "extra",
+                                                                                            "pos",
+                                                                                            "stopid",
+                                                                                            "mode",
+                                                                                            "src",
+                                                                                            "t_us",
+                                                                                            "plan_s",
+                                                                                            "expected_s",
+                                                                                            "recorded_s",
+                                                                                            "status_kv8",
+                                                                                            "inaccurate",
+                                                                                            "ausfall"
+                                                                                        ],
+                                                                                        "Estimated Cardinality": "2348810"
+                                                                                    },
+                                                                                    "intermediate_rows": 58686725,
+                                                                                    "intermediate_size_bytes": 11832058984,
+                                                                                    "name": "PROJECTION",
+                                                                                    "timing": 10.266055091000045,
+                                                                                    "type": "PROJECTION",
+                                                                                    "children": [
+                                                                                        {
+                                                                                            "extra_info": {
+                                                                                                "Expression": "((CASE  WHEN ((regexp_extract(TargetDepartureTime, '^[0-9]{2}:[0-5][0-9]:[0-5][0-9]', 0) != '')) THEN ((((CAST(substr(TargetDepartureTime, 1, 2) AS INTEGER) * 3600) + (CAST(substr(TargetDepartureTime, 4, 2) AS INTEGER) * 60)) + CAST(substr(TargetDepartureTime, 7, 2) AS INTEGER))) ELSE NULL::INTEGER END IS NOT NULL) AND (epoch_us(CAST(ArchiveReceipt AS TIMESTAMP WITH TIME ZONE)) IS NOT NULL))",
+                                                                                                "Estimated Cardinality": "2348810"
+                                                                                            },
+                                                                                            "intermediate_rows": 58686725,
+                                                                                            "intermediate_size_bytes": 16092813904,
+                                                                                            "name": "FILTER",
+                                                                                            "timing": 6.280288844000005,
+                                                                                            "type": "FILTER",
+                                                                                            "children": [
+                                                                                                {
+                                                                                                    "bytes_scanned": 550323644,
+                                                                                                    "extra_info": {
+                                                                                                        "Function": "READ_PARQUET",
+                                                                                                        "Projections": [
+                                                                                                            "ArchiveDay",
+                                                                                                            "ArchiveReceipt",
+                                                                                                            "DataOwnerCode",
+                                                                                                            "OperationDate",
+                                                                                                            "LinePlanningNumber",
+                                                                                                            "JourneyNumber",
+                                                                                                            "FortifyOrderNumber",
+                                                                                                            "UserStopOrderNumber",
+                                                                                                            "UserStopCode",
+                                                                                                            "TargetDepartureTime",
+                                                                                                            "ExpectedDepartureTime",
+                                                                                                            "RecordedDepartureTime",
+                                                                                                            "TripStopStatus",
+                                                                                                            "TransportType",
+                                                                                                            "CancelledJourney",
+                                                                                                            "CancelledCall",
+                                                                                                            "PredictionInaccurate"
+                                                                                                        ],
+                                                                                                        "Filters": [
+                                                                                                            "(DataOwnerCode != '')",
+                                                                                                            "(length(OperationDate) = 10)",
+                                                                                                            "(UserStopCode != '')"
+                                                                                                        ],
+                                                                                                        "Estimated Cardinality": "11744051",
+                                                                                                        "Total Files Read": "28",
+                                                                                                        "Filename(s)": "/eins/2024-07-15/2024-07-15-000.parquet, /eins/2024-07-15/2024-07-15-001.parquet, /eins/2024-07-15/2024-07-15-002.parquet, /eins/2024-07-15/2024-07-15-003.parquet, /eins/2024-07-15/2024-07-15-004.parquet, ..."
+                                                                                                    },
+                                                                                                    "intermediate_rows": 58686725,
+                                                                                                    "intermediate_size_bytes": 16092813904,
+                                                                                                    "name": "READ_PARQUET",
+                                                                                                    "row_groups_scanned": 448,
+                                                                                                    "rows_scanned": 58686725,
+                                                                                                    "timing": 2.252941200000013,
+                                                                                                    "total_row_groups_to_scan": 448,
+                                                                                                    "type": "TABLE_SCAN"
+                                                                                                }
+                                                                                            ]
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optimizer": {
+        "aggregate_function_rewriter": 0.000004197,
+        "aggregate_reuse": 0.000011451,
+        "build_side_probe_side": 0.000002746,
+        "column_lifetime": 0.00003164,
+        "common_aggregate": 0.000004628,
+        "common_subexpressions": 0.000219576,
+        "common_subplan": 0.000008115,
+        "cte_filter_pusher": 2.8e-7,
+        "cte_inlining": 0.000005781,
+        "deliminator": 6.22e-7,
+        "duplicate_groups": 0.000029386,
+        "empty_result_pullup": 4.51e-7,
+        "expression_rewriter": 0.000489026,
+        "filter_pullup": 0.000001202,
+        "filter_pushdown": 0.000073299,
+        "grouping_sets": 0.000024086,
+        "in_clause": 0.000005771,
+        "join_elimination": 0.000011812,
+        "join_filter_pushdown": 0.00000518,
+        "join_order": 0.054130174,
+        "late_materialization": 0.000001062,
+        "limit_pushdown": 3.31e-7,
+        "outer_join_simplification": 0.000011151,
+        "partial_aggregate_pushdown": 0.000007053,
+        "partitioned_execution": 6.51e-7,
+        "projection_placement": 0.000045205,
+        "projection_pullup": 0.000038193,
+        "redundant_order_keys": 0.000002906,
+        "regex_range": 5.31e-7,
+        "reorder_filter": 0.000008896,
+        "row_group_pruner": 3.21e-7,
+        "row_number_rewriter": 3.31e-7,
+        "sampling_pushdown": 3e-7,
+        "scalar_fn_pushdown": 0.000007394,
+        "self_join_aggregate": 0.000001312,
+        "statistics_propagation": 0.000082506,
+        "top_n": 3.7e-7,
+        "top_n_window_elimination": 0.000001964,
+        "total_time": 0.055411381,
+        "type_pushdown": 0.000009048,
+        "unnest_rewriter": 0.000001092,
+        "unused_columns": 0.000054713,
+        "window_self_join": 6.71e-7
+    },
+    "physical_planner": {
+        "column_binding": 0.000018485,
+        "create_plan": 0.000051788,
+        "resolve_types": 5.41e-7,
+        "total_time": 0.00009989
+    },
+    "planner": {
+        "binding_time": 0.009925286,
+        "total_time": 0.010083525
+    },
+    "query": {
+        "cpu_time": 33.16835973000006,
+        "sql": "COPY (-- Pro Archivtag und Fahrthalt eine zusammenführbare Zeile.\n-- Die Python-Vorlage setzt nur Zeitumrechnung und Zeitzonenregeln ein.\nWITH roh AS (\n    SELECT OperationDate AS opday, DataOwnerCode AS owner, LinePlanningNumber AS line,\n           JourneyNumber AS journey, FortifyOrderNumber AS extra,\n           UserStopOrderNumber AS pos, UserStopCode AS stopid,\n           coalesce(nullif(TransportType,''),'Unknown') AS mode,\n           ArchiveDay AS src, epoch_us(CAST(ArchiveReceipt AS TIMESTAMPTZ)) AS t_us,\n           CASE WHEN regexp_extract(TargetDepartureTime,'^[0-9]{2}:[0-5][0-9]:[0-5][0-9]',0) <> '' THEN CAST(substr(TargetDepartureTime,1,2) AS INT)*3600 + CAST(substr(TargetDepartureTime,4,2) AS INT)*60 + CAST(substr(TargetDepartureTime,7,2) AS INT) END AS plan_s,\n           CASE WHEN regexp_extract(ExpectedDepartureTime,'^[0-9]{2}:[0-5][0-9]:[0-5][0-9]',0) <> '' THEN CAST(substr(ExpectedDepartureTime,1,2) AS INT)*3600 + CAST(substr(ExpectedDepartureTime,4,2) AS INT)*60 + CAST(substr(ExpectedDepartureTime,7,2) AS INT) END AS expected_s,\n           CASE WHEN regexp_extract(RecordedDepartureTime,'^[0-9]{2}:[0-5][0-9]:[0-5][0-9]',0) <> '' THEN CAST(substr(RecordedDepartureTime,1,2) AS INT)*3600 + CAST(substr(RecordedDepartureTime,4,2) AS INT)*60 + CAST(substr(RecordedDepartureTime,7,2) AS INT) END AS recorded_s,\n           TripStopStatus AS status_kv8, PredictionInaccurate AS inaccurate,\n           CASE WHEN CancelledJourney IN ('1','TRUE','true','J')\n                  OR CancelledCall IN ('1','TRUE','true','J')\n                  OR TripStopStatus IN ('CANCEL','CANCELLED')\n                THEN 1 ELSE 0 END AS ausfall\n    FROM kv8\n    WHERE DataOwnerCode <> '' AND UserStopCode <> '' AND length(OperationDate)=10\n), zeit AS (\n    SELECT *, CASE opday WHEN '2024-07-14' THEN CAST(1720908000 AS BIGINT) + plan_s WHEN '2024-07-15' THEN CAST(1720994400 AS BIGINT) + plan_s WHEN '2024-07-16' THEN CAST(1721080800 AS BIGINT) + plan_s END AS plan_utc,\n              CASE opday WHEN '2024-07-14' THEN CAST(1720908000 AS BIGINT) + expected_s WHEN '2024-07-15' THEN CAST(1720994400 AS BIGINT) + expected_s WHEN '2024-07-16' THEN CAST(1721080800 AS BIGINT) + expected_s END AS prognose_utc,\n              CASE opday WHEN '2024-07-14' THEN CAST(1720908000 AS BIGINT) + recorded_s WHEN '2024-07-15' THEN CAST(1720994400 AS BIGINT) + recorded_s WHEN '2024-07-16' THEN CAST(1721080800 AS BIGINT) + recorded_s END AS ist_utc\n    FROM roh\n    WHERE plan_s IS NOT NULL AND t_us IS NOT NULL\n), wert AS (\n    SELECT *,\n        CASE WHEN ausfall=1 OR prognose_utc IS NULL OR plan_utc IS NULL\n                    OR inaccurate IN ('1','TRUE','true','J') THEN -1\n             WHEN prognose_utc - plan_utc >= 300 THEN 1 ELSE 0 END AS warnung,\n        CASE WHEN status_kv8='PASSED' AND plan_utc IS NOT NULL AND ist_utc IS NOT NULL\n             THEN CASE WHEN ist_utc - plan_utc >= 300 THEN 1 ELSE 0 END END AS verspaetet\n    FROM zeit\n)\nSELECT opday, owner, line, journey, extra, pos, stopid,\n       min(mode) AS mode, min(src) AS tag_min, max(src) AS tag_max,\n       min(plan_s) AS plan_min, max(plan_s) AS plan_max,\n       count(*) AS meldungen,\n       -- Zeitstempel in Mikrosekunden und je zwei Bits für die Werte -1, 0, 1.\n       -- Gegenläufige Sortierung macht Konflikte am letzten Zeitpunkt erkennbar.\n       max(CASE WHEN t_us <= (plan_utc-900)*1000000\n                THEN 4*t_us + 1 + warnung END) AS hi15,\n       max(CASE WHEN t_us <= (plan_utc-900)*1000000\n                THEN 4*t_us + 1 - warnung END) AS lo15,\n       max(CASE WHEN t_us <= (plan_utc-1800)*1000000\n                THEN 4*t_us + 1 + warnung END) AS hi30,\n       max(CASE WHEN t_us <= (plan_utc-1800)*1000000\n                THEN 4*t_us + 1 - warnung END) AS lo30,\n       max(4*t_us + 1 + verspaetet) AS hi_ist,\n       max(4*t_us + 1 - verspaetet) AS lo_ist,\n       max(4*t_us + 1 + ausfall) AS hi_cancel,\n       max(4*t_us + 1 - ausfall) AS lo_cancel,\n       opday AS partday\nFROM wert\nGROUP BY opday, owner, line, journey, extra, pos, stopid) TO '/aus/2024-07-15-teile' (FORMAT PARQUET, COMPRESSION ZSTD, PARTITION_BY (partday))",
+        "total_bytes_scanned": 550323644,
+        "total_intermediate_rows": 472945141,
+        "total_intermediate_size_bytes": 104234668991,
+        "total_row_groups_scanned": 448,
+        "total_row_groups_to_scan": 448,
+        "total_rows_scanned": 58686725,
+        "total_time": 16.873411812
+    },
+    "system": {
+        "blocked_thread_time": 0.157048,
+        "peak_buffer_memory": 1745090582,
+        "peak_streaming_buffer_size": 0,
+        "peak_temp_dir_size": 192708608,
+        "total_bytes_spilled": 158466048,
+        "total_memory_allocated": 5338824704
+    }
+}

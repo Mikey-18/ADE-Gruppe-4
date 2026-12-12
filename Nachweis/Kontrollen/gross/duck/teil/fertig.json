@@ -1,0 +1,88 @@
+{
+  "engine": "duck",
+  "phase": "teil",
+  "variant": "gross",
+  "wall_s": 1.325074,
+  "sql_s": 0.260014,
+  "cpu_s": 0.4324,
+  "reports": [
+    {
+      "version": "2.0.1",
+      "boot_s": 0.076525,
+      "settings": {
+        "threads": 6,
+        "preserve_insertion_order": false,
+        "memory_limit": "4992MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "kontrolle",
+          "wall_s": 0.054572,
+          "cpu_s": 0.083032,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 33157120,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": 0,
+          "duck_buffer_B": 10281644,
+          "duck_spill_B": 0,
+          "rows": 8,
+          "out_B": 4101,
+          "used_updates": 22
+        },
+        {
+          "key": "grenzen",
+          "wall_s": 0.049912,
+          "cpu_s": 0.088126,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 47120384,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": 0,
+          "duck_buffer_B": 12260688,
+          "duck_spill_B": 0,
+          "rows": 10,
+          "out_B": 4839,
+          "used_updates": 34
+        },
+        {
+          "key": "zeit",
+          "wall_s": 0.051683,
+          "cpu_s": 0.051504,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 50581504,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": 0,
+          "duck_buffer_B": 8235322,
+          "duck_spill_B": 0,
+          "rows": 7,
+          "out_B": 12072,
+          "used_updates": 7
+        },
+        {
+          "key": "klein",
+          "wall_s": 0.103847,
+          "cpu_s": 0.209773,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 96935936,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": 0,
+          "duck_buffer_B": 27055221,
+          "duck_spill_B": 0,
+          "rows": 30864,
+          "out_B": 481916,
+          "used_updates": 70422
+        }
+      ],
+      "engine": "duck",
+      "phase": "teil",
+      "process_s": 0.578825,
+      "container_s": 0.9796
+    }
+  ],
+  "mini": true
+}

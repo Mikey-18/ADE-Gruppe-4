@@ -1,0 +1,10 @@
+{
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "docker": "29.10.1",
+  "vcpus": 8,
+  "ram_B": 12544794624,
+  "image": "sha256:f137e0770473c804498fc3686104e515ec849fc6cda2fe676f8c710f3df84d21",
+  "ram_start_B": 8267898880,
+  "ssd_start_B": 2166731026432,
+  "utc": "2026-12-12T09:48:49.523386+00:00"
+}

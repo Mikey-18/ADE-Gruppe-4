@@ -1,0 +1,26 @@
+[
+  {
+    "stage": 0,
+    "task_count": 1,
+    "duration_ms": 296,
+    "input_rows": 0,
+    "shuffle_B": 0,
+    "spill_B": 0
+  },
+  {
+    "stage": 1,
+    "task_count": 15,
+    "duration_ms": 72422,
+    "input_rows": 32671882,
+    "shuffle_B": 117042670,
+    "spill_B": 272714114
+  },
+  {
+    "stage": 3,
+    "task_count": 3,
+    "duration_ms": 8449,
+    "input_rows": 0,
+    "shuffle_B": 0,
+    "spill_B": 0
+  }
+]

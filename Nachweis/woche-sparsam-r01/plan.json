@@ -1,0 +1,36 @@
+{
+  "zeitraum": "woche",
+  "modus": "sparsam",
+  "runde": 1,
+  "budget": {
+    "cores": 2,
+    "mem": 3,
+    "heap": 1664,
+    "workers": 1
+  },
+  "scope": {
+    "von": "2024-07-14",
+    "bis": "2024-07-20",
+    "kalendertage": 7,
+    "archivtage": 7,
+    "fehlend": [],
+    "defekt": [],
+    "xz_B": 6142222292,
+    "roh_B": 156304429927
+  },
+  "code": {
+    "aufbereitung.py": "36ed01a85ac2cec965a8225db1fc7bed66465d46ab87313dd2600d06ad89e46f",
+    "bereit.py": "ce9089a761185b8ca76324a2c0f13535622533e950848df50586101b5621467b",
+    "arbeit.py": "d0c04a58848c017d38d8e7010857b09352e9d0c5f91f19334d947764332a381f",
+    "teilstand.sql": "7525d37d56757cefa6b01b5fc48531e74c4c735010afc642d7a993dd1900b533",
+    "profil.sql": "0aa30bf2223c229b4b3a923bf889239d99fa819cd499bb02f542ad60cff1559c",
+    "zeit.py": "a4f826fbe4a0c0b30b200eb4d8ffc67760b001509a17783f15ebc65cf70582c4",
+    "quellen.py": "64c07fae236902d3cff7b57f3385c1a01dac5c54d1d866fd40fa749a7335ee3f",
+    "basis.py": "ee666215c015c3c14ec8e995efbb0f42742c220af1f776c09f1b470269cfcc9f",
+    "dockerjobs.py": "44ed1eec82188b2898af56de667731daa5890317f63c7359701bb9c026de167a",
+    "start.py": "503c7dc390ea6899d14a676112a500fb8b827bb81d5a43091a8c4c20502bfbcd",
+    "inventar.json": "9e475c6e342d2db5e5e02e6e63a0cf83648a7cbbb2b0f575ac68866922b56a66",
+    "referenz.json": "e93141d7565e1cba3d90bb2ce9e46fd6022ce0e827f0fec9daa21120e8d83a95"
+  },
+  "paketgroesse": 7
+}

@@ -1,0 +1,490 @@
+{
+  "duck": {
+    "2024-07-14": [
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-13/data_0.parquet",
+        "day": "2024-07-13",
+        "bytes": 146173,
+        "sha256": "a38d5b26712daaeb8ac8182deca594ed1e3c4a84cbb93eed481fb4a461cb91a0"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-14/data_0.parquet",
+        "day": "2024-07-14",
+        "bytes": 45171129,
+        "sha256": "f8a6f12e2337efbbb06c0639b91cb5fc5efcc48abe3dca591bb6e149b77cd20d"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-15/data_0.parquet",
+        "day": "2024-07-15",
+        "bytes": 922104,
+        "sha256": "168ddb4c4ec6e113414d6ffe62d5f41c5052d9ef487f6bc5f39b24858ca1fbbf"
+      }
+    ],
+    "2024-07-15": [
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-14/data_0.parquet",
+        "day": "2024-07-14",
+        "bytes": 20835,
+        "sha256": "5fec4228efa4edceff962786dbddd67cf494d901f757d46e3f044c21b5b4c896"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-15/data_0.parquet",
+        "day": "2024-07-15",
+        "bytes": 83995812,
+        "sha256": "9fb0059feadefa11768accfbe7861e811f5f86f55e5e545ea68017b7660c2e65"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-16/data_0.parquet",
+        "day": "2024-07-16",
+        "bytes": 833108,
+        "sha256": "e5372a327da020df02f646b3536076813bfd19e189d3bfe08268ed60e4ccccda"
+      }
+    ],
+    "2024-07-16": [
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-15/data_0.parquet",
+        "day": "2024-07-15",
+        "bytes": 35724,
+        "sha256": "e6b3f7de4f2aa722e01ebf232f270824c68013449475d491f53dfeafd385a0ac"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-16/data_0.parquet",
+        "day": "2024-07-16",
+        "bytes": 84169023,
+        "sha256": "ffc3bca8efdac30e32631d9efd8154136399e8066ed85542168efbb9cae50bce"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-17/data_0.parquet",
+        "day": "2024-07-17",
+        "bytes": 822538,
+        "sha256": "4fb13c432ca0df4ae8c14cc0cbcbbcb0495078481d526f9d988a367275a94e97"
+      }
+    ],
+    "2024-07-17": [
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-17/data_0.parquet",
+        "day": "2024-07-17",
+        "bytes": 75259289,
+        "sha256": "8bc43d82d2a026fb600b66ce57202be335d21a7dac19b607b770625e113ff62c"
+      },
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-18/data_0.parquet",
+        "day": "2024-07-18",
+        "bytes": 948203,
+        "sha256": "545e3d307f2ab3842257538858ab1a30bd00be7c1491d543307f79fed534bf93"
+      }
+    ],
+    "2024-07-18": [
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-17/data_0.parquet",
+        "day": "2024-07-17",
+        "bytes": 42160,
+        "sha256": "7ed4ab8a42c0669df1bfdaff1e783a1f36903d6bbc15593032c71e5fc7077741"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-18/data_0.parquet",
+        "day": "2024-07-18",
+        "bytes": 77264631,
+        "sha256": "8ab710fb502ddbbfc9191474abd4f0cd5b4f27b3d575f64dd5340fb94dd3a823"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-19/data_0.parquet",
+        "day": "2024-07-19",
+        "bytes": 948269,
+        "sha256": "e9ce8f191526f04fbaf7b9fa1c97e3fc8dc427e369d0aca72d28a6dff2ea9aaf"
+      }
+    ],
+    "2024-07-19": [
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-19/data_0.parquet",
+        "day": "2024-07-19",
+        "bytes": 71580703,
+        "sha256": "eeb529bf8bb125703727befd00c5e6eb4f87a4b12478152c86420d6e50975d01"
+      },
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-20/data_0.parquet",
+        "day": "2024-07-20",
+        "bytes": 542404,
+        "sha256": "d6d6319dad79d2af02090ad4d3c6025a3dc36d6a2dac007d36b8f4b59ebbc69b"
+      }
+    ],
+    "2024-07-20": [
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-19/data_0.parquet",
+        "day": "2024-07-19",
+        "bytes": 80278,
+        "sha256": "2763efc421b60580fb766b859ab95aa036086230ed02ca91816a94758383005e"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-20/data_0.parquet",
+        "day": "2024-07-20",
+        "bytes": 55358587,
+        "sha256": "afcbc80b1d2602e86ba0119f0473f2a7018cde613915c5886c7dafffefd553a7"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-21/data_0.parquet",
+        "day": "2024-07-21",
+        "bytes": 566315,
+        "sha256": "d4c4f91c618b858488cd25adaf5d0685b73583ff6e18f135030f78c6c2e55a2f"
+      }
+    ]
+  },
+  "spark": {
+    "2024-07-14": [
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-13/part-00000-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-13",
+        "bytes": 66378,
+        "sha256": "2c1d08745aea34f68ca4f6a9359e0d0c6a0f2352fe22ab8e9ab7dcbf1a1df27e"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-13/part-00001-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-13",
+        "bytes": 47123,
+        "sha256": "fcd065eac993da0c6019b4f567d9a4a3c838e8fec7c8eb3d02cc0be3eedaa7e8"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-13/part-00002-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-13",
+        "bytes": 61348,
+        "sha256": "335519b1ae2528b8510188870168023f97364bb5bccd6679af55b88bd225029b"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-14/part-00000-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-14",
+        "bytes": 13897771,
+        "sha256": "32b038e622a67f3e6a1400de47ba39b1a0235aa38a76a67f1be3560a49166a93"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-14/part-00001-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-14",
+        "bytes": 9594415,
+        "sha256": "a012efc650c373eae9f7ec9033d5b914025bd272e99a19c24bae4c79bc55e3e6"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-14/part-00002-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-14",
+        "bytes": 13885654,
+        "sha256": "afe5fca5143d646be9ea9a12f92f59b05db24fb4a8fc297a2ac8c814be45c3e3"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-15/part-00000-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 287667,
+        "sha256": "6b3194ba4897f7e6927a07bc74cecc942e6ac73daf740cf72519797a0ea7b4ad"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-15/part-00001-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 221668,
+        "sha256": "20591135af4acc7175e96c32726f05f60b708cb20a47b42eaf7c1bd20cbe600a"
+      },
+      {
+        "file": "prozess/2024-07-14-teile/partday=2024-07-15/part-00002-47818c92-c2bd-4d06-a41f-bf7304891cd6.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 284235,
+        "sha256": "e11dcfe709546d66b72a4be8637babcad92bcdb2740c631a31ea5b9f8cda4242"
+      }
+    ],
+    "2024-07-15": [
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-14/part-00000-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-14",
+        "bytes": 14837,
+        "sha256": "f110dfed94b7960d401f1c2b3efe9ae19e4a9caf0255cfa8cd7cf877972a1c4e"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-14/part-00001-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-14",
+        "bytes": 14039,
+        "sha256": "b6bef78a2243a79b4b8e2f264eb645caaa2816804be106c050910c55013536ef"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-14/part-00002-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-14",
+        "bytes": 13860,
+        "sha256": "a12e3c077f7669f18f226f9da89e796142c636da3343182239fcb2757ce5b39a"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-15/part-00000-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 26038524,
+        "sha256": "c4763dd9f46cd7c97b4b139240ae9337520517325afcb77dd675dd6788d14627"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-15/part-00001-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 24018780,
+        "sha256": "745c23c9d97d9556eaa9c6ef3b72dd9bfdd2b5e2fb35dce1b246e17251771a2a"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-15/part-00002-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 19709343,
+        "sha256": "33697ff40245ca7181fd6feb2befc3e2e0c8e9d163cae4003d12b5a0a9c0d2e5"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-16/part-00000-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-16",
+        "bytes": 288054,
+        "sha256": "90607c9bb005d6ebc66b0dc773af68bb22e9daa5212a34c098597c6689fc8e97"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-16/part-00001-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-16",
+        "bytes": 269774,
+        "sha256": "c6c29125bec467af3f18d49d3bc60db082231b3ae8d19eab47145be0073eeeef"
+      },
+      {
+        "file": "prozess/2024-07-15-teile/partday=2024-07-16/part-00002-bda687f8-d8a6-49f3-bcd7-d03a73ba567f.c000.zstd.parquet",
+        "day": "2024-07-16",
+        "bytes": 230160,
+        "sha256": "0ea3fffe190561fad7452cb61058913f59d3a3687dbf08c5389ef5be0ba69154"
+      }
+    ],
+    "2024-07-16": [
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-15/part-00000-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 20892,
+        "sha256": "2684043710c6e7236b27299d7e2613196a6909fa9eabc928910f766332ea82a1"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-15/part-00001-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 19797,
+        "sha256": "1607537863e613e2e45d05629b3bd1e81efa701ab767f19c1b73b011603ab634"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-15/part-00002-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-15",
+        "bytes": 18803,
+        "sha256": "373fe59d078fe4b5d4609f4eb3af2eee75ecf6c321b7d87bb3e623b46b8a9895"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-16/part-00000-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-16",
+        "bytes": 26215551,
+        "sha256": "b3d9fb41d863379adac57563e2efd72208253b01eeeb369cf0cdc3fd407d98cb"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-16/part-00001-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-16",
+        "bytes": 24196721,
+        "sha256": "0f0f27cf521ec514623a030186b0a36c8858a78cda356c2ba4ea311508a2b360"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-16/part-00002-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-16",
+        "bytes": 19854572,
+        "sha256": "a9b10b89d2e50cf7ee9af424c752399eb32eb5e6c7d433cfe3d15236874f1ff4"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-17/part-00000-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 280447,
+        "sha256": "45d79e16e27b51f215f4682806de28df2a406c90197fefb0383c05b38c71c467"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-17/part-00001-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 266672,
+        "sha256": "f7d1400dded41286ae81aea4aac506a6e28eeb9c1865b2a8df829a9b90594a49"
+      },
+      {
+        "file": "prozess/2024-07-16-teile/partday=2024-07-17/part-00002-745451a9-a3ac-4c2a-ad4f-ebbf7cf5588b.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 226720,
+        "sha256": "5673b64d0ab579c2871627aad75ee9ff78f563168cb58e409a9f813e97d84ec4"
+      }
+    ],
+    "2024-07-17": [
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-17/part-00000-7a52efe9-46a9-4535-bbe3-fc8bb2a5e306.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 23252534,
+        "sha256": "21b2fc7e5cc0ed89996299247403c737219942da657aab97002905b39eca2050"
+      },
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-17/part-00001-7a52efe9-46a9-4535-bbe3-fc8bb2a5e306.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 21526773,
+        "sha256": "3f1a09fb7e42dfba872542b1be92e30a642043c89a4682c5245e36a396d2a260"
+      },
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-17/part-00002-7a52efe9-46a9-4535-bbe3-fc8bb2a5e306.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 17642621,
+        "sha256": "f74536f1316dd0312b65c52ee8846e6e35b3abd91577d65f7208babd15b56c0a"
+      },
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-18/part-00000-7a52efe9-46a9-4535-bbe3-fc8bb2a5e306.c000.zstd.parquet",
+        "day": "2024-07-18",
+        "bytes": 318628,
+        "sha256": "17bf0bd2482bd4766dadc55680be907d399f488c8253b66dab2137e9faf8ce29"
+      },
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-18/part-00001-7a52efe9-46a9-4535-bbe3-fc8bb2a5e306.c000.zstd.parquet",
+        "day": "2024-07-18",
+        "bytes": 295640,
+        "sha256": "0cefff5df61378b3d41e8599328cfebcfc000d4554e22ffbd5fea4b867464d4d"
+      },
+      {
+        "file": "prozess/2024-07-17-teile/partday=2024-07-18/part-00002-7a52efe9-46a9-4535-bbe3-fc8bb2a5e306.c000.zstd.parquet",
+        "day": "2024-07-18",
+        "bytes": 254295,
+        "sha256": "916c549a17b36f9a7f71501e8d036af2be499e5737d15c1449fe14c95f23f822"
+      }
+    ],
+    "2024-07-18": [
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-17/part-00000-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 22931,
+        "sha256": "1f24262c8fb5f4f3ef919451ec3ebfa01c94cff92ca831a1ba43c87a1662af5b"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-17/part-00001-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 22241,
+        "sha256": "801f32eda655c595be49d742073da454ae169d1a26b00e3de262d465ac06dcc7"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-17/part-00002-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-17",
+        "bytes": 20010,
+        "sha256": "0844f47c7273e7ef3adc3d53a708526fd830b70da098eec5af3e4012ad452a43"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-18/part-00000-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-18",
+        "bytes": 23872396,
+        "sha256": "9d672e84bfba98bf6cd3b844a30614ac1f696e1074afe25317db9d91bf95036a"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-18/part-00001-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-18",
+        "bytes": 22087016,
+        "sha256": "ed6e8d86d3e35d5f6f596fa79c265563a5d099927bf2f0238c934a7865526c31"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-18/part-00002-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-18",
+        "bytes": 18116355,
+        "sha256": "54cca2f0944fe0bf8c758878f0bb3c11d6d0225bb0553dbad7883433ec740e23"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-19/part-00000-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 329912,
+        "sha256": "f04398fbba1a6e6e5f35873e9381aac4e21d88c3b9899447f888d5bde73667d8"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-19/part-00001-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 307884,
+        "sha256": "8a25a986494dc253defc3ac2727b566ff7cabd3bcd180b6c022643a50f9a77dc"
+      },
+      {
+        "file": "prozess/2024-07-18-teile/partday=2024-07-19/part-00002-ff54dfec-0e26-4d8e-a236-7d08ce88cd7f.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 264369,
+        "sha256": "e3403908e690909d61c7f5925db50f569f830d8b59400864fd5b705cf559bf6e"
+      }
+    ],
+    "2024-07-19": [
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-19/part-00000-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 21864356,
+        "sha256": "e5c152194a59ec26772da4f70cf25ba8ebbbf5c0d797eafe92d7773b91cc8843"
+      },
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-19/part-00001-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 20160681,
+        "sha256": "f61f23e6a229cfeca327e8215c92df618115667d1050dcc30ef8b6ea7271e457"
+      },
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-19/part-00002-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 16734007,
+        "sha256": "3c5a644481416cc65e461fc7fddfc33489e566909f59430ffe8c5cc3ff45cff2"
+      },
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-20/part-00000-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "day": "2024-07-20",
+        "bytes": 200417,
+        "sha256": "1b9a898e02604c3c9e1584b0c3a3d8bf7eb36fea731251dce5abd120f58c382f"
+      },
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-20/part-00001-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "day": "2024-07-20",
+        "bytes": 191013,
+        "sha256": "713f01274184409411e001f3be8a3dd86b755532264b386f1b6c1d004ce9b240"
+      },
+      {
+        "file": "prozess/2024-07-19-teile/partday=2024-07-20/part-00002-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "day": "2024-07-20",
+        "bytes": 162526,
+        "sha256": "af8098452ec0376699466495867bbb01a9c9ae4131753ef8d88097cde93c3ead"
+      }
+    ],
+    "2024-07-20": [
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-19/part-00000-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 34299,
+        "sha256": "5f1c08f14d289114f3004acd49f0240dcad886ca6da94414133f4b0fc2316230"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-19/part-00001-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 39529,
+        "sha256": "16e957988a37772cf5c5fa2396a6deb7e5835c213653e00cf2399f93b61fe6d4"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-19/part-00002-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-19",
+        "bytes": 34171,
+        "sha256": "5097d73bb9d7d7fbbaa342341cc79aeaa9ef6f5e335f6366c0328343246a809b"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-20/part-00000-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-20",
+        "bytes": 14347205,
+        "sha256": "b4afacb111811c17a29212831f7e1cf45517cbc25223558c3e213bbe35367d34"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-20/part-00001-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-20",
+        "bytes": 17070418,
+        "sha256": "981dcaf394a86a5f71228235745e89d4f59fc09c5f05fd8fc36bb55126e9d757"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-20/part-00002-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-20",
+        "bytes": 14399984,
+        "sha256": "962f0d4b8a42a30d71d41216cab3234538e23a6e9ae593ce35e915ba7f211b6f"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-21/part-00000-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-21",
+        "bytes": 170910,
+        "sha256": "f8568e8de62f577ab58b2c6d51423c61405a8ef38e2b4037f9891a2f03217d8d"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-21/part-00001-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-21",
+        "bytes": 201229,
+        "sha256": "cdc0c1df20e13f054efc028573369e1fe80a8885eb594843cd40367078f984e5"
+      },
+      {
+        "file": "prozess/2024-07-20-teile/partday=2024-07-21/part-00002-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "day": "2024-07-21",
+        "bytes": 173146,
+        "sha256": "91e20c367b7c3dd1fe3fedf72ffaaaa75e1e9e0a9fe34efc740465f3c96c49db"
+      }
+    ]
+  }
+}

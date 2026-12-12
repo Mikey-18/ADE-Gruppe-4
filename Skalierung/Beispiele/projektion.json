@@ -1,0 +1,19 @@
+{
+  "2020-01-25.raw": {
+    "day": "2020-01-25",
+    "sha256": "f2f0c959dc8fa99b3ff936859e823317be875f4127279c612c1f964729d62258",
+    "updates": 178,
+    "missing": [
+      "PredictionInaccurate",
+      "TransportType"
+    ],
+    "canonical_sha256": "9f00a73315cdd7d2ac18232c29cdae6499c2aefb30be866d18062a399b35a391"
+  },
+  "warnmeldungen.raw": {
+    "day": "2024-07-15",
+    "sha256": "c94b95380ba5ac66194e9ff78009f1b1f001fa4575b88a5dbd981966a9cb15e4",
+    "updates": 22,
+    "missing": [],
+    "canonical_sha256": "c78a40d58d3388d3b1e5aab99655a2c1cbf287e6768fcba26fb710cd4c4dc4cb"
+  }
+}

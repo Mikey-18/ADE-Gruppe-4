@@ -1,0 +1,230 @@
+{
+  "engine": "duck",
+  "phase": "teil",
+  "variant": "verteilt",
+  "wall_s": 1.483395,
+  "sql_s": 0.236933,
+  "cpu_s": 0.4986,
+  "reports": [
+    {
+      "version": "2.0.1",
+      "boot_s": 0.07622,
+      "settings": {
+        "threads": 2,
+        "preserve_insertion_order": false,
+        "memory_limit": "1664MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "kontrolle",
+          "wall_s": 0.068407,
+          "cpu_s": 0.032468,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 29290496,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 5,
+          "out_B": 3740,
+          "used_updates": 8
+        },
+        {
+          "key": "grenzen",
+          "wall_s": 0.039937,
+          "cpu_s": 0.028717,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 40103936,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 10,
+          "out_B": 4699,
+          "used_updates": 12
+        },
+        {
+          "key": "zeit",
+          "wall_s": 0.045717,
+          "cpu_s": 0.034854,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 40980480,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 3,
+          "out_B": 8329,
+          "used_updates": 3
+        },
+        {
+          "key": "klein",
+          "wall_s": 0.082872,
+          "cpu_s": 0.075038,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 55623680,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 8769,
+          "out_B": 140293,
+          "used_updates": 22597
+        }
+      ],
+      "engine": "duck",
+      "phase": "teil",
+      "process_s": 0.591629,
+      "container_s": 1.0585
+    },
+    {
+      "version": "2.0.1",
+      "boot_s": 0.085557,
+      "settings": {
+        "threads": 2,
+        "preserve_insertion_order": false,
+        "memory_limit": "1664MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "kontrolle",
+          "wall_s": 0.041362,
+          "cpu_s": 0.031713,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 29306880,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 5,
+          "out_B": 3849,
+          "used_updates": 7
+        },
+        {
+          "key": "grenzen",
+          "wall_s": 0.04698,
+          "cpu_s": 0.029594,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 39997440,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 9,
+          "out_B": 4096,
+          "used_updates": 11
+        },
+        {
+          "key": "zeit",
+          "wall_s": 0.052824,
+          "cpu_s": 0.024345,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 41418752,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 2,
+          "out_B": 5586,
+          "used_updates": 2
+        },
+        {
+          "key": "klein",
+          "wall_s": 0.08632,
+          "cpu_s": 0.082171,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 55541760,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 11080,
+          "out_B": 165434,
+          "used_updates": 23234
+        }
+      ],
+      "engine": "duck",
+      "phase": "teil",
+      "process_s": 0.567115,
+      "container_s": 1.0365
+    },
+    {
+      "version": "2.0.1",
+      "boot_s": 0.085121,
+      "settings": {
+        "threads": 2,
+        "preserve_insertion_order": false,
+        "memory_limit": "1664MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "kontrolle",
+          "wall_s": 0.041265,
+          "cpu_s": 0.031748,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 29278208,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 5,
+          "out_B": 3721,
+          "used_updates": 7
+        },
+        {
+          "key": "grenzen",
+          "wall_s": 0.042381,
+          "cpu_s": 0.021579,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 39976960,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 10,
+          "out_B": 4863,
+          "used_updates": 11
+        },
+        {
+          "key": "zeit",
+          "wall_s": 0.038925,
+          "cpu_s": 0.027635,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 41172992,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 2,
+          "out_B": 5786,
+          "used_updates": 2
+        },
+        {
+          "key": "klein",
+          "wall_s": 0.10021,
+          "cpu_s": 0.078712,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 57737216,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 13439,
+          "out_B": 189867,
+          "used_updates": 24591
+        }
+      ],
+      "engine": "duck",
+      "phase": "teil",
+      "process_s": 0.566862,
+      "container_s": 1.0244
+    }
+  ],
+  "mini": true
+}

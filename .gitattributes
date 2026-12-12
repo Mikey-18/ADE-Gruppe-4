@@ -1,21 +1,13 @@
-* text=auto
-.gitattributes text eol=lf
-*.md text eol=lf
-*.py text eol=lf
-*.sh text eol=lf
-*.yaml text eol=lf
-Messplan/*.json text eol=lf
-tests/warnfaelle.json text eol=lf
-*.ps1 text eol=lf
-*.cc text eol=lf
-Dockerfile text eol=lf
-# Bytegenaue Eingaben, geprüfte Programmkopien und archivierte Messdateien.
-image/programme/** -text
-Eingaben/** -text
-tests/warnmeldungen.raw -text
-Ergebnisse/** -text
-Setup/software.json -text
-Kontrollen/Referenz/** -text
-Bericht/*.csv -text
-Bericht/*.json text eol=lf
-Bericht/*.pdf binary
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.parquet binary
+*.pdf binary
+*.raw -text
+*.xz binary
+# Die Messnachweise einschließlich CSV-Dateien behalten die ursprünglichen Bytes.
+Nachweis/** -text whitespace=cr-at-eol linguist-generated=true
+Nachweis/**/prozess/*-aqe-final.txt -whitespace
+Nachweis/README.md text eol=lf linguist-generated=false
+Skalierung/inventar.json linguist-generated=true
+Skalierung/Beispiele/** whitespace=cr-at-eol linguist-generated=true
+docs/*.pdf binary

@@ -1,0 +1,24 @@
+2026-12-12T09:48:49.528057+00:00 Start oder Fortsetzung {'modus': 'sparsam', 'zeitraum': 'woche', 'archivtage': 7}
+2026-12-12T09:48:49.529672+00:00 Eingabe {'tag': '2024-07-14', 'block': 1, 'von': 1}
+2026-12-12T09:48:49.690169+00:00 Eingabe {'tag': '2024-07-15', 'block': 1, 'von': 1}
+2026-12-12T09:48:49.985031+00:00 Eingabe {'tag': '2024-07-16', 'block': 1, 'von': 1}
+2026-12-12T09:48:50.297693+00:00 Eingabe {'tag': '2024-07-17', 'block': 1, 'von': 1}
+2026-12-12T09:48:50.599397+00:00 Eingabe {'tag': '2024-07-18', 'block': 1, 'von': 1}
+2026-12-12T09:48:50.894471+00:00 Eingabe {'tag': '2024-07-19', 'block': 1, 'von': 1}
+2026-12-12T09:51:37.687298+00:00 Eingabe {'tag': '2024-07-20', 'block': 1, 'von': 1}
+2026-12-12T09:53:46.809143+00:00 SQL {'block': 'block-0001', 'system': 'duck', 'aufgabe': 'teil', 'einheiten': 7}
+2026-12-12T09:55:24.065547+00:00 SQL abgeschlossen {'system': 'duck', 'sql_s': 95.853194, 'mit_start_s': 97.253951}
+2026-12-12T09:55:24.067010+00:00 SQL {'block': 'block-0001', 'system': 'spark', 'aufgabe': 'teil', 'einheiten': 7}
+2026-12-12T10:08:55.928074+00:00 SQL abgeschlossen {'system': 'spark', 'sql_s': 806.626626, 'mit_start_s': 811.859142}
+2026-12-12T10:08:57.075775+00:00 Eingabeblock gesichert {'block': 1, 'tage': 7, 'gesamt': 7}
+2026-12-12T10:08:57.082509+00:00 SQL {'block': 'block-0001', 'system': 'spark', 'aufgabe': 'profil', 'einheiten': 7}
+2026-12-12T10:09:36.004452+00:00 SQL abgeschlossen {'system': 'spark', 'sql_s': 34.261065, 'mit_start_s': 38.920105}
+2026-12-12T10:09:36.005754+00:00 SQL {'block': 'block-0001', 'system': 'duck', 'aufgabe': 'profil', 'einheiten': 7}
+2026-12-12T10:09:41.486024+00:00 SQL abgeschlossen {'system': 'duck', 'sql_s': 4.466616, 'mit_start_s': 5.47818}
+2026-12-12T10:09:41.516846+00:00 Profilblock identisch {'block': 1, 'bis': '2024-07-19'}
+2026-12-12T10:09:41.518042+00:00 SQL {'block': 'block-0002', 'system': 'duck', 'aufgabe': 'profil', 'einheiten': 2}
+2026-12-12T10:09:43.108030+00:00 SQL abgeschlossen {'system': 'duck', 'sql_s': 0.693414, 'mit_start_s': 1.588248}
+2026-12-12T10:09:43.109273+00:00 SQL {'block': 'block-0002', 'system': 'spark', 'aufgabe': 'profil', 'einheiten': 2}
+2026-12-12T10:09:56.732649+00:00 SQL abgeschlossen {'system': 'spark', 'sql_s': 9.743403, 'mit_start_s': 13.621696}
+2026-12-12T10:09:56.738030+00:00 Profilblock identisch {'block': 2, 'bis': '2024-07-21'}
+2026-12-12T10:09:56.821231+00:00 Bestanden {'profilzeilen': 9395, 'sha256': '439b47b84270f4250d0599c7cadda5ad326c9fa9458deeeb8d7691e8d90c2265'}

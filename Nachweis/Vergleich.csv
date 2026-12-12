@@ -1,0 +1,3 @@
+﻿Fenster;Modus;Runde;Tage;Meldungen;System;Teilstaende_s;Zusammenfuehren_s;SQL_s;Mit_Start_s;CPU_Container_s;RAM_anon_GiB;Auslagerung_MB;Shuffle_MB;Zeilen;SHA256
+woche;sparsam;1;7;350946303;duck;95,8532;5,16;101,0132;104,3204;196,874;1,66;568,132;;9395;439b47b84270f4250d0599c7cadda5ad326c9fa9458deeeb8d7691e8d90c2265
+woche;sparsam;1;7;350946303;spark;806,6266;44,0045;850,6311;864,4009;1588,22;2,098;2873,034;1984,761;9395;439b47b84270f4250d0599c7cadda5ad326c9fa9458deeeb8d7691e8d90c2265

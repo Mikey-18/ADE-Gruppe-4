@@ -1,0 +1,375 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% Hochschule Karlsruhe, ADE, Gruppe 4. Zweimal pdfLaTeX ausführen.
+% Alle Abbildungen und Codebeispiele sind in dieser Datei enthalten.
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[margin=0mm,noheadfoot]{geometry}
+\usepackage{lmodern}
+\usepackage{tgtermes}
+\IfFileExists{T1Inter-LF.fd}{\renewcommand{\sfdefault}{Inter-LF}}{\renewcommand{\sfdefault}{lmss}}
+\usepackage{inconsolata,textcomp}
+\usepackage{xcolor,graphicx,tikz,listings}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={DuckDB und Spark SQL im Vergleich – KV8 im Wochenversuch},
+pdfauthor={Gruppe 4, Advanced Data Engineering, Hochschule Karlsruhe},
+pdfsubject={Archivierte Abfahrtsprognosen im niederländischen Nahverkehr},
+pdfkeywords={DuckDB, Spark SQL, Parquet, KV8, HKA, Skalierbarkeit},pdflang={de-DE},pdfdisplaydoctitle=true}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=5000
+\definecolor{Red}{HTML}{D62305}
+\definecolor{Violet}{HTML}{64378C}
+\definecolor{Green}{HTML}{216A15}
+\definecolor{Ink}{HTML}{1F2228}
+\definecolor{Grey}{HTML}{545862}
+\definecolor{Line}{HTML}{CDD0D6}
+\definecolor{Soft}{HTML}{F4F4F6}
+\definecolor{Rose}{HTML}{FCF1EE}
+\definecolor{Lilac}{HTML}{F3EFF7}
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\sft}[2]{\sffamily\fs{#1}{#2}}
+\newcommand{\bd}[2]{\sffamily\bfseries\fs{#1}{#2}}
+\newcommand{\mo}[1]{{\ttfamily #1}}
+\newcommand{\ab}[1]{{\color{Red}\bfseries #1}}
+\newcommand{\src}[2]{\href{#1}{\textcolor{Violet}{#2}}}
+\newcommand{\Small}[4]{\node[anchor=north west,font=\sft{8.45}{11.5},text=Grey,text width=#3mm,align=left] at (#1,#2) {#4};}
+\newcommand{\Body}[4]{\node[anchor=north west,font=\rmfamily\fs{11.3}{14.6},text width=#3mm,align=left] at (#1,#2) {#4};}
+\newcommand{\Sub}[4]{\node[anchor=north west,font=\bd{11.7}{14.2},text width=#3mm,align=left] at (#1,#2) {#4};}
+\newcommand{\LabelA}[3]{\node[anchor=west,font=\bd{8.2}{9.5},text=Red] at (#1,#2) {#3};}
+\newcommand{\Note}[3]{\node[anchor=west,font=\sft{8.4}{10.4},text=Grey] at (#1,#2) {#3};}
+\newcommand{\R}[3]{\node[anchor=east,font=\sft{9.25}{11}] at (#1,#2) {#3};}
+\newcommand{\LeftA}[3]{\node[anchor=west,font=\sft{9.25}{11}] at (#1,#2) {#3};}
+\newcommand{\B}[3]{\node[anchor=west,font=\bd{9.25}{11}] at (#1,#2) {#3};}
+\newcommand{\HR}[1]{\draw[Line,line width=.42pt] (17,#1)--(193,#1);}
+\newcommand{\Strong}[1]{\draw[Ink,line width=.67pt] (17,#1)--(193,#1);}
+\newcommand{\Title}[2]{\node[anchor=west,font=\bd{21}{25}] at (16.5,31.2) {#1};
+    \node[anchor=north west,text width=175.6mm,align=left,font=\rmfamily\fs{12.2}{15.3},text=Grey] at (17,40) {#2};}
+\newcommand{\pagebegin}[2]{\thispagestyle{empty}\null\begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt,text=Ink},
+arr/.style={draw=Grey,line width=.65pt,-{Stealth[length=2mm,width=1.6mm]}},
+panel/.style={draw=Line,fill=white,line width=.55pt}]
+\node[anchor=west,font=\bd{13.1}{15},text=Red] at (16.8,12.7) {HKA};
+\node[anchor=west,font=\sft{8.55}{10}] at (30,12.9) {Hochschule Karlsruhe\quad\textcolor{Grey}{/}\quad Advanced Data Engineering};
+\node[anchor=east,font=\bd{8.05}{10},text=Violet] at (193,12.9) {#2};
+\draw[Red,line width=.96pt] (17,18.3)--(193,18.3);
+\HR{280.3}
+\Note{17}{286.1}{Gruppe 4\enspace / \enspace KV8\enspace / \enspace 12. Dezember 2026}
+\node[anchor=east,font=\bd{8.7}{10}] at (193,286.1) {#1\quad \textcolor{Grey}{/}\quad 08};}
+\newcommand{\pageend}{\end{scope}\end{tikzpicture}\newpage}
+\newcommand{\picbox}[5]{\draw[panel] (#1,#2) rectangle ++(#3,14);
+\node[anchor=west,font=\bd{9.3}{11}] at ({#1+3},{#2+4.4}) {#4};
+\node[anchor=west,font=\sft{8.05}{10},text=Grey] at ({#1+3},{#2+9.9}) {#5};}
+\lstdefinestyle{ade}{basicstyle=\ttfamily\fs{9.35}{12.2}\color{Ink},columns=fullflexible,
+  keepspaces=true,showstringspaces=false,upquote=true,aboveskip=0pt,belowskip=0pt,
+  keywordstyle=\bfseries\color{Violet},stringstyle=\color{Red},commentstyle=\color{Green},
+  morekeywords={FILTER,OVER,PARTITION,WITH,END,THEN,ELSE,WHEN,CASE,AND,OR,IS,MIN,MAX,COUNT,NULL,GROUP,BY,AS,WHERE,SELECT,FROM,IN,SET},
+  emph={t_us,plan_utc,prognose_utc,ist_utc},emphstyle=\color{Red}}
+\newsavebox{\casebox}\newsavebox{\maxbox}\newsavebox{\profilebox}\newsavebox{\shellbox}
+\begin{document}
+\begin{lrbox}{\casebox}\begin{minipage}{164mm}
+\begin{lstlisting}[language=SQL,style=ade]
+CASE WHEN ausfall=1 OR prognose_utc IS NULL OR plan_utc IS NULL
+          OR inaccurate IN ('1','TRUE','true','J') THEN -1
+     WHEN prognose_utc - plan_utc >= 300 THEN 1 ELSE 0 END AS warnung
+\end{lstlisting}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\maxbox}\begin{minipage}{164mm}
+\begin{lstlisting}[language=SQL,style=ade]
+-- 900 Sekunden entsprechen 15 Minuten Vorlauf.
+max(CASE WHEN t_us <= (plan_utc-900)*1000000
+         THEN 4*t_us + 1 + warnung END) AS hi15,
+max(CASE WHEN t_us <= (plan_utc-900)*1000000
+         THEN 4*t_us + 1 - warnung END) AS lo15
+\end{lstlisting}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\profilebox}\begin{minipage}{164mm}
+\begin{lstlisting}[language=SQL,style=ade]
+SELECT opday, owner, line, mode,
+       count(*) FILTER (WHERE ist=1 AND w15=1) AS tp15,
+       count(*) FILTER (WHERE ist=0 AND w15=1) AS fp15,
+       count(*) FILTER (WHERE ist=1 AND w15=0) AS fn15
+FROM bewertet
+GROUP BY opday, owner, line, mode
+\end{lstlisting}
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\shellbox}\begin{minipage}{164mm}
+\begin{lstlisting}[style=ade,morekeywords={Nacht,cmd,python,Set,Location},emph={monat,jahr,sechs}]
+Set-Location 'E:\ADE-KV8\Docker-WSL2\Skalierung'
+python .\start.py plan
+.\Nacht.cmd monat sparsam 8
+\end{lstlisting}
+\end{minipage}\end{lrbox}
+
+\pagebegin{01}{VERSUCHSBERICHT}
+\LabelA{17}{29.6}{NIEDERLÄNDISCHER NAHVERKEHR\enspace /\enspace KV8-ARCHIV}
+\node[anchor=west,font=\bd{23.8}{27}] at (16.5,41.5) {DuckDB und Spark SQL im Vergleich};
+\node[anchor=north west,text width=175.6mm,align=left,font=\rmfamily\fs{13.1}{16.2},text=Grey] at (17,51.2)
+{Wie viel Rechenzeit braucht es, um aus archivierten Verkehrsmeldungen festzustellen, welche Abfahrtsverspätungen 30 und 15 Minuten im Voraus erkennbar waren?};
+\HR{69.7}
+\foreach \x/\num/\lab in {17/{350.946.303}/{KV8-Meldungszeilen},80.3/{10.130.513}/{Fahrthalte},142/{9.395}/{Profilzeilen}}{
+    \node[anchor=west,font=\bd{16.9}{19}] at (\x,79.8) {\num};
+    \Note{\x}{88.6}{\lab}}
+\HR{96}
+\LabelA{17}{106}{WOCHENLAUF\enspace /\enspace 14. BIS 20. JULI 2024}
+\Body{17}{112.2}{176}{DuckDB brauchte für die SQL-Schritte 88,1\,\% weniger Zeit als Spark SQL. Beide Systeme erhielten jeweils zwei vCPU, 3 GiB RAM und dieselben Parquet-Dateien. Alle vier Schlüssel und zwölf Zähler stimmten in jeder Profilzeile überein.}
+\B{17}{139}{DuckDB}
+\B{17}{152}{Spark SQL}
+\fill[Soft] (48,135.7) rectangle (156,142.3);
+\fill[Soft] (48,148.7) rectangle (156,155.3);
+\fill[Red] (48,135.7) rectangle ++(12.825,6.6);
+\fill[Violet] (48,148.7) rectangle ++(108.000,6.6);
+\draw[Grey,line width=.5pt] (48,132.5)--(48,158.5);
+\R{193}{139}{\textbf{101,01 s}}
+\R{193}{152}{\textbf{850,63 s}}
+\Small{17}{162.7}{176}{Abb. 1\enspace Summierte SQL-Zeiten für sieben Archive einschließlich Lesen und Ergebnisausgabe. Der längere Balken entspricht 100\,\%. Die gemeinsame Aufbereitung und der Start der Systeme sind separat ausgewiesen.}
+\LabelA{17}{182.2}{VIER DATENMENGEN\enspace /\enspace GLEICHE AUSWERTUNG}
+\Note{17}{191.5}{Zeitraum}
+\R{94}{191.5}{\textcolor{Grey}{Tage}}
+\R{125.5}{191.5}{\textcolor{Grey}{XZ in GB}}
+\R{157}{191.5}{\textcolor{Grey}{Text in GB}}
+\Note{164}{191.5}{Status}
+\Strong{196}
+\LeftA{17}{202.1}{Eine Woche}\R{94}{202.1}{7 / 7}\R{125.5}{202.1}{6,14}\R{157}{202.1}{156,30}\B{164}{202.1}{Gemessen}
+\HR{208}
+\LeftA{17}{214.1}{30 Tage}\R{94}{214.1}{30 / 30}\R{125.5}{214.1}{24,67}\R{157}{214.1}{642,83}\LeftA{164}{214.1}{Bereit}
+\HR{220}
+\LeftA{17}{226.1}{Kalenderjahr 2024}\R{94}{226.1}{366 / 366}\R{125.5}{226.1}{393,47}\R{157}{226.1}{9.624,66}\LeftA{164}{226.1}{Bereit}
+\HR{232}
+\LeftA{17}{238.1}{2020 bis 2025}\R{94}{238.1}{2.142 / 2.192}\R{125.5}{238.1}{2.366,68}\R{157}{238.1}{57.131,10}\LeftA{164}{238.1}{Bereit}
+\Strong{244.2}
+\Small{17}{249.8}{176}{Tab. 1\enspace Archive / Kalendertage laut Archivindex vom 7. Dezember 2026. 42 Tage fehlen, acht XZ-Indizes sind defekt. „Bereit“ gilt für den Startcode. 1 GB = $10^9$ Byte.}
+\Small{17}{265.2}{176}{Der Wochenlauf ist eine Einzelmessung. Im früheren Dreitagesversuch war der C++-Decoder Teil der gemessenen Verarbeitung. Hier verdichtet jede SQL-Engine die 17 Parquet-Spalten selbst. Die Laufzeiten beider Versuchsreihen sind nur bedingt vergleichbar.}
+\pageend
+\pagebegin{02}{TECHNISCHER AUFBAU}
+\Title{Eine Maschine, zwei Rechenwege}{Windows steuert die Läufe. Die Linux-Container teilen sich den Kernel der WSL-2-VM, den Prozessor und die SSD. Pro Messabschnitt ist jeweils nur eines der beiden Systeme aktiv.}
+\fill[Soft] (17,57.8) rectangle (193,151.6);
+\B{21}{64.3}{Windows 11 Pro\quad / \quad Ryzen 7 7800X3D\quad / \quad 8 Kerne, 16 Threads, 31,2 GiB RAM}
+\picbox{21}{70}{78}{Steuerung in Python}{Archiv prüfen, starten, vergleichen}
+\picbox{111}{70}{78}{SSD auf Laufwerk E:}{Archive, Parquet, Zwischenstände, Logs}
+\draw[arr] (99,77)--(111,77);
+\draw[Line,line width=.6pt] (21,91.6) rectangle (189,147.2);
+\fill[white] (21.2,91.8) rectangle (188.8,147);
+\B{25}{97.1}{Docker Desktop mit WSL 2\quad / \quad 8 vCPU und bis zu 12 GiB insgesamt}
+\draw[arr] (60,84)--(60,91.6);
+\draw[arr] (150,84)--(150,91.6);
+\fill[Lilac] (25,102.2) rectangle (185,113.5);
+\node[font=\bd{9.15}{11},text=Violet] at (105,107.8) {XZ entpacken\qquad $\rightarrow$\qquad KV8 lesen\qquad $\rightarrow$\qquad 17 Spalten in Parquet};
+\draw[arr] (60,113.5)--(60,119.3);
+\draw[arr] (150,113.5)--(150,119.3);
+\picbox{25}{119.3}{76.5}{A\enspace /\enspace DuckDB 2.0.1}{Ein Prozess mit zwei SQL-Threads}
+\picbox{108.5}{119.3}{76.5}{B\enspace /\enspace Spark SQL 4.0.1}{Java-Prozess mit zwei Task-Slots}
+\draw[Grey,line width=.6pt] (60,133.3)--(60,136)--(150,136)--(150,133.3);
+\draw[arr] (105,136)--(105,138.5);
+\node[font=\bd{8.8}{10.5}] at (105,142.3) {Profile zeilenweise prüfen\quad / \quad vier Schlüssel und zwölf Zähler};
+\Small{17}{155}{176}{Abb. 2\enspace Der Wochenlauf. A und B lesen dieselben Dateien nacheinander. Temporäre Dateien beider Systeme liegen in eigenen Docker-Volumes auf der SSD.}
+\LabelA{17}{172.6}{DREI RESSOURCENVARIANTEN}
+\Note{17}{181}{Modus}
+\Note{53}{181}{Rechenbudget}
+\Note{106}{181}{Ausführung}
+\Strong{185}
+\B{17}{190.4}{sparsam}
+\LeftA{53}{190.4}{1 $\times$ 2 vCPU, 3 GiB}
+\LeftA{106}{190.4}{DuckDB oder Spark \mo{local[2]}}
+\HR{195.8}
+\B{17}{201.2}{gross}
+\LeftA{53}{201.2}{1 $\times$ 6 vCPU, 9 GiB}
+\LeftA{106}{201.2}{DuckDB oder Spark \mo{local[6]}}
+\HR{206.6}
+\B{17}{212.2}{verteilt}
+\LeftA{53}{212.2}{3 $\times$ 2 vCPU, je 3 GiB}
+\LeftA{106}{212.2}{Drei Prozesse oder drei Spark-Worker}
+\Strong{217.6}
+\Body{17}{222.1}{176}{Im Modus \mo{verteilt} gibt das Skript die Parquet-Dateien reihum an drei Prozesse. Ein Prozess führt die Teilstände anschließend zusammen. Spark Standalone nutzt drei Worker und einen zusätzlichen Steuercontainer für Master und Treiber. Dieser darf bis zu zwei vCPU und 3 GiB belegen.}
+\Body{17}{246.5}{176}{Der Modus \mo{gross} stellt einem Container so viele Ressourcen bereit wie allen drei Workern zusammen. Die Spark-Steuerung kommt im verteilten Fall hinzu. Hier bleiben CPU und SSD des PCs gemeinsame Engpässe.}
+\pageend
+\pagebegin{03}{TECHNOLOGIEWAHL}
+\Title{Warum diese Technologien?}{Die Vergleichsfrage betrifft zwei Wege zum gleichen Warnprofil. Eine einheitliche Eingabe und identische Fachregeln sorgen dafür, dass sich die Ergebnisse sinnvoll vergleichen lassen.}
+\LabelA{17}{60}{BAUSTEIN}
+\LabelA{66}{60}{BEGRÜNDUNG UND GRENZE}
+\Strong{64}
+\B{17}{70.6}{Python und PyArrow}
+\Body{66}{67.6}{127}{Python 3.12 liest KV8 in Blöcken. PyArrow 20 schreibt Parquet mit Zstandard auf Stufe 3. Ein gemeinsamer Parser deutet Uhrzeiten und fehlende Werte für beide Systeme gleich.}
+\HR{86.7}
+\B{17}{93.4}{Parquet mit Zstandard}
+\Body{66}{90.4}{127}{Beide Systeme lesen das Format direkt. Spaltenauswahl und Kompression senken den Platzbedarf gegenüber dem Rohtext der Woche um 97,9\,\%. Alle Aktualisierungen bleiben erhalten.}
+\HR{109.5}
+\B{17}{116.4}{DuckDB}
+\Body{66}{113.3}{127}{Die eingebettete SQL-Engine nutzt mehrere Threads in einem Prozess. Sie zeigt, was eine einzelne Maschine mit lokalem Speicher leisten kann. Mehrere Instanzen koordiniert unser Skript.}
+\HR{132.4}
+\B{17}{139.1}{PySpark und Spark SQL}
+\Body{66}{136.2}{127}{PySpark bindet die Berechnung in das Python-Programm ein. Spark SQL verteilt Aufgaben, gruppiert zusammengehörige Meldungen und kann verlorene Aufgaben erneut ausführen. Die Koordination kostet Zeit.}
+\HR{155.1}
+\B{17}{161.8}{Docker mit WSL 2}
+\Body{66}{158.9}{127}{Ubuntu 24.04 und Java 17 liegen im gleichen Image. Docker begrenzt die CPU- und RAM-Nutzung pro Container. Die gemeinsame VM spart den Speicher für mehrere Gastbetriebssysteme.}
+\Strong{177.5}
+\LabelA{17}{187.6}{VERTEILTE VARIANTE\quad /\quad GETRENNT VOM WOCHENMESSWERT}
+\fill[Soft] (17,193) rectangle (193,236.7);
+\fill[Lilac] (47,196.6) rectangle (163,206.8);
+\node[font=\bd{9.25}{11},text=Violet] at (105,201.6) {Steuerung\enspace /\enspace Python oder Spark Master und Treiber};
+\draw[Grey,line width=.6pt] (105,206.8)--(105,211.1) (47,211.1)--(163,211.1);
+\foreach \idx/\xx in {1/47,2/105,3/163}{
+    \draw[arr] (\xx,211.1)--(\xx,216.2);
+    \draw[panel] ({\xx-26},216.2) rectangle ++(52,16);
+    \node[font=\bd{9.1}{11}] at (\xx,221.1) {Worker \idx};
+    \node[font=\sft{8.25}{10},text=Grey] at (\xx,227.2) {2 vCPU\quad 3 GiB RAM};}
+\Small{17}{239.7}{176}{Abb. 3\enspace Die drei Worker teilen sich einen PC. Im Funktionstest führten alle drei Spark-Worker Aufgaben aus. Für den Wochenvergleich lief je System ein einzelner Rechencontainer.}
+\Body{17}{254.2}{176}{\textbf{Abgrenzung.} Cassandra käme erst beim Speichern und Abrufen des fertigen Profils zum Einsatz. Diese Messreihe endet mit dem geprüften Profil. Eine Abfragelatenz in Millisekunden wäre mit seiner Berechnungszeit nicht vergleichbar.}
+\pageend
+\pagebegin{04}{DATEN UND FACHREGELN}
+\Title{Welche Verspätung war erkennbar?}{Eine Warnung liegt vor, wenn die prognostizierte Abfahrt mindestens 300 Sekunden nach der Planzeit liegt. Für die spätere Kontrolle gilt derselbe Schwellenwert bei der registrierten Abfahrt.}
+\LabelA{17}{60}{DIE 17 SPALTEN DER GEMEINSAMEN EINGABE}
+\Strong{64}
+\B{17}{71.2}{Fahrthalt}
+\Small{17}{76}{34}{7 Schlüssel}
+\node[anchor=north west,text width=132mm,align=left,font=\ttfamily\fs{9.3}{12}] at (57,67.8)
+{DataOwnerCode, OperationDate, LinePlanningNumber, JourneyNumber,\\ FortifyOrderNumber, UserStopOrderNumber, UserStopCode};
+\HR{83.2}
+\B{17}{89.5}{Abfahrtszeiten}
+\node[anchor=west,font=\ttfamily\fs{9.3}{12}] at (57,89.5) {TargetDepartureTime, ExpectedDepartureTime, RecordedDepartureTime};
+\HR{95.8}
+\B{17}{102.1}{Status und Typ}
+\node[anchor=north west,text width=132mm,align=left,font=\ttfamily\fs{9.3}{12}] at (57,99.9)
+{TripStopStatus, TransportType, CancelledJourney, CancelledCall,\\ PredictionInaccurate};
+\HR{113}
+\B{17}{119.3}{Archivangaben}
+\node[anchor=west,font=\ttfamily\fs{9.3}{12}] at (57,119.3) {ArchiveReceipt, ArchiveDay};
+\Strong{125.6}
+\Body{17}{130.5}{176}{Aus 2.775.204 Meldungsblöcken liest der Parser 15 von 76 KV8-Feldern und ergänzt Eingangszeit und Archivtag. Die sieben Schlüssel verbinden Aktualisierungen desselben Fahrthalts. Für die Prognose zählt die letzte Meldung bis zum Stichtag.}
+\LabelA{17}{154.5}{BEISPIEL\quad /\quad HTM, TRAM 3, 15. JULI 2024}
+\Body{17}{160.3}{176}{Fahrt 30001, Haltposition 27, Haltestelle 1122. Der Fahrplan nennt \textbf{05:48:11 Uhr}. Die Meldung für die 15-Minuten-Frist traf um 05:33:04,565 Uhr ein, kurz vor dem Stichtag um 05:33:11 Uhr.}
+\Note{17}{179.7}{Zeitpunkt}
+\Note{71}{179.7}{Prognose oder Ist}
+\Note{113}{179.7}{Abweichung}
+\Note{152}{179.7}{Bewertung}
+\Strong{184}
+\LeftA{17}{190}{30 Minuten vorher}\LeftA{71}{190}{05:48:39}\LeftA{113}{190}{+28 s}\LeftA{152}{190}{Übersehen}
+\HR{196}
+\fill[Lilac] (17,196.1) rectangle (193,208);
+\LeftA{17}{202}{15 Minuten vorher}\LeftA{71}{202}{05:53:40}\LeftA{113}{202}{+329 s}\B{152}{202}{Erkannt}
+\HR{208}
+\LeftA{17}{214}{Registriert}\LeftA{71}{214}{05:56:49}\LeftA{113}{214}{+518 s}\LeftA{152}{214}{Verspätet}
+\Strong{220}
+\Body{17}{225}{84}{\textbf{Eindeutige Fälle.} Nur eine registrierte Abfahrt mit Status \mo{PASSED} zählt als Ist-Wert. Bei geänderter Planzeit, Ausfall oder widersprüchlichen Werten bleibt die betroffene Bewertung offen.}
+\Body{109}{225}{84}{\textbf{Zeitbezug.} 28:01 Uhr entspricht 04:01 Uhr am Folgetag. Wir rechnen nach der Ortszeit in Amsterdam. Eine doppelte oder fehlende Stunde beim Zeitwechsel kann einen Vergleich ausschließen.}
+\Small{17}{262.1}{176}{Die Auswertung beschreibt archivierte Meldungen. Aus ihnen geht weder hervor, ob jemand eine Warnung tatsächlich sah, noch ob ein konkreter Fahrgast seine Fahrt änderte.}
+\pageend
+\pagebegin{05}{SQL UND ALGORITHMUS}
+\Title{Wie SQL den letzten Stand findet}{Beide Systeme verwenden dieselbe Logik. Der SQL-Generator passt den Ausdruck für den Eingangszeitstempel an und setzt die Zeitzonenregeln der jeweiligen Betriebstage ein.}
+\LabelA{17}{60}{01\quad STATUS DER PROGNOSE}
+\fill[Soft] (17,65) rectangle (193,85);
+\node[anchor=north west] at (21,68.1) {\usebox{\casebox}};
+\Body{17}{89}{176}{Die Werte 1 und 0 stehen für eine Warnung und für eine Prognose unter fünf Minuten. Der Wert $-1$ kennzeichnet eine unbrauchbare Prognose. Auch sie kann die letzte Meldung sein. Wer sie vorher herausfiltert, würde unter Umständen eine veraltete Warnung übernehmen.}
+\LabelA{17}{112}{02\quad LETZTE MELDUNG BIS ZUM STICHTAG}
+\fill[Soft] (17,117) rectangle (193,146);
+\node[anchor=north west] at (21,120.2) {\usebox{\maxbox}};
+\Body{17}{150}{176}{Der Eingang $t$ liegt in Mikrosekunden vor. Nur Meldungen bis einschließlich Planabfahrt minus 900 Sekunden kommen infrage. Für 30 Minuten gilt die gleiche Bedingung mit 1\,800 Sekunden. Die Multiplikation mit vier lässt Platz für zwei zusätzliche Bits.}
+\Body{17}{169}{176}{Der größte Zeitstempel gewinnt. Aus den Resten modulo vier folgen die Warnwerte $(\mathrm{hi15}\bmod 4)-1$ und $1-(\mathrm{lo15}\bmod 4)$. Widersprechen sie sich, bleibt der Fall offen. Erneutes Maximieren der beiden Schlüssel führt die Teilstände mehrerer Dateien zusammen.}
+\LabelA{17}{193}{03\quad ZÄHLER DES FERTIGEN PROFILS}
+\fill[Soft] (17,198) rectangle (193,231);
+\node[anchor=north west] at (21,201.1) {\usebox{\profilebox}};
+\Body{17}{235}{176}{\mo{ist} steht für die beobachtete Verspätung, \mo{w15} für die Warnung. Der Ausschnitt zählt Treffer, Fehlalarme und übersehene Verspätungen. Die vollständige Abfrage liefert je Betriebstag, Unternehmen, Linie und Verkehrsmittel zwölf Zähler für beide Vorlaufzeiten.}
+\Small{17}{261}{176}{Quellcode im Begleitpaket\enspace /\enspace \mo{teilstand.sql}, \mo{profil.sql} und \mo{zeit.py}. Die eingesetzten SQL-Abfragen und die Ausführungspläne liegen im jeweiligen Ergebnisordner. Die Beispiele zeigen Ausschnitte.}
+\pageend
+\pagebegin{06}{MESSUNG UND EINORDNUNG}
+\Title{Wie sich die Laufzeit zusammensetzt}{Der Download von vier Archiven (3,51 GB) dauerte 18 min 10 s und überlappte sich mit der Aufbereitung. Diese benötigte in Summe 19 min 55 s für 170 Parquet-Dateien (3,26 GB).}
+\LabelA{17}{59.4}{MESSWERTE\enspace /\enspace EIN DURCHLAUF PRO SYSTEM}
+\Note{17}{68.1}{Messgröße}
+\R{145}{68.1}{\textbf{DuckDB}}
+\R{193}{68.1}{\textbf{Spark SQL}}
+\Strong{72.3}
+\LeftA{17}{78}{Meldungen zu Teilständen verdichten}\R{145}{78}{95,85 s}\R{193}{78}{806,63 s}
+\HR{83.1}
+\LeftA{17}{88.6}{Betriebstage zusammenführen und zählen}\R{145}{88.6}{5,16 s}\R{193}{88.6}{44,00 s}
+\HR{94}
+\fill[Soft] (17,94.1) rectangle (193,104.7);
+\B{17}{99.5}{SQL-Zeit gesamt}\R{145}{99.5}{\textbf{101,01 s}}\R{193}{99.5}{\textbf{850,63 s}}
+\HR{104.8}
+\LeftA{17}{110.5}{Mit Containerstart und Ausführungsprotokoll}\R{145}{110.5}{104,32 s}\R{193}{110.5}{864,40 s}
+\HR{115.8}
+\LeftA{17}{121.3}{CPU-Zeit im Container während der SQL-Phasen}\R{145}{121.3}{196,87 s}\R{193}{121.3}{1.588,22 s}
+\HR{126.5}
+\LeftA{17}{132}{Höchster beobachteter anonymer Speicher}\R{145}{132}{1,66 GiB}\R{193}{132}{2,10 GiB}
+\HR{137.3}
+\LeftA{17}{142.8}{Kumulierte Auslagerung laut System}\R{145}{142.8}{568,13 MB}\R{193}{142.8}{2.873,03 MB}
+\Strong{148.1}
+\Small{17}{153.1}{176}{Tab. 2\enspace Speicherstichprobe alle zwei Sekunden ohne Dateicache. CPU-Zeit summiert die Arbeit aller Threads. DuckDB meldet \mo{total\_bytes\_spilled}, Spark die Summe von \mo{Disk Bytes Spilled}. Die Zähler sind systemspezifisch.}
+\Sub{17}{172.4}{84}{Konfiguration}
+\Sub{109}{172.4}{84}{Ergebnisprüfung}
+\Body{17}{180}{84}{Die Grenze pro Container lag bei 3 GiB ohne zusätzlichen Container-Swap. DuckDB erhielt 1\,664 MiB als Speicherlimit und bis zu 24 GiB für temporäre Dateien. Spark erhielt 1\,664 MiB JVM-Heap. Beide nutzten dieselbe SSD.}
+\Body{109}{180}{84}{Alle 350.946.303 Meldungszeilen gingen in die Auswertung ein. Für 199.473 Halte lagen Daten in mehreren Archiven vor. Die Gruppierung führte die Teilstände zusammen. Sämtliche 9.395 Profilzeilen stimmten überein.}
+\Body{17}{215}{84}{Spark startete mit 32 Shuffle-Partitionen und adaptiver Optimierung. Das Ereignisprotokoll zählt 288 Aufgaben und 1.984,8 MB geschriebene Shuffle-Daten.}
+\Body{109}{215}{84}{Für den 14. und 15. Juli stimmen zudem alle 2\,334 Zeilen mit dem früheren Versuch überein. Im Funktionstest lieferten alle drei Varianten die 802 Referenzzeilen und bestanden 25 Zusatzfälle.}
+\HR{243.7}
+\Body{17}{249.1}{176}{\textbf{Aussagekraft.} Der größte Zeitunterschied entstand beim Verdichten der Meldungen. Die Reihenfolge wechselt bei Wiederholungen. Cachezustand und andere Anwendungen auf dem gemeinsam genutzten PC können die Laufzeiten beeinflussen.}
+\pageend
+\pagebegin{07}{TAGESVERGLEICH UND WARNUNGEN}
+\Title{Wie stark schwanken die Tageswerte?}{DuckDB gruppierte am 14. Juli per Hashtabelle. Spark sortierte vor und nach der Umverteilung. Auf die erste Spark-Stufe mit Datenzugriff entfielen 72,42 von 83,69 Sekunden.}
+\LabelA{17}{59}{TEILSTÄNDE JE ARCHIVTAG}
+\Note{17}{68}{Juli 2024}
+\R{82}{68}{\textcolor{Grey}{Meldungszeilen}}
+\R{118}{68}{\textcolor{Grey}{Parquet in MB}}
+\R{155}{68}{\textcolor{Grey}{DuckDB}}
+\R{193}{68}{\textcolor{Grey}{Spark SQL}}
+\Strong{72.2}
+\LeftA{17}{77.4}{So, 14.}\R{82}{77.4}{32.671.882}\R{118}{77.4}{288,25}\R{155}{77.4}{9,03 s}\R{193}{77.4}{83,69 s}\HR{82.5}
+\LeftA{17}{87.65}{Mo, 15.}\R{82}{87.65}{58.686.725}\R{118}{87.65}{551,18}\R{155}{87.65}{16,89 s}\R{193}{87.65}{133,48 s}\HR{92.75}
+\LeftA{17}{97.9}{Di, 16.}\R{82}{97.9}{59.895.915}\R{118}{97.9}{562,63}\R{155}{97.9}{16,60 s}\R{193}{97.9}{132,64 s}\HR{103}
+\LeftA{17}{108.15}{Mi, 17.}\R{82}{108.15}{55.581.359}\R{118}{108.15}{523,12}\R{155}{108.15}{14,86 s}\R{193}{108.15}{121,66 s}\HR{113.25}
+\LeftA{17}{118.4}{Do, 18.}\R{82}{118.4}{56.100.648}\R{118}{118.4}{527,32}\R{155}{118.4}{15,16 s}\R{193}{118.4}{123,33 s}\HR{123.5}
+\LeftA{17}{128.65}{Fr, 19.}\R{82}{128.65}{49.934.117}\R{118}{128.65}{463,89}\R{155}{128.65}{13,12 s}\R{193}{128.65}{110,15 s}\HR{133.75}
+\LeftA{17}{138.9}{Sa, 20.}\R{82}{138.9}{38.075.657}\R{118}{138.9}{343,93}\R{155}{138.9}{10,19 s}\R{193}{138.9}{101,68 s}
+\Strong{144.2}
+\Small{17}{149.1}{176}{Tab. 3\enspace Die Spark-Stufe am 14. Juli umfasst Lesen, Sortieren, Gruppieren und 117,04 MB Shuffle-Ausgabe. Ihre Laufzeit lässt sich keinem dieser Schritte allein zuschreiben. Der erste Tag enthält auch Anlaufkosten.}
+\LabelA{17}{166.3}{FACHLICHES ERGEBNIS}
+\Body{17}{172.3}{88}{Je Frist $h$ zählen nur verspätete Halte mit verwertbarer Prognose. TP bezeichnet die Treffer und FN die übersehenen Verspätungen. Fehlalarme zählen separat.}
+\fill[Lilac] (112,171.2) rectangle (193,189.5);
+\node[font=\rmfamily\fs{12.2}{14},text=Violet] at (152.5,180.4)
+{$\displaystyle E_h = \frac{\mathrm{TP}_h}{\mathrm{TP}_h + \mathrm{FN}_h}\cdot 100\,\%$};
+\Note{17}{196}{Vorlauf}
+\R{80}{196}{\textcolor{Grey}{Erkannt}}
+\R{117}{196}{\textcolor{Grey}{Übersehen}}
+\R{153}{196}{\textcolor{Grey}{Fehlalarme}}
+\R{193}{196}{\textcolor{Grey}{Erkannt in \%}}
+\Strong{200.8}
+\LeftA{17}{207.2}{30 Minuten}\R{80}{207.2}{17.517}\R{117}{207.2}{473.199}\R{153}{207.2}{9.832}\R{193}{207.2}{\textbf{3,57}}
+\HR{213.4}
+\LeftA{17}{219.6}{15 Minuten}\R{80}{219.6}{67.023}\R{117}{219.6}{427.174}\R{153}{219.6}{18.049}\R{193}{219.6}{\textbf{13,56}}
+\Strong{225.7}
+\Small{17}{230.3}{176}{Tab. 4\enspace Die Fristen haben unterschiedliche Grundgesamtheiten. Einschließlich pünktlicher Abfahrten waren bei 30 Minuten 8.043.861 Halte bewertbar, bei 15 Minuten 8.164.677. Archiv- und Betriebstag können abweichen.}
+\Body{17}{249.4}{176}{\textbf{Was noch offen ist.} Der größte Archivtag hat 45,56 GB Rohtext. Die 57,13 TB Rohtext verteilen sich auf 306 Blöcke zu je sieben Archivtagen. Ob sich dafür drei Worker lohnen, zeigt erst ihr Vergleich mit dem großen Einzelcontainer. Eine lange Laufzeit allein begründet keinen Cluster.}
+\pageend
+\pagebegin{08}{REPRODUKTION UND QUELLEN}
+\Title{Die längeren Läufe starten}{Bei 6 MiB/s und vorhandener Woche braucht allein der Download für 2024 mindestens 17,1 Stunden, für sechs Jahre mindestens 104,2 Stunden. Beide Reihen lassen sich über mehrere Nächte fortsetzen.}
+\LabelA{17}{59}{START IN POWERSHELL}
+\fill[Soft] (17,64) rectangle (193,84.6);
+\node[anchor=north west] at (21,67.5) {\usebox{\shellbox}};
+\Body{17}{89.6}{176}{Die zweite Zeile zeigt den freien Speicherplatz. Erst die dritte startet den 30-Tage-Vergleich. Alternativ öffnet ein Doppelklick auf \mo{Nacht.cmd} die Auswahl. Die letzte Zahl setzt ein weiches Zeitbudget von acht Stunden. \mo{Status.cmd} zeigt den Fortschritt.}
+\Strong{110}
+\B{17}{116}{30 Tage}
+\node[anchor=west,font=\ttfamily\fs{10.15}{12}] at (60,116) {.\textbackslash Nacht.cmd monat sparsam 8};
+\R{193}{116}{14.07.--12.08.2024}
+\HR{122}
+\B{17}{128}{Ein Jahr}
+\node[anchor=west,font=\ttfamily\fs{10.15}{12}] at (60,128) {.\textbackslash Nacht.cmd jahr sparsam 8};
+\R{193}{128}{01.01.--31.12.2024}
+\HR{134}
+\B{17}{140}{Sechs Jahre}
+\node[anchor=west,font=\ttfamily\fs{10.15}{12}] at (60,140) {.\textbackslash Nacht.cmd sechs sparsam 8};
+\R{193}{140}{01.01.2020--31.12.2025}
+\Strong{146}
+\Body{17}{151}{176}{Für den großen Einzelcontainer \mo{gross} wählen, für drei Worker \mo{verteilt}. Dieselbe Eingabe setzt einen unterbrochenen Lauf fort. Eine zusätzliche Rundennummer startet eine unabhängige Wiederholung, zum Beispiel \mo{.\textbackslash Nacht.cmd woche sparsam 8 2}.}
+\LabelA{17}{176}{PRÜFPUNKTE UND SPEICHER}
+\Body{17}{182}{84}{\textbf{Zeitbudget.} Ein begonnener Schritt darf nach Ablauf der Frist fertig werden. Vor dem nächsten Download oder SQL-Block hält das Programm an. Die Dauer einer Nacht ist deshalb keine Fertigstellungszusage.}
+\Body{109}{182}{84}{\textbf{SSD.} Auf E: waren rund 2,17 TB frei. Die 2,37 TB an Archiven passen nur schrittweise. Nach der Prüfung gibt der Sechsjahreslauf eigene neue Kopien blockweise frei. Der Start prüft eine Reserve von 35 GiB.}
+\Small{17}{214}{176}{Die Resultate liegen unter \mo{E:\textbackslash ADE-KV8\textbackslash Skalierung\textbackslash Ergebnisse}. Pro Lauf bleiben Prüfsummen, Zeiten, Pläne und Profile erhalten. \mo{Vergleich.cmd} fasst abgeschlossene Läufe in einer Tabelle zusammen.}
+\HR{229.2}
+\LabelA{17}{235.4}{QUELLEN UND NACHWEISE}
+\Small{17}{241}{176}{[1]\enspace A. van Natijne und S. Pellegrom, \src{https://trein.fwrite.org/idx.html}{Samengesteld archief reisinformatie Nederlands Openbaar Vervoer}. \src{https://trein.fwrite.org/idx/dedup_KV8passtimes.html}{KV8-Tagesarchive}, Sammlung unter \src{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Eigene Auswahl, Projektion und Auswertung der Meldungen.}
+\Small{17}{252}{176}{[2]\enspace Herstellerdokumentation\enspace /\enspace \src{https://duckdb.org/docs/2.0/guides/performance/how_to_tune_workloads.html}{DuckDB 2.0}, \src{https://spark.apache.org/docs/4.0.1/spark-standalone.html}{Spark Standalone 4.0.1}, \src{https://spark.apache.org/docs/4.0.1/sql-performance-tuning.html}{Spark SQL}, \src{https://parquet.apache.org/docs/overview/}{Apache Parquet}, \src{https://docs.docker.com/desktop/features/wsl/}{Docker mit WSL 2}.}
+\Small{17}{262.9}{176}{[3]\enspace Eigene Messprotokolle, Runde 1, \mo{woche-sparsam-r01}. Das Begleitpaket enthält Quellcode, Inventar, ausgeführte Abfragen, Kontrollfälle und Messwerte. Umsetzung und Text mit Unterstützung von Codex.}
+\pageend
+\end{document}

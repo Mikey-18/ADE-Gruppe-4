@@ -1,0 +1,117 @@
+{
+  "version": "4.0.1",
+  "boot_s": 3.04706,
+  "settings": {
+    "spark.ui.enabled": "false",
+    "spark.ui.showConsoleProgress": "false",
+    "spark.sql.session.timeZone": "Europe/Amsterdam",
+    "spark.driver.host": "127.0.0.1",
+    "spark.driver.bindAddress": "127.0.0.1",
+    "spark.sql.parquet.compression.codec": "zstd",
+    "spark.sql.shuffle.partitions": "32",
+    "spark.sql.files.maxPartitionBytes": "32m",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "24m",
+    "spark.sql.warehouse.dir": "/tmp/warehouse",
+    "spark.eventLog.enabled": "true",
+    "spark.eventLog.dir": "file:///scratch/events",
+    "spark.eventLog.compress": "false",
+    "spark.eventLog.rolling.enabled": "false",
+    "spark.sql.sources.partitionColumnTypeInference.enabled": "false",
+    "spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version": "2",
+    "spark.driver.extraJavaOptions": "-XX:ActiveProcessorCount=2 -XX:+UseG1GC"
+  },
+  "jobs": [
+    {
+      "key": "2024-07-13",
+      "wall_s": 3.839036,
+      "cpu_s": 7.199587,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 528769024,
+      "scratch_B": 0,
+      "rows": 49,
+      "sha256": "9c377263dcf75973ec75a32395746e1cf648dfe65f46abd9bdb93a96a882c581"
+    },
+    {
+      "key": "2024-07-14",
+      "wall_s": 5.551583,
+      "cpu_s": 10.876755,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 1401110528,
+      "scratch_B": 51381083,
+      "rows": 863,
+      "sha256": "7f4bc9c7b7700e8f6b3b87c97fc09ac4bd0b377720ea0c3e0e289ffc9fe7aa49"
+    },
+    {
+      "key": "2024-07-15",
+      "wall_s": 5.751855,
+      "cpu_s": 9.180993,
+      "read_B": 0,
+      "write_B": 119304192,
+      "anon_B": 1405308928,
+      "scratch_B": 146041694,
+      "rows": 1471,
+      "sha256": "006eea0ad87ae0ebcbeebe9cc2b2f95701e2063c2ce8cd3d03ba52ee9bd7d6f7"
+    },
+    {
+      "key": "2024-07-16",
+      "wall_s": 5.373114,
+      "cpu_s": 8.176069,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 1416814592,
+      "scratch_B": 240828771,
+      "rows": 1478,
+      "sha256": "2bbe11ae26aa3a3fcab46769e548a7140f38d22b216e72399727970044ee5dc8"
+    },
+    {
+      "key": "2024-07-17",
+      "wall_s": 4.718906,
+      "cpu_s": 7.120524,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 1421729792,
+      "scratch_B": 328210999,
+      "rows": 1466,
+      "sha256": "d6425a4b4d5b107e60a13d2b9262b8643b3a697690810190c58bdeca8ba2a772"
+    },
+    {
+      "key": "2024-07-18",
+      "wall_s": 4.715453,
+      "cpu_s": 6.828855,
+      "read_B": 0,
+      "write_B": 253284352,
+      "anon_B": 1427918848,
+      "scratch_B": 418579837,
+      "rows": 1477,
+      "sha256": "84931102f9ddd7bbe8926277e83f47514b910322e4cfba9d680eb9b0ecdb2690"
+    },
+    {
+      "key": "2024-07-19",
+      "wall_s": 4.311118,
+      "cpu_s": 6.178323,
+      "read_B": 0,
+      "write_B": 0,
+      "anon_B": 1433501696,
+      "scratch_B": 503598127,
+      "rows": 1398,
+      "sha256": "77601b8cd01be6475e8a6e6d221922b44d609b11fe9ada1f7e82ce47daa91c6c"
+    }
+  ],
+  "engine": "spark",
+  "phase": "profil",
+  "events": {
+    "tasks": 77,
+    "disk_spill_B": 0,
+    "shuffle_write_B": 503688697,
+    "shuffle_read_B": 505162083,
+    "executor_cpu_s": 35.93016294499999,
+    "hosts": [
+      "localhost"
+    ]
+  },
+  "process_s": 38.010213
+}

@@ -1,0 +1,56 @@
+{
+  "engine": "duck",
+  "phase": "profil",
+  "variant": "sparsam",
+  "wall_s": 1.588248,
+  "sql_s": 0.693414,
+  "cpu_s": 0.9948,
+  "reports": [
+    {
+      "version": "2.0.1",
+      "boot_s": 0.068676,
+      "settings": {
+        "threads": 2,
+        "preserve_insertion_order": false,
+        "memory_limit": "1664MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "2024-07-20",
+          "wall_s": 0.627496,
+          "cpu_s": 0.971369,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 614830080,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": 0,
+          "duck_buffer_B": 500946904,
+          "duck_spill_B": 0,
+          "rows": 999,
+          "sha256": "5259d817493c8842f8143a72d371b83bc37679bb1feedd8a6b074f98673c5375"
+        },
+        {
+          "key": "2024-07-21",
+          "wall_s": 0.065918,
+          "cpu_s": 0.023474,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 616308736,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": 0,
+          "duck_buffer_B": 13516552,
+          "duck_spill_B": 0,
+          "rows": 194,
+          "sha256": "a329a181ee2b4a47ebad04f03bbadadc0cd5fad3a84dde83913bc11c9eae720b"
+        }
+      ],
+      "engine": "duck",
+      "phase": "profil",
+      "process_s": 0.827867,
+      "container_s": 1.2499
+    }
+  ],
+  "mini": false
+}

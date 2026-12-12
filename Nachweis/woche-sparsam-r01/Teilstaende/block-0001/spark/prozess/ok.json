@@ -1,0 +1,124 @@
+{
+  "version": "4.0.1",
+  "boot_s": 2.832718,
+  "settings": {
+    "spark.ui.enabled": "false",
+    "spark.ui.showConsoleProgress": "false",
+    "spark.sql.session.timeZone": "Europe/Amsterdam",
+    "spark.driver.host": "127.0.0.1",
+    "spark.driver.bindAddress": "127.0.0.1",
+    "spark.sql.parquet.compression.codec": "zstd",
+    "spark.sql.shuffle.partitions": "32",
+    "spark.sql.files.maxPartitionBytes": "32m",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "24m",
+    "spark.sql.warehouse.dir": "/tmp/warehouse",
+    "spark.eventLog.enabled": "true",
+    "spark.eventLog.dir": "file:///scratch/events",
+    "spark.eventLog.compress": "false",
+    "spark.eventLog.rolling.enabled": "false",
+    "spark.sql.sources.partitionColumnTypeInference.enabled": "false",
+    "spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version": "2",
+    "spark.driver.extraJavaOptions": "-XX:ActiveProcessorCount=2 -XX:+UseG1GC"
+  },
+  "jobs": [
+    {
+      "key": "2024-07-14",
+      "wall_s": 83.688771,
+      "cpu_s": 150.68901,
+      "read_B": 20480,
+      "write_B": 95363072,
+      "anon_B": 2178347008,
+      "scratch_B": 144158964,
+      "rows": 973480,
+      "out_B": 38346259,
+      "used_updates": 32671882
+    },
+    {
+      "key": "2024-07-15",
+      "wall_s": 133.482392,
+      "cpu_s": 253.78826,
+      "read_B": 0,
+      "write_B": 287580160,
+      "anon_B": 2206527488,
+      "scratch_B": 267922896,
+      "rows": 1725670,
+      "out_B": 70597371,
+      "used_updates": 58686725
+    },
+    {
+      "key": "2024-07-16",
+      "wall_s": 132.642014,
+      "cpu_s": 249.098788,
+      "read_B": 0,
+      "write_B": 211894272,
+      "anon_B": 2218225664,
+      "scratch_B": 266501811,
+      "rows": 1723071,
+      "out_B": 71100175,
+      "used_updates": 59895915
+    },
+    {
+      "key": "2024-07-17",
+      "wall_s": 121.664137,
+      "cpu_s": 229.442474,
+      "read_B": 0,
+      "write_B": 233496576,
+      "anon_B": 2234232832,
+      "scratch_B": 247460922,
+      "rows": 1588601,
+      "out_B": 63290491,
+      "used_updates": 55581359
+    },
+    {
+      "key": "2024-07-18",
+      "wall_s": 123.325021,
+      "cpu_s": 230.533851,
+      "read_B": 0,
+      "write_B": 195457024,
+      "anon_B": 2244898816,
+      "scratch_B": 244347527,
+      "rows": 1641632,
+      "out_B": 65043114,
+      "used_updates": 56100648
+    },
+    {
+      "key": "2024-07-19",
+      "wall_s": 110.147433,
+      "cpu_s": 208.035879,
+      "read_B": 0,
+      "write_B": 275496960,
+      "anon_B": 2250125312,
+      "scratch_B": 228882673,
+      "rows": 1521222,
+      "out_B": 59313000,
+      "used_updates": 49934117
+    },
+    {
+      "key": "2024-07-20",
+      "wall_s": 101.676858,
+      "cpu_s": 192.539868,
+      "read_B": 0,
+      "write_B": 151396352,
+      "anon_B": 2252472320,
+      "scratch_B": 205961663,
+      "rows": 1156314,
+      "out_B": 46470891,
+      "used_updates": 38075657
+    }
+  ],
+  "engine": "spark",
+  "phase": "teil",
+  "events": {
+    "tasks": 194,
+    "disk_spill_B": 2873033525,
+    "shuffle_write_B": 1416615975,
+    "shuffle_read_B": 1416615975,
+    "executor_cpu_s": 1334.5120975890006,
+    "hosts": [
+      "localhost"
+    ]
+  },
+  "process_s": 810.957666
+}

@@ -1,0 +1,298 @@
+{
+  "source": "https://trein.fwrite.org/dedup/2024-07/KV8passtimes_2024-07-15.csv.xz",
+  "credit": "Samengesteld archief reisinformatie Nederlands Openbaar Vervoer, Adriaan van Natijne und Simon Pellegrom. Sammlung CC BY 4.0, siehe https://trein.fwrite.org/idx.html.",
+  "sha256_xz": "fed62db50c22a0f844763e622cf55e939219fb5f0c414258358db427c9737455",
+  "time_window": [
+    "2024-07-15T04:00:00+02:00",
+    "2024-07-15T08:00:00+02:00"
+  ],
+  "scope": "Gezielte Feldauswahl je Muster. Nur der vorgegebene Eingangszeitraum wird berücksichtigt. Keine Häufigkeitsschätzung.",
+  "key_fields": [
+    "DataOwnerCode",
+    "OperationDate",
+    "LinePlanningNumber",
+    "JourneyNumber",
+    "FortifyOrderNumber",
+    "UserStopOrderNumber",
+    "UserStopCode"
+  ],
+  "fields_per_observation": [
+    "archive_receipt",
+    "TripStopStatus",
+    "ExpectedDepartureTime or RecordedDepartureTime"
+  ],
+  "cases": [
+    {
+      "key": "ARR|2024-07-15|17001|8001|0|25|53513150",
+      "mode": "Bus",
+      "plan": "06:38:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T06:07:49.180506+02:00",
+          "DRIVING",
+          "06:38:00"
+        ],
+        [
+          "2024-07-15T06:07:49.180506+02:00",
+          "DRIVING",
+          "06:38:00"
+        ],
+        [
+          "2024-07-15T06:36:01.735480+02:00",
+          "PASSED",
+          "06:35:57"
+        ]
+      ],
+      "delay_s": [
+        0,
+        0,
+        -123
+      ],
+      "warn30_warn15_late": [
+        0,
+        0,
+        0
+      ],
+      "expected30": "TN",
+      "expected15": "TN"
+    },
+    {
+      "key": "ARR|2024-07-15|17012|8001|0|32|54440060",
+      "mode": "Bus",
+      "plan": "07:05:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T06:32:40.143859+02:00",
+          "DRIVING",
+          "07:05:00"
+        ],
+        [
+          "2024-07-15T06:32:40.143859+02:00",
+          "DRIVING",
+          "07:05:00"
+        ],
+        [
+          "2024-07-15T07:10:29.227846+02:00",
+          "PASSED",
+          "07:10:26"
+        ]
+      ],
+      "delay_s": [
+        0,
+        0,
+        326
+      ],
+      "warn30_warn15_late": [
+        0,
+        0,
+        1
+      ],
+      "expected30": "FN",
+      "expected15": "FN"
+    },
+    {
+      "key": "ARR|2024-07-15|17190|8006|0|31|53310160",
+      "mode": "Bus",
+      "plan": "06:59:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T06:28:29.985429+02:00",
+          "DRIVING",
+          "06:59:07"
+        ],
+        [
+          "2024-07-15T06:43:10.906638+02:00",
+          "DRIVING",
+          "07:04:55"
+        ],
+        [
+          "2024-07-15T07:03:53.987126+02:00",
+          "PASSED",
+          "07:03:49"
+        ]
+      ],
+      "delay_s": [
+        7,
+        355,
+        289
+      ],
+      "warn30_warn15_late": [
+        0,
+        1,
+        0
+      ],
+      "expected30": "TN",
+      "expected15": "FP"
+    },
+    {
+      "key": "HTM|2024-07-15|3|30001|0|27|1122",
+      "mode": "Tram",
+      "plan": "05:48:11",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T05:17:54.954361+02:00",
+          "DRIVING",
+          "05:48:39"
+        ],
+        [
+          "2024-07-15T05:33:04.565140+02:00",
+          "DRIVING",
+          "05:53:40"
+        ],
+        [
+          "2024-07-15T05:57:34.261178+02:00",
+          "PASSED",
+          "05:56:49"
+        ]
+      ],
+      "delay_s": [
+        28,
+        329,
+        518
+      ],
+      "warn30_warn15_late": [
+        0,
+        1,
+        1
+      ],
+      "expected30": "FN",
+      "expected15": "TP"
+    },
+    {
+      "key": "ARR|2024-07-15|17190|8006|0|39|53210200",
+      "mode": "Bus",
+      "plan": "07:09:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T06:38:06.703567+02:00",
+          "DRIVING",
+          "07:14:10"
+        ],
+        [
+          "2024-07-15T06:53:54.377862+02:00",
+          "DRIVING",
+          "07:13:52"
+        ],
+        [
+          "2024-07-15T07:10:48.698678+02:00",
+          "PASSED",
+          "07:10:44"
+        ]
+      ],
+      "delay_s": [
+        310,
+        292,
+        104
+      ],
+      "warn30_warn15_late": [
+        1,
+        0,
+        0
+      ],
+      "expected30": "FP",
+      "expected15": "TN"
+    },
+    {
+      "key": "GVB|2024-07-15|232|2|0|2|02323",
+      "mode": "Bus",
+      "plan": "06:40:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T06:08:31.311683+02:00",
+          "DRIVING",
+          "06:46:53"
+        ],
+        [
+          "2024-07-15T06:23:22.160499+02:00",
+          "DRIVING",
+          "06:39:42"
+        ],
+        [
+          "2024-07-15T06:49:55.654098+02:00",
+          "PASSED",
+          "06:47:56"
+        ]
+      ],
+      "delay_s": [
+        413,
+        -18,
+        476
+      ],
+      "warn30_warn15_late": [
+        1,
+        0,
+        1
+      ],
+      "expected30": "TP",
+      "expected15": "FN"
+    },
+    {
+      "key": "ARR|2024-07-15|23132|8002|0|24|72009400",
+      "mode": "Bus",
+      "plan": "06:23:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T05:52:31.640247+02:00",
+          "DRIVING",
+          "06:29:02"
+        ],
+        [
+          "2024-07-15T06:07:34.424308+02:00",
+          "DRIVING",
+          "06:28:18"
+        ],
+        [
+          "2024-07-15T06:27:38.224277+02:00",
+          "PASSED",
+          "06:26:41"
+        ]
+      ],
+      "delay_s": [
+        362,
+        318,
+        221
+      ],
+      "warn30_warn15_late": [
+        1,
+        1,
+        0
+      ],
+      "expected30": "FP",
+      "expected15": "FP"
+    },
+    {
+      "key": "KEOLIS|2024-07-15|2834|20869|0|7|90111807",
+      "mode": "Bus",
+      "plan": "05:58:00",
+      "fields_30_15_actual": [
+        [
+          "2024-07-15T05:27:53.612510+02:00",
+          "DRIVING",
+          "06:06:44"
+        ],
+        [
+          "2024-07-15T05:42:48.191523+02:00",
+          "DRIVING",
+          "06:14:00"
+        ],
+        [
+          "2024-07-15T06:31:00.020388+02:00",
+          "PASSED",
+          "06:26:24"
+        ]
+      ],
+      "delay_s": [
+        524,
+        960,
+        1704
+      ],
+      "warn30_warn15_late": [
+        1,
+        1,
+        1
+      ],
+      "expected30": "TP",
+      "expected15": "TP"
+    }
+  ]
+}

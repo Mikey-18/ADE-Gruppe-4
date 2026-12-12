@@ -1,0 +1,62 @@
+{
+  "engine": "duck",
+  "phase": "profil",
+  "cores": 2,
+  "mem": 3,
+  "heap": 1664,
+  "workers": 1,
+  "jobs": [
+    {
+      "key": "2024-07-13",
+      "files": [
+        "block-0001/duck/prozess/2024-07-14-teile/partday=2024-07-13/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-14",
+      "files": [
+        "block-0001/duck/prozess/2024-07-14-teile/partday=2024-07-14/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-15-teile/partday=2024-07-14/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-15",
+      "files": [
+        "block-0001/duck/prozess/2024-07-14-teile/partday=2024-07-15/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-15-teile/partday=2024-07-15/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-16-teile/partday=2024-07-15/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-16",
+      "files": [
+        "block-0001/duck/prozess/2024-07-15-teile/partday=2024-07-16/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-16-teile/partday=2024-07-16/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-17",
+      "files": [
+        "block-0001/duck/prozess/2024-07-16-teile/partday=2024-07-17/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-17-teile/partday=2024-07-17/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-18-teile/partday=2024-07-17/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-18",
+      "files": [
+        "block-0001/duck/prozess/2024-07-17-teile/partday=2024-07-18/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-18-teile/partday=2024-07-18/data_0.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-19",
+      "files": [
+        "block-0001/duck/prozess/2024-07-18-teile/partday=2024-07-19/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-19-teile/partday=2024-07-19/data_0.parquet",
+        "block-0001/duck/prozess/2024-07-20-teile/partday=2024-07-19/data_0.parquet"
+      ]
+    }
+  ],
+  "cluster": false
+}

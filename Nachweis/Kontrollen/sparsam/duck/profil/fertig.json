@@ -1,0 +1,80 @@
+{
+  "engine": "duck",
+  "phase": "profil",
+  "variant": "sparsam",
+  "wall_s": 1.10924,
+  "sql_s": 0.219833,
+  "cpu_s": 0.088,
+  "reports": [
+    {
+      "version": "2.0.1",
+      "boot_s": 0.072425,
+      "settings": {
+        "threads": 2,
+        "preserve_insertion_order": false,
+        "memory_limit": "1664MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "kontrolle",
+          "wall_s": 0.044853,
+          "cpu_s": 0.01685,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 30670848,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 7,
+          "sha256": "937981c1005c54eb4fdd31952930c0fc58346faf5a2a9d89a658944474cf7890"
+        },
+        {
+          "key": "grenzen",
+          "wall_s": 0.040573,
+          "cpu_s": 0.012324,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 31789056,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 10,
+          "sha256": "7e6dd42a8ae0b2fe9b0c5edf421ce372048f25e550e95b2038ea54e05c534018"
+        },
+        {
+          "key": "zeit",
+          "wall_s": 0.05895,
+          "cpu_s": 0.016311,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 33144832,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 7,
+          "sha256": "5c4efdc124b63be42b4af543488954cf2e72b59c31887284754021c48617de2d"
+        },
+        {
+          "key": "klein",
+          "wall_s": 0.075457,
+          "cpu_s": 0.042512,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 53235712,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 802,
+          "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"
+        }
+      ],
+      "engine": "duck",
+      "phase": "profil",
+      "process_s": 0.368426,
+      "container_s": 0.7456
+    }
+  ],
+  "mini": true
+}

@@ -1,0 +1,18 @@
+{
+  "python-runtime.tar": {
+    "repo": "Mikey-18/ADE-Gruppe-4",
+    "tag": "kv8-wsl2-pilot-2026-12-11",
+    "size": 687738880,
+    "sha256": "2f9e35333b36a62c5dc77e185d897000505ffc2650bdfa4667493f73618af827"
+  },
+  "ubuntu-root.tar.xz": {
+    "url": "https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-amd64-root.tar.xz",
+    "size": 227213232,
+    "sha256": "ec6972af8ea2bd05c55299d204e5ae3f91769b84cfaec7395639d236a39f9a03"
+  },
+  "java.tgz": {
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "size": 193630735,
+    "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+  }
+}

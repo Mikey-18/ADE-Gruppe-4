@@ -1,0 +1,80 @@
+{
+  "engine": "duck",
+  "phase": "profil",
+  "variant": "verteilt",
+  "wall_s": 1.204666,
+  "sql_s": 0.296858,
+  "cpu_s": 0.1021,
+  "reports": [
+    {
+      "version": "2.0.1",
+      "boot_s": 0.067797,
+      "settings": {
+        "threads": 2,
+        "preserve_insertion_order": false,
+        "memory_limit": "1664MiB",
+        "temp_directory": "/scratch/spill",
+        "max_temp_directory_size": "24GiB"
+      },
+      "jobs": [
+        {
+          "key": "kontrolle",
+          "wall_s": 0.063927,
+          "cpu_s": 0.022412,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 35831808,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 7,
+          "sha256": "937981c1005c54eb4fdd31952930c0fc58346faf5a2a9d89a658944474cf7890"
+        },
+        {
+          "key": "grenzen",
+          "wall_s": 0.058876,
+          "cpu_s": 0.016099,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 36184064,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 10,
+          "sha256": "7e6dd42a8ae0b2fe9b0c5edf421ce372048f25e550e95b2038ea54e05c534018"
+        },
+        {
+          "key": "zeit",
+          "wall_s": 0.070667,
+          "cpu_s": 0.019168,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 38313984,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 7,
+          "sha256": "5c4efdc124b63be42b4af543488954cf2e72b59c31887284754021c48617de2d"
+        },
+        {
+          "key": "klein",
+          "wall_s": 0.103388,
+          "cpu_s": 0.044376,
+          "read_B": 0,
+          "write_B": 0,
+          "anon_B": 55242752,
+          "scratch_B": 0,
+          "duck_peak_tmp_B": null,
+          "duck_buffer_B": null,
+          "rows": 802,
+          "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"
+        }
+      ],
+      "engine": "duck",
+      "phase": "profil",
+      "process_s": 0.435718,
+      "container_s": 0.8289
+    }
+  ],
+  "mini": true
+}

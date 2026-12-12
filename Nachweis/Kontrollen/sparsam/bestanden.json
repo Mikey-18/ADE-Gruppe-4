@@ -1,0 +1,69 @@
+{
+  "variant": "sparsam",
+  "engines": [
+    "duck",
+    "spark"
+  ],
+  "referenzen": {
+    "kontrolle": {
+      "files": [
+        "extra/kontrolle-0.parquet",
+        "extra/kontrolle-1.parquet",
+        "extra/kontrolle-2.parquet"
+      ],
+      "dates": [
+        "2024-07-15"
+      ],
+      "sha256": "937981c1005c54eb4fdd31952930c0fc58346faf5a2a9d89a658944474cf7890",
+      "rows": 7
+    },
+    "grenzen": {
+      "files": [
+        "extra/grenzen-0.parquet",
+        "extra/grenzen-1.parquet",
+        "extra/grenzen-2.parquet"
+      ],
+      "dates": [
+        "2024-07-14"
+      ],
+      "sha256": "7e6dd42a8ae0b2fe9b0c5edf421ce372048f25e550e95b2038ea54e05c534018",
+      "rows": 10
+    },
+    "zeit": {
+      "files": [
+        "extra/zeit-0.parquet",
+        "extra/zeit-1.parquet",
+        "extra/zeit-2.parquet"
+      ],
+      "dates": [
+        "2024-03-30",
+        "2024-03-31",
+        "2024-07-15",
+        "2024-10-27"
+      ],
+      "sha256": "5c4efdc124b63be42b4af543488954cf2e72b59c31887284754021c48617de2d",
+      "rows": 7
+    },
+    "klein": {
+      "files": [
+        "klein/2024-07-14-000.parquet",
+        "klein/2024-07-14-001.parquet",
+        "klein/2024-07-14-002.parquet",
+        "klein/2024-07-15-000.parquet",
+        "klein/2024-07-15-001.parquet",
+        "klein/2024-07-15-002.parquet",
+        "klein/2024-07-16-000.parquet",
+        "klein/2024-07-16-001.parquet",
+        "klein/2024-07-16-002.parquet"
+      ],
+      "dates": [
+        "2024-07-13",
+        "2024-07-14",
+        "2024-07-15",
+        "2024-07-16"
+      ],
+      "rows": 802,
+      "sha256": "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"
+    }
+  }
+}

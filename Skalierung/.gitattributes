@@ -1,0 +1,7 @@
+# Die Messung bezieht sich auf exakte Eingaben und Quelltext-Hashes.
+*.sql text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+inventar.json -text whitespace=cr-at-eol
+referenz.json -text whitespace=cr-at-eol
+Beispiele/** -text

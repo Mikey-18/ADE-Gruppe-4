@@ -1,0 +1,12 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/12 11:09:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 11:09:45 WARN MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 1f:ae:90:cf:11:a1:51:e8
+spark 4.0.1 profil 2.775022 s Start
+2024-07-20 Start 6 Dateien
+2024-07-20 {'key': '2024-07-20', 'wall_s': 9.085811, 'cpu_s': 17.304793, 'read_B': 0, 'write_B': 0, 'anon_B': 1298329600, 'scratch_B': 63048069, 'rows': 999, 'sha256': '5259d817493c8842f8143a72d371b83bc37679bb1feedd8a6b074f98673c5375'}
+2024-07-21 Start 3 Dateien
+2024-07-21 {'key': '2024-07-21', 'wall_s': 0.657592, 'cpu_s': 1.225833, 'read_B': 0, 'write_B': 0, 'anon_B': 1302548480, 'scratch_B': 63227998, 'rows': 194, 'sha256': 'a329a181ee2b4a47ebad04f03bbadadc0cd5fad3a84dde83913bc11c9eae720b'}
+OK 12.795615 s

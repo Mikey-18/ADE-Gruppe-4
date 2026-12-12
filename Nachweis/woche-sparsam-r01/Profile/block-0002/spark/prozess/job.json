@@ -1,0 +1,30 @@
+{
+  "engine": "spark",
+  "phase": "profil",
+  "cores": 2,
+  "mem": 3,
+  "heap": 1664,
+  "workers": 1,
+  "jobs": [
+    {
+      "key": "2024-07-20",
+      "files": [
+        "block-0001/spark/prozess/2024-07-19-teile/partday=2024-07-20/part-00000-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-19-teile/partday=2024-07-20/part-00001-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-19-teile/partday=2024-07-20/part-00002-2e735bfb-d499-4ede-90a4-7a9e17d63de3.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-20-teile/partday=2024-07-20/part-00000-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-20-teile/partday=2024-07-20/part-00001-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-20-teile/partday=2024-07-20/part-00002-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet"
+      ]
+    },
+    {
+      "key": "2024-07-21",
+      "files": [
+        "block-0001/spark/prozess/2024-07-20-teile/partday=2024-07-21/part-00000-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-20-teile/partday=2024-07-21/part-00001-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet",
+        "block-0001/spark/prozess/2024-07-20-teile/partday=2024-07-21/part-00002-0ea159b3-dc16-4fce-9ba4-36efb40c3912.c000.zstd.parquet"
+      ]
+    }
+  ],
+  "cluster": false
+}

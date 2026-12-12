@@ -1,8 +1,0 @@
-Datacenter: ade_dc
-==================
-Status=Up/Down
-|/ State=Normal/Leaving/Joining/Moving
---  Address        Load        Tokens  Owns (effective)  Host ID                               Rack      
-UN  192.168.248.3  119.83 KiB  16      59.2%             74ddcfff-c03b-4435-b764-b7c5f6daad06  lokaler_pc
-UN  192.168.248.5  30.91 KiB   16      75.5%             3f046cf2-e9c5-4fe1-a00b-6c94117e67ee  lokaler_pc
-UN  192.168.248.4  85.13 KiB   16      65.3%             e623e810-4d05-4bac-96a0-6d55db209a07  lokaler_pc

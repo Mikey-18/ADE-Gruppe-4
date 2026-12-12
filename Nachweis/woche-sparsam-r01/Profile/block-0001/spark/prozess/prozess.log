@@ -1,0 +1,22 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/12 11:08:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 11:08:59 WARN MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 33:14:f2:70:a1:b5:5e:8d
+spark 4.0.1 profil 3.04706 s Start
+2024-07-13 Start 3 Dateien
+2024-07-13 {'key': '2024-07-13', 'wall_s': 3.839036, 'cpu_s': 7.199587, 'read_B': 0, 'write_B': 0, 'anon_B': 528769024, 'scratch_B': 0, 'rows': 49, 'sha256': '9c377263dcf75973ec75a32395746e1cf648dfe65f46abd9bdb93a96a882c581'}
+2024-07-14 Start 6 Dateien
+2024-07-14 {'key': '2024-07-14', 'wall_s': 5.551583, 'cpu_s': 10.876755, 'read_B': 0, 'write_B': 0, 'anon_B': 1401110528, 'scratch_B': 51381083, 'rows': 863, 'sha256': '7f4bc9c7b7700e8f6b3b87c97fc09ac4bd0b377720ea0c3e0e289ffc9fe7aa49'}
+2024-07-15 Start 9 Dateien
+2024-07-15 {'key': '2024-07-15', 'wall_s': 5.751855, 'cpu_s': 9.180993, 'read_B': 0, 'write_B': 119304192, 'anon_B': 1405308928, 'scratch_B': 146041694, 'rows': 1471, 'sha256': '006eea0ad87ae0ebcbeebe9cc2b2f95701e2063c2ce8cd3d03ba52ee9bd7d6f7'}
+2024-07-16 Start 6 Dateien
+2024-07-16 {'key': '2024-07-16', 'wall_s': 5.373114, 'cpu_s': 8.176069, 'read_B': 0, 'write_B': 0, 'anon_B': 1416814592, 'scratch_B': 240828771, 'rows': 1478, 'sha256': '2bbe11ae26aa3a3fcab46769e548a7140f38d22b216e72399727970044ee5dc8'}
+2024-07-17 Start 9 Dateien
+2024-07-17 {'key': '2024-07-17', 'wall_s': 4.718906, 'cpu_s': 7.120524, 'read_B': 0, 'write_B': 0, 'anon_B': 1421729792, 'scratch_B': 328210999, 'rows': 1466, 'sha256': 'd6425a4b4d5b107e60a13d2b9262b8643b3a697690810190c58bdeca8ba2a772'}
+2024-07-18 Start 6 Dateien
+2024-07-18 {'key': '2024-07-18', 'wall_s': 4.715453, 'cpu_s': 6.828855, 'read_B': 0, 'write_B': 253284352, 'anon_B': 1427918848, 'scratch_B': 418579837, 'rows': 1477, 'sha256': '84931102f9ddd7bbe8926277e83f47514b910322e4cfba9d680eb9b0ecdb2690'}
+2024-07-19 Start 9 Dateien
+2024-07-19 {'key': '2024-07-19', 'wall_s': 4.311118, 'cpu_s': 6.178323, 'read_B': 0, 'write_B': 0, 'anon_B': 1433501696, 'scratch_B': 503598127, 'rows': 1398, 'sha256': '77601b8cd01be6475e8a6e6d221922b44d609b11fe9ada1f7e82ce47daa91c6c'}
+OK 38.010213 s
