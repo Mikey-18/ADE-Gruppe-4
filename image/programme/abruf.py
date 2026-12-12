@@ -1,8 +1,11 @@
 """Import one immutable, fully verified profile and time the same warm range lookup."""
 from concurrent.futures import ThreadPoolExecutor
+from collections import defaultdict
 from datetime import date
+import hashlib
 import json
 import math
+import random
 from pathlib import Path
 import statistics
 import sys
@@ -13,20 +16,60 @@ from profil import COUNTS, KEYS, digest
 
 DAYS=("2024-07-14","2024-07-16")
 N=32
+MIX_SIZE=48
+MIX_SEED=20261212
 
-def latency(call,expected):
+def latency(call,answers,sequence,warm):
     results={}
-    def once(_):
-        begin=time.perf_counter_ns();actual=call();ms=(time.perf_counter_ns()-begin)/1e6
-        if actual!=expected:raise ValueError(f"Abruf ungleich: {actual} / {expected}")
+    def once(key):
+        begin=time.perf_counter_ns();actual=call(key);ms=(time.perf_counter_ns()-begin)/1e6
+        if actual!=answers[key]:raise ValueError(f"Abruf ungleich: {key}")
         return ms
     for clients in (1,8):
         with ThreadPoolExecutor(clients) as pool:
-            list(pool.map(once,range(clients)))
-            start=time.perf_counter();samples=list(pool.map(once,range(N)));wall=time.perf_counter()-start
+            list(pool.map(once,warm or sequence[:clients]))
+            start=time.perf_counter();samples=list(pool.map(once,sequence));wall=time.perf_counter()-start
         values=sorted(samples)
-        results[str(clients)]={"queries":N,"median_ms":statistics.median(samples),"p95_ms":values[math.ceil(.95*N)-1],"wall_s":wall,"samples_ms":samples}
+        results[str(clients)]={"queries":len(values),"median_ms":statistics.median(samples),
+                              "p95_ms":values[math.ceil(.95*len(values))-1],"wall_s":wall,"samples_ms":samples}
     return results
+
+
+def requests(rows):
+    """Keep distinct owner/line/mode keys with a real, three-day denominator."""
+    groups=defaultdict(list)
+    for r in rows:
+        if DAYS[0]<=r[0]<=DAYS[1]:
+            groups[tuple(r[1:4])].append([r[0],*r[4:]])
+    by_mode=defaultdict(list)
+    for k,out in groups.items():
+        out.sort()
+        if len(out)==3 and all(day[5]>0 and day[9]>0 for day in out):
+            by_mode[k[2]].append(k)
+    for keys in by_mode.values():
+        keys.sort(key=lambda k:hashlib.sha256(json.dumps(k).encode()).digest())
+    keys=[]
+    while len(keys)<MIX_SIZE and any(by_mode.values()):
+        for mode in sorted(by_mode):
+            if by_mode[mode] and len(keys)<MIX_SIZE:
+                keys.append(by_mode[mode].pop())
+    return {k:groups[k] for k in keys}
+
+
+def benchmark(call,rows,key,expected):
+    hot=tuple(key)
+    timings=latency(call,{hot:expected},[hot]*N,[])
+    group=requests(rows)
+    other=None
+    if group:
+        keys=list(group)
+        ids=list(range(len(keys)))*2
+        random.Random(MIX_SEED).shuffle(ids)
+        sequence=[keys[i] for i in ids]
+        other={"seed":MIX_SEED,"keys":keys,"sequence":ids,
+               "expected_sha256":digest(list(group.values())),
+               "latency":latency(call,group,sequence,keys)}
+    return {"latency":timings,"mix":other}
 
 def selection(rows):
     chosen=sorted((r for r in rows if r[0]=="2024-07-15" and r[3]=="Tram"),key=lambda r:(-r[4+COUNTS.index("n15")],r[1],r[2]))[0]
@@ -73,9 +116,13 @@ def cass(rows,version,key,expected):
         if sorted(checked)!=rows:raise ValueError("Cassandra-Gesamtprofil weicht ab")
         stmt=get.bind((version,*key,*(date.fromisoformat(x) for x in DAYS)))
         replicas=sorted(str(h.address) for h in cluster.metadata.get_replicas("ade_kv8_v1",stmt.routing_key))
-        timings=latency(lambda:[[str(r[0]),*r[1:]] for r in db.execute(stmt)],expected)
+        statements={part:get.bind((version,*part,*(date.fromisoformat(x) for x in DAYS)))
+                    for part in set(requests(rows))|{tuple(key)}}
+        routes=[{"key":list(k),"replicas":sorted(str(h.address) for h in cluster.metadata.get_replicas(
+                 "ade_kv8_v1",statements[k].routing_key))} for k in requests(rows)]
+        timings=benchmark(lambda k:[[str(r[0]),*r[1:]] for r in db.execute(statements[k])],rows,key,expected)
     return {"engine":"cassandra","release":release,"nodes":found,"rf":2,"consistency":"LOCAL_QUORUM","replicas":replicas,
-            "profile_setup_s":ingest,"partitions_verified":len(partitions),"rows_verified":len(checked),"latency":timings}
+            "profile_setup_s":ingest,"partitions_verified":len(partitions),"rows_verified":len(checked),"routes":routes,**timings}
 
 def main(source,engine,output):
     profile=json.loads(source.read_text());rows=profile["rows"]
@@ -88,27 +135,26 @@ def main(source,engine,output):
         if not pfile.is_file():
             tmp=pfile.with_suffix(".writing");pq.write_table(pa.table({c:[r[i] for r in rows] for i,c in enumerate(KEYS+COUNTS)}),tmp,compression="zstd");tmp.replace(pfile)
         expr="SELECT opday,"+",".join(COUNTS)+" FROM profil WHERE owner=? AND line=? AND mode=? AND opday>=? AND opday<=? ORDER BY opday"
-        sqlbind=[*key,*DAYS]
         if engine=="duckdb":
             db=duck();t=time.perf_counter()
             db.execute(f"CREATE TABLE profil AS SELECT * FROM read_parquet('{pfile}')")
             db.execute("CREATE INDEX abrufschluessel ON profil(owner,line,mode,opday)")
             ingest=time.perf_counter()-t;got=sorted([list(r) for r in db.execute("SELECT * FROM profil").fetchall()])
-            def lookup():
+            def lookup(k):
                 cur=db.cursor()
-                try:return [list(r) for r in cur.execute(expr,sqlbind).fetchall()]
+                try:return [list(r) for r in cur.execute(expr,[*k,*DAYS]).fetchall()]
                 finally:cur.close()
             release=db.execute("SELECT version()").fetchone()[0]
         else:
             db=spark(6);t=time.perf_counter();df=db.read.parquet(str(pfile)).cache();df.createOrReplaceTempView("profil");df.count()
             ingest=time.perf_counter()-t;partitions=df.rdd.getNumPartitions();got=sorted(list(r) for r in df.collect());release=db.version
-            def lookup():return [list(r) for r in db.sql(expr,args=sqlbind).collect()]
+            def lookup(k):return [list(r) for r in db.sql(expr,args=[*k,*DAYS]).collect()]
         try:
             if got!=rows:raise ValueError("SQL-Gesamtprofil weicht ab")
-            timings=latency(lookup,expected)
+            timings=benchmark(lookup,rows,key,expected)
         finally:
             db.close() if engine=="duckdb" else db.stop()
-        info={"engine":engine,"release":release,"profile_setup_s":ingest,"rows_verified":len(got),"latency":timings}
+        info={"engine":engine,"release":release,"profile_setup_s":ingest,"rows_verified":len(got),**timings}
         if engine=="spark":info["cached_partitions"]=partitions
     save(output,{**info,"range":DAYS,"key":key,"lookup_rows":expected,"profile_sha256":version})
     print(engine,len(rows),key,{k:(round(v["median_ms"],2),round(v["p95_ms"],2)) for k,v in info["latency"].items()},flush=True)

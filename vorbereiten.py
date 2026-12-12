@@ -18,12 +18,13 @@ KIT = Path("E:/ADE-Ausweichrouten/Berechnungen/Cluster/input")
 SOURCE = "https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-amd64-root.tar.xz"
 BASE_HASH = "ec6972af8ea2bd05c55299d204e5ae3f91769b84cfaec7395639d236a39f9a03"
 PROGRAMS = {
+    "ausfall_cassandra.py": "d88b0ef3a2af024184427cc536458ce02872f7d95caa722eb18b63c23c73a47a",
     "kv8-worker": "bc8dad32d4887ce6da26eb17535f9223de28db50f5fc2dee3d88655c1729be72",
     "kv8_cluster.py": "4ca6949b29f5d2e8c4fe8f9ed4e7ca7f938bcf9b97249005932ca1ba286e9b43",
-    "messen.py": "3ad49d1c6328ab7959d78c736e00954f7d93ca718d3e9bbe348d16111766daa2",
+    "messen.py": "98fcb9a7e68946c966156b6c12d8c4fa5123b0e3134649a2d50cadb29625ef1b",
     "profil.py": "c4482d97e239cc958189d9a4cf5113af264513ffc5383ef6e96385a58b3624d0",
-    "stufen.py": "09bbeaa4effee68ce7912ac59d82596cb7b89c1c30f5a76283a21eb368e95bd1",
-    "abruf.py": "5b8f6fcb8b895c72d3edf003d6881805251a72136852b740d7d7db9cfb61c596",
+    "stufen.py": "1d6f94ad959a5cf90857865453659a1e9a94ef4e284152bd6842e9815e24f393",
+    "abruf.py": "bf49706225305ee88313eace09a0a84f7f2ff82b04a4cae928604558c144abfc",
 }
 HEADER = re.compile(rb"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d+)?[+-]\d\d:\d\d,,")
 MIB = 1024**2
@@ -35,7 +36,8 @@ def sha(path):
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".writing")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+                   newline="\n" if path.name=="software.json" else None)
     tmp.replace(path)
 
 def load(path):

@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ADE · KV8 | Datenaufbereitung und Warnprofil</title>
+<style>
+:root{--ink:#172e2c;--soft-ink:#536764;--muted:#60716c;--green:#006954;--green-dark:#075440;--mint:#e1f3eb;--line:#d6dfd9;--paper:#fff;--canvas:#f8faf6;--rail:234px;--ins:272px;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f7f9f5}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.37;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #087c62;outline-offset:3px}input:focus,textarea:focus,select:focus{outline:2px solid #83bca6;outline-offset:1px}button{border:0;background:transparent}a{color:var(--green)}[hidden]{display:none!important}.icon{width:18px;height:18px;flex-shrink:0;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.shell{height:100vh;height:100dvh;display:grid;grid-template-rows:66px minmax(0,1fr);overflow:hidden}
+header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 23px;z-index:7}.brandmark{background:#114b3e;color:#b9edcb;width:35px;height:35px;display:grid;place-items:center;border-radius:10px}.brandmark .icon{width:23px;height:23px}.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}.brand strong{font-size:17px;font-weight:700;letter-spacing:-.6px}.brand .slash{color:#a5b3aa;font-weight:400;padding:0 6px}.file-status{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}.file-status i{width:7px;height:7px;border-radius:50%;background:#75a28b}.file-status.warn i{background:#d39a43}.top-actions{display:flex;gap:8px;align-items:center}.btn,.iconbtn,.tool,.floatbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;min-height:34px;padding:6px 11px;font-weight:580;font-size:12.5px;line-height:1.25}.btn{border:1px solid var(--line);background:#fff}.btn:hover:not(:disabled),.iconbtn:hover:not(:disabled),.tool:hover:not(:disabled),.floatbar button:hover:not(:disabled){background:#eff4ef}.primary{background:#086751;color:white;border-color:#086751;box-shadow:0 1px 2px #082a161c}.primary:hover:not(:disabled){background:#07533f}.iconbtn{width:34px;padding:6px}.top-actions .icon{width:16px;height:16px}.workspace{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--ins);min-height:0}.workspace.hide-ins{grid-template-columns:var(--rail) minmax(0,1fr)}.workspace.hide-ins .inspector{display:none}.drawer-overlay{display:none}
+nav,.inspector{background:#fff;min-height:0;display:flex;flex-direction:column}.rail{border-right:1px solid var(--line)}.rail-top{padding:21px 14px 12px}.rail-top h2,.panelhead h2{margin:0;font-size:14px;font-weight:650;letter-spacing:-.23px}.rail-top h2{padding:0 5px 12px}.search{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#fafbf8}.search .icon{width:15px;color:var(--muted)}.search input{border:0;width:100%;min-width:0;background:transparent;color:var(--ink);font-size:12px;outline:none}.navitems{overflow:auto;scrollbar-width:thin;padding:0 9px 16px;flex:1}.grouptoggle{display:flex;align-items:center;gap:7px;width:100%;padding:13px 8px 7px;text-align:left;color:#53645c;font-size:11px;font-weight:700;letter-spacing:.015em}.grouptoggle .icon{width:13px;height:13px}.grouptoggle span.count{margin-left:auto;color:#77877f;font-size:10px;font-weight:550;font-variant-numeric:tabular-nums}.navrow{width:100%;border-radius:7px;display:flex;align-items:center;text-align:left;gap:7px;padding:7px 7px;line-height:1.3;font-size:12.3px}.navrow:hover{background:#f1f5ef}.navrow.active{background:#e2f2e7;color:#135840;font-weight:650}.navrow .code{min-width:33px;text-align:center;border:1px solid #dfe5dc;color:#62766b;background:#fafcf8;border-radius:4px;padding:1px 3px;letter-spacing:.015em;font:9.5px/1.5 Consolas,monospace}.navrow.active .code{background:#f7fcf7;border-color:#b6d6c3;color:#237453}.navrow span:last-child{overflow-wrap:anywhere}.railfoot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px}.railfoot .tool{font-size:12px}.inspector{border-left:1px solid var(--line)}.panelhead{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--line)}.panelhead .iconbtn{color:#667a6c}.panelbody{padding:17px 17px 18px;overflow:auto;scrollbar-width:thin}.summary-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;margin-bottom:9px}.summary-icon .icon{width:23px;height:23px}.asidekind{font-weight:680;letter-spacing:.065em;font-size:10px;text-transform:uppercase;color:var(--muted)}.asidetitle{font-size:20px;letter-spacing:-.6px;line-height:1.16;font-weight:680;overflow-wrap:anywhere;margin:3px 0 15px}.field{display:block;margin:11px 0}.field>span,.smallhead{display:block;font-size:11.5px;font-weight:650;color:#465b52;margin-bottom:4px}.field input,.field select,.field textarea{font-size:12.5px;color:var(--ink);line-height:1.45;border:1px solid #ccd8d0;border-radius:6px;min-height:33px;padding:6px 8px;width:100%;background:#fff}.field textarea{resize:vertical;display:block;min-height:58px}.field small,.inshelp{color:var(--muted);font-size:11px;line-height:1.4;display:block;margin:3px 0}.divider{border:0;border-top:1px solid var(--line);margin:15px 0 11px}.rowbtns{display:flex;gap:5px;flex-wrap:wrap}.rowbtns .btn{font-size:11.5px}.ref{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;line-height:1.55;text-decoration:none}.ref:hover{text-decoration:underline}.ref .icon{width:15px}.relation{display:flex;align-items:center;gap:5px;width:100%;text-align:left;color:#3e5b4b;font-size:11.5px;overflow-wrap:anywhere;border-radius:4px;padding:4px}.relation:hover{background:#eff6ed}.relation .icon{width:13px}.emptymsg{color:var(--muted);font-size:12px;padding:10px}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:#fff}.heading{padding:19px 24px 13px}.crumbline{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11.5px;font-weight:550;min-height:19px}.crumbline .icon{width:14px;height:14px}.crumbsep{font-size:11px;color:#99aaa0}.heading h1{font-size:clamp(23px,2.1vw,33px);letter-spacing:-1.1px;line-height:1.1;margin:7px 0 5px;font-weight:670;overflow-wrap:anywhere}.heading p{margin:0;color:#52675b;max-width:96ch;font-size:12.5px;line-height:1.45}.bar{display:flex;justify-content:space-between;align-items:center;padding:5px 14px;min-height:43px;gap:5px;border-top:1px solid #edf1ec;border-bottom:1px solid var(--line);background:#fff}.toolgroup{display:flex;align-items:center;gap:2px}.tool{padding:6px 8px;min-height:29px;font-weight:570}.tool .icon{width:16px;height:16px}.tool.active{background:var(--mint);color:var(--green)}.vsep{height:18px;background:var(--line);width:1px;margin:0 4px}.frame{min-height:0;min-width:0;position:relative;overflow:hidden;background-color:var(--canvas);background-image:radial-gradient(#91a89966 .75px,transparent .85px);background-size:16px 16px}.frame svg.board{display:block;width:100%;height:100%;touch-action:none;user-select:none;outline-offset:-3px}.frame.tool-pan svg.board{cursor:grab}.frame.tool-pan.dragging svg.board{cursor:grabbing}.frame.tool-link svg.board{cursor:crosshair}.frame .node{cursor:grab}.frame .node:active{cursor:grabbing}.frame.tool-link .node{cursor:crosshair}.frame .edge{cursor:pointer}.frame .node:focus,.frame .edge:focus{outline:0}.frame .node:focus-visible .surface{stroke:#007958;stroke-width:2.5}.floating{position:absolute;bottom:15px;right:15px;display:flex;align-items:center;gap:6px}.floatbar{display:flex;align-items:center;padding:2px 3px;border:1px solid #ccd9cf;border-radius:9px;background:#fffffff5;box-shadow:0 3px 12px #203b2810}.floatbar button{min-height:28px;min-width:28px;padding:5px}.floatbar .icon{height:15px;width:15px}.zoomread{font:11.5px/1 Consolas,monospace;min-width:45px;text-align:center;color:#506659}.modehint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#164f40;color:white;padding:7px 13px;border-radius:20px;font-size:12px;max-width:96%;white-space:nowrap;pointer-events:none}.boardfoot{padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:34px;border-top:1px solid var(--line);font-size:10.8px;color:#566c5e}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:19px;height:0;border-top:2px solid}.counts{white-space:nowrap;font-variant-numeric:tabular-nums}
+dialog{border:1px solid #c5d6c9;border-radius:13px;width:min(410px,calc(100vw - 24px));padding:0;box-shadow:0 20px 70px #112c2933;color:var(--ink);max-height:88dvh}dialog::backdrop{background:#112e2757}.dlghead{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-weight:650}.dlgbody{padding:12px 16px 16px}.dlgbody p{margin:0 0 12px;color:var(--soft-ink);font-size:12.5px}.cmd{display:flex;align-items:center;gap:9px;border-radius:6px;padding:10px;width:100%;text-align:left;font-size:13px}.cmd:hover:not(:disabled){background:#edf5ef}.cmd .icon{width:16px}.keys{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:12.5px;align-items:center}.keys kbd{background:#f4f7f1;border:1px solid #d5dfd4;border-radius:4px;padding:2px 5px;font:11px Consolas,monospace;justify-self:end}.toast{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:15;max-width:calc(100vw - 30px);box-shadow:0 5px 19px #12281b20;background:#183c30;color:#fff;padding:8px 14px;text-align:center;border-radius:7px;font-size:12px;pointer-events:none}.mobileonly{display:none}noscript{position:fixed;inset:10%;color:#163d31;background:white;padding:2rem;border:1px solid #adc1b3;z-index:30}
+@media(min-width:1650px){:root{--rail:265px;--ins:300px}.heading{padding:24px 30px 18px}.panelbody{padding:22px}.navrow{font-size:13px}}
+@media(max-width:1190px){:root{--rail:198px;--ins:244px}.heading{padding:15px 17px 10px}.bar{padding:4px 8px}.panelbody{padding:13px}.navrow{font-size:11.7px}.tool{gap:4px}.file-status{font-size:11px}}
+@media(max-width:1000px){.workspace,.workspace.hide-ins{grid-template-columns:minmax(0,1fr) var(--ins)}.workspace.hide-ins{grid-template-columns:minmax(0,1fr)}.mobileonly{display:inline-flex}.rail{display:none;position:fixed;left:0;top:66px;bottom:0;width:245px;z-index:10;box-shadow:8px 0 28px #17352118}.workspace.show-nav .rail{display:flex}.workspace.show-nav .drawer-overlay{display:block;position:fixed;inset:66px 0 0;background:#163c282e;z-index:9}.desktopnav{display:none}}
+@media(max-width:760px){.shell{grid-template-rows:74px minmax(0,1fr)}header{padding:0 8px;gap:7px}.top-actions{gap:4px}.top-actions .btn{padding:6px 8px}.actionlabel{display:none}.file-status{font-size:0}.brand{gap:6px}.brandmark{width:30px;height:30px}.brand strong{font-size:15px}.brand .slash{padding:0 3px}.workspace,.workspace.hide-ins{grid-template-columns:minmax(0,1fr)}.inspector{display:none;position:fixed;z-index:11;right:0;top:54px;bottom:0;width:min(300px,89vw);box-shadow:-8px 0 30px #17352119}.workspace:not(.hide-ins).mobile-ins .inspector{display:flex}.drawer-overlay.show-ins,.workspace:not(.hide-ins).mobile-ins .drawer-overlay{display:block;position:fixed;inset:54px 0 0;background:#163c282e;z-index:9}.rail{top:54px}.workspace.show-nav .drawer-overlay{top:54px}.heading{padding:13px 14px 10px}.heading h1{font-size:24px}.bar{gap:0}.tool{padding:5px 7px;font-size:11.5px}.boardfoot{padding:6px 8px;font-size:10px}.legend{gap:5px}.legend i{width:12px}.counts{font-size:9.5px}.floating{bottom:9px;right:9px}.modehint{font-size:10.5px;white-space:normal;width:max-content;text-align:center}.heading p{font-size:12px}}
+@media(max-height:650px){.heading{padding-top:8px;padding-bottom:7px}.heading h1{font-size:22px;margin:3px 0}.shell{grid-template-rows:70px minmax(0,1fr)}.rail,.inspector{scrollbar-width:thin}}
+</style>
+<style>
+.shell{grid-template-columns:minmax(0,1fr)}.workspace,header{min-width:0}.saveShort{display:none}.top-actions .btn{white-space:nowrap}
+@media(max-width:760px){.saveLong{display:none}.saveShort{display:inline}.workspace:not(.show-nav) .rail{display:none}.brand strong{font-size:14px}.top-actions{margin-left:auto}.file-status{display:none}}
+@media(max-width:380px){header{gap:4px}.brandmark{width:24px;height:26px}.brand .slash{padding:0 2px}.top-actions .btn{padding:6px}.bar .tool{padding:5px}.counts{font-size:9px}}
+@media(max-width:520px){#projectMenu>i:last-child{display:none!important}.top-actions .btn{gap:4px}.brand strong{letter-spacing:-.65px}.top-actions{flex-shrink:0}}
+@media(max-width:350px){.brandmark{display:none}.brand strong{font-size:13px}header{gap:3px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<button class="iconbtn mobileonly" id="openNav" title="Versuche öffnen" aria-label="Versuche öffnen" data-icon="menu"></button>
+<div class="brand"><div class="brandmark"><i data-icon="topology"></i></div><strong>ADE<span class="slash">/</span>KV8-Architektur</strong></div>
+<span id="saveStatus" class="file-status" role="status"><i></i><span>Lokale Datei</span></span>
+<div class="top-actions">
+<button id="projectMenu" class="btn" title="Datei und Export"><i data-icon="file"></i><span>Datei</span><i data-icon="chevDown"></i></button>
+<button id="saveHTML" class="btn primary" title="Bearbeitbare HTML-Kopie herunterladen" aria-label="HTML speichern"><i data-icon="save"></i><span class="saveLong">HTML speichern</span><span class="saveShort">HTML</span></button>
+</div></header>
+<div class="workspace" id="workspace">
+<nav class="rail" aria-label="Versuchsansichten"><div class="rail-top"><h2>Versuchsansichten</h2><label class="search"><i data-icon="search"></i><input id="filter" type="search" aria-label="Ansichten filtern" placeholder="Ansicht suchen"></label></div><div class="navitems" id="navitems"></div>
+<div class="railfoot"><button class="tool" id="addView"><i data-icon="plus"></i>Ansicht</button><button class="tool" id="help"><i data-icon="help"></i>Bedienung</button></div></nav>
+<main><div class="heading"><div class="crumbline"><i data-icon="layers"></i><span id="groupName"></span><span class="crumbsep">/</span><span id="viewCode"></span></div><h1 id="pageTitle"></h1><p id="subtitle"></p></div>
+<div class="bar" role="toolbar" aria-label="Diagrammwerkzeuge"><div class="toolgroup">
+<button class="tool active" id="pointer" title="Auswählen und verschieben (V)" aria-label="Auswählen" data-icon="cursor"></button>
+<button class="tool" id="pan" title="Zeichenfläche verschieben (H)" aria-label="Zeichenfläche verschieben" data-icon="hand"></button>
+<span class="vsep"></span><button class="tool" id="addNode"><i data-icon="squarePlus"></i>Baustein</button>
+<button class="tool" id="connect" title="Verbindung ziehen (L)"><i data-icon="link"></i>Verbinden</button></div>
+<div class="toolgroup"><button class="tool" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" data-icon="undo"></button><button class="tool" id="redo" title="Wiederholen (Strg+Umschalt+Z)" aria-label="Wiederholen" data-icon="redo"></button><span class="vsep"></span><button class="tool" id="insToggle" title="Eigenschaften ein-/ausblenden" aria-label="Eigenschaften ein-/ausblenden" data-icon="sliders"></button></div></div>
+<section class="frame" id="frame" aria-label="Zeichenfläche"><svg id="board" class="board" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="group" aria-label="Interaktives Architekturschaubild"></svg>
+<div class="modehint" id="modeHint" hidden></div><div class="floating"><div class="floatbar">
+<button id="zoomOut" aria-label="Verkleinern" title="Verkleinern" data-icon="minus"></button><span id="zoomRead" class="zoomread"></span><button id="zoomIn" aria-label="Vergrößern" title="Vergrößern" data-icon="plus"></button><span class="vsep"></span><button id="fit" aria-label="Gesamte Ansicht einpassen" title="Gesamte Ansicht einpassen (F)" data-icon="fit"></button></div></div></section>
+<div class="boardfoot"><div class="legend" id="legend"></div><span class="counts" id="counts"></span></div></main>
+<aside class="inspector" aria-label="Eigenschaften"><div class="panelhead"><h2>Eigenschaften</h2><button class="iconbtn" id="closeIns" title="Eigenschaften schließen" aria-label="Eigenschaften schließen" data-icon="panelClose"></button></div><div id="panel" class="panelbody"></div></aside>
+<div id="overlay" class="drawer-overlay"></div></div></div>
+<dialog id="dialog"><div class="dlghead"><span id="dlgTitle"></span><button class="iconbtn" id="dlgClose" title="Schließen" aria-label="Schließen" data-icon="close"></button></div><div id="dlgBody" class="dlgbody"></div></dialog>
+<input type="file" id="importFile" accept=".json,.html,.htm,application/json,text/html" hidden>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript>Für die Bearbeitung dieses lokalen Architekturplans muss JavaScript im Browser aktiviert sein.</noscript>
+<script id="documentData" type="application/json">{"format":"ade-architektur","version":1,"documentId":"ade-kv8-wsl2-20261212","revision":"parquet-1","startView":"fluss","views":[{"id":"fluss","code":"01","title":"Vom Archiv zum Warnprofil","subtitle":"Für jeden Archivtag entsteht eine gemeinsame Parquet-Eingabe. DuckDB und Spark rechnen nacheinander. Erst wenn beide Ergebnisse übereinstimmen, folgt der Abruf.","group":"KV8 · Zielarchitektur","page":0,"nodes":[{"id":"archiv","x":0,"y":0,"kind":"data","name":"KV8-Archive","sub":"14. bis 16. Juli 2024 · 2,63 GB in drei XZ-Dateien","note":"Im niederländischen KV8-Archiv stehen viele Aktualisierungen zum selben Halt. Die drei Originale bleiben unverändert. Damit können wir später andere Fragen untersuchen und die Eingabe neu aufbauen.","ref":"xz"},{"id":"gateway","x":300,"y":0,"kind":"step","name":"Daten aufbereiten","sub":"Gateway · einmal pro Archivtag mit Python und PyArrow","note":"Das vorhandene Gateway öffnet das XZ-Archiv. Es liest die Meldungen blockweise und schreibt nur die benötigten Felder. Im Zielaufbau entfällt die dauerhafte Rohtextkopie. Der Aufwand für Lesen, Umwandeln, Schreiben und Prüfen wird separat gemessen.","ref":""},{"id":"host","x":600,"y":0,"kind":"host","name":"Windows-PC","sub":"versuch.py steuert die Phasen und erfasst die Messwerte.","note":"Docker Desktop mit WSL 2 stellt eine Linux-VM mit acht vCPU und bis zu 12 GiB RAM. Der neue Ablauf soll über einen eigenen Eingabemodus gesteuert werden. Der bisherige Rohtextversuch bleibt reproduzierbar.","ref":"host"},{"id":"parquet","x":300,"y":150,"kind":"storage","name":"Parquet für beide","sub":"1,40 GB · 17 Spalten für alle 151.254.522 Meldungen","note":"Die Größen stammen aus dem geprüften Prototyp. Alle Prognosestände bleiben erhalten. Künftig erhalten beide Systeme dieselbe, schreibgeschützte Dateiliste aus dem Docker-Volume auf der SSD E:. Jedes System liest Parquet selbst.","ref":"parquet"},{"id":"duck","x":0,"y":150,"kind":"engine","name":"DuckDB","sub":"1 oder 3 Worker · SQL über alle Meldungen","note":"DuckDB bestimmt selbst die letzte verfügbare Prognose je Stichtag und die registrierte Abfahrt. Bei drei Workern verteilt die Steuerung die Dateien auf getrennte DuckDB-Prozesse und führt deren Teilstände zusammen. Die Zusammenführung zählt zur Laufzeit.","ref":"duck"},{"id":"spark","x":600,"y":150,"kind":"engine","name":"Spark SQL","sub":"1 oder 3 Worker · SQL über alle Meldungen","note":"Spark liest dieselben 17 Spalten. Auf den Workern laufen die Aufgaben der Ausführungsstufen. Zur Messung gehören der Austausch von Daten zwischen Workern, die Aggregation und die Erstellung des Profils.","ref":"spark"},{"id":"vergleich","x":300,"y":300,"kind":"check","name":"Profile vergleichen","sub":"4.209 Zeilen · 4 Schlüssel und 12 Zähler pro Zeile","note":"Die Vergleichswerte gelten für die drei vollständigen Archivtage. Beide Profile müssen nach Sortierung in jedem Feld mit der unabhängigen Referenz übereinstimmen. Bei Abweichungen endet der Lauf vor der Abfragemessung.","ref":""},{"id":"sql","x":135,"y":450,"kind":"client","name":"DuckDB und Spark SQL","sub":"Linienabfrage auf demselben geprüften Profil","note":"Ab diesem Punkt läuft die Abfrage auf demselben fertigen Profil. Aufbereitung und Profilaufbau sind abgeschlossen. Wir erfassen die Bereitstellung getrennt von den Antwortzeiten.","ref":""},{"id":"cass","x":465,"y":450,"kind":"storage","name":"Cassandra","sub":"3 Knoten · Profil importieren, danach dieselbe Linie abfragen","note":"Vor dieser Phase stoppen die Rechenworker. Das Gateway lädt das geprüfte Profil in drei Cassandra-Container. Importdauer und Antwortzeit werden getrennt protokolliert. Cassandra verarbeitet keine Rohmeldungen.","ref":"cass"}],"edges":[{"id":"e-archiv-gateway","a":"archiv","b":"gateway","label":"lesen","kind":"data","note":""},{"id":"e-host-gateway","a":"host","b":"gateway","label":"starten","kind":"ctrl","note":""},{"id":"e-gateway-parquet","a":"gateway","b":"parquet","label":"prüfen \u0026 speichern","kind":"data","note":""},{"id":"e-parquet-duck","a":"parquet","b":"duck","label":"Lauf A","kind":"data","note":""},{"id":"e-parquet-spark","a":"parquet","b":"spark","label":"Lauf B","kind":"data","note":""},{"id":"e-duck-vergleich","a":"duck","b":"vergleich","label":"Profil A","kind":"check","note":""},{"id":"e-spark-vergleich","a":"spark","b":"vergleich","label":"Profil B","kind":"check","note":""},{"id":"e-vergleich-sql","a":"vergleich","b":"sql","label":"geprüft","kind":"data","note":""},{"id":"e-vergleich-cass","a":"vergleich","b":"cass","label":"geprüft","kind":"data","note":""}]},{"id":"input","code":"02","title":"Einen Archivtag aufbereiten","subtitle":"Das Gateway bereitet jede neue Tagesdatei einmal auf. Prüfsummen und eine Versionsnummer zeigen, welche fertigen Tage wiederverwendet werden können.","group":"KV8 · Zielarchitektur","page":0,"nodes":[{"id":"xz","x":0,"y":0,"kind":"data","name":"KV8-Archive","sub":"Ein Archivtag pro XZ-Datei · Original behalten","note":"Der Archivtag stammt aus dem Dateinamen. Der Betriebstag kann davon abweichen. Eine Fahrt nach Mitternacht kann noch zum Vortag gehören.","ref":"xz"},{"id":"verify","x":300,"y":0,"kind":"check","name":"Quelle prüfen","sub":"Datum, Größe und SHA-256 mit der Eingabeliste abgleichen.","note":"Zur Eingabe gehören die Quell-URL und die erwartete Prüfsumme. Ein bereits freigegebener Tag mit passender Quelle und identischer Aufbereitungsversion kann nach Prüfung seiner Dateien direkt verwendet werden.","ref":""},{"id":"stream","x":600,"y":0,"kind":"step","name":"Blockweise entpacken","sub":"KV8-Kopfzeile lesen und Felder nach Namen zuordnen.","note":"Python öffnet den XZ-Strom und liest vollständige Nachrichtenblöcke. Der Eingangsstempel im Umschlag gilt für die zugehörigen Zeilen. Unbekannte Pflichtfelder oder ungültige Zeilen werden protokolliert und verhindern die Freigabe.","ref":""},{"id":"key","x":600,"y":150,"kind":"step","name":"Haltkennungen wählen","sub":"7 Felder bezeichnen die Fahrt und die Position des Halts.","note":"DataOwnerCode, OperationDate, LinePlanningNumber, JourneyNumber, FortifyOrderNumber, UserStopOrderNumber und UserStopCode. Wir übernehmen die Felder jeder Aktualisierung. Die Zusammenfassung der Meldungen je Halt erfolgt erst in DuckDB oder Spark.","ref":""},{"id":"facts","x":300,"y":150,"kind":"step","name":"Abfahrten und Status","sub":"3 Abfahrtszeiten und 5 Angaben zu Status und Verkehrsmittel","note":"TargetDepartureTime, ExpectedDepartureTime und RecordedDepartureTime liefern Plan, Prognose und registrierte Abfahrt. TripStopStatus, TransportType, CancelledJourney, CancelledCall und PredictionInaccurate ergänzen die Werte.","ref":""},{"id":"stamp","x":0,"y":150,"kind":"step","name":"Zeitbezug ergänzen","sub":"2 Felder für Archivtag und Eingangszeit der Meldung","note":"ArchiveDay und ArchiveReceipt. Die Eingangszeit mit Zeitzone zeigt, welche Prognose vor dem Stichtag verfügbar war. Reihenfolge und Werte bleiben erhalten, einschließlich führender Nullen und Betriebszeiten über 24 Uhr.","ref":""},{"id":"write","x":0,"y":300,"kind":"storage","name":"Parquet schreiben","sub":"PyArrow · Zstandard · zunächst in temporäre Dateien","note":"Die Ausgabe wird nach Archivtag aufgeteilt. Die 17 Spalten enthalten einzelne Aktualisierungen. Es entstehen keine Warnungen und keine Zähler. Die Pilotkopie belegt 1,40 GB für drei Tage.","ref":""},{"id":"manifest","x":300,"y":300,"kind":"check","name":"Vollständigkeit prüfen","sub":"Zeilen, Schema und Prüfsummen je Dateiteil kontrollieren.","note":"Die Liste enthält Tag, Quell- und Dateiprüfsummen, Schema, Codeversion, Dateigrößen und Zeilenzahlen. Ein abschließender Leseabgleich prüft die gespeicherten Werte. Bei einem Fehler bleibt der letzte gültige Stand verfügbar.","ref":""},{"id":"ready","x":600,"y":300,"kind":"storage","name":"Tag freigeben","sub":"Geprüfte Dateiliste im gemeinsamen Docker-Volume","note":"Nur vollständig geprüfte Dateien werden über eine atomar veröffentlichte Liste sichtbar. Ein Abbruch betrifft höchstens den neuen Tag. Die unveränderten Archivtage können erneut verwendet werden.","ref":""}],"edges":[{"id":"e-xz-verify","a":"xz","b":"verify","label":"","kind":"data","note":""},{"id":"e-verify-stream","a":"verify","b":"stream","label":"neu","kind":"data","note":""},{"id":"e-stream-key","a":"stream","b":"key","label":"76 Felder","kind":"data","note":""},{"id":"e-key-facts","a":"key","b":"facts","label":"","kind":"data","note":""},{"id":"e-facts-stamp","a":"facts","b":"stamp","label":"","kind":"data","note":""},{"id":"e-stamp-write","a":"stamp","b":"write","label":"17 Spalten","kind":"data","note":""},{"id":"e-write-manifest","a":"write","b":"manifest","label":"","kind":"data","note":""},{"id":"e-manifest-ready","a":"manifest","b":"ready","label":"gültig","kind":"check","note":""}]},{"id":"docker","code":"03","title":"Docker und WSL 2","subtitle":"Eine WSL-2-VM beherbergt alle Container. Das Gateway bereitet die Daten vor. Danach startet versuch.py einen oder drei Worker je Messlauf.","group":"KV8 · Zielarchitektur","page":0,"nodes":[{"id":"win","x":0,"y":0,"kind":"host","name":"Windows-PC","sub":"Ryzen 7 7800X3D · 8 Kerne · 31,2 GiB nutzbarer RAM","note":"Windows startet über versuch.py die Phasen und erfasst die Messwerte. Die Container teilen sich CPU, Arbeitsspeicher und SSD eines Rechners.","ref":"host"},{"id":"wsl","x":300,"y":0,"kind":"vm","name":"WSL 2 für Docker","sub":"8 vCPU und bis zu 12 GiB RAM für alle Container","note":"Eine gemeinsame Linux-VM stellt den Kernel für alle Container bereit. In der Phase mit drei Workern sind maximal vier Container gleichzeitig eingeplant.","ref":""},{"id":"ssd","x":600,"y":0,"kind":"storage","name":"SSD E:","sub":"Eingaben, separate Arbeitsräume und Auslagerung","note":"Das freigegebene Parquet liegt im gemeinsamen Linux-Volume. Beide Systeme nutzen denselben Speicherpfad. Container schreiben temporäre Daten getrennt. Auch die Auslagerung der WSL-VM liegt auf derselben physischen SSD.","ref":""},{"id":"gate","x":300,"y":150,"kind":"container","name":"Gateway","sub":"2 vCPU · 3 GiB RAM · Aufbereitung und Steuerung","note":"Während der Aufbereitung arbeitet das Gateway allein. Bei drei DuckDB-Prozessen führt es die Teilstände zusammen. Für Spark übernimmt es die Rollen des Masters und des Treibers. Die Aufbereitung läuft während der Zeitmessungen nicht weiter.","ref":"gateway"},{"id":"w1","x":0,"y":300,"kind":"container","name":"worker1","sub":"2 vCPU · 3 GiB RAM · im Lauf mit drei Workern aktiv","note":"Dieser Worker verarbeitet einen Teil der freigegebenen Eingaben. DuckDB erhält eine externe Dateizuteilung. Spark verteilt Aufgaben über seinen Scheduler.","ref":""},{"id":"w3","x":300,"y":300,"kind":"container","name":"worker3","sub":"2 vCPU · 3 GiB RAM · bei 1 und 3 Workern aktiv","note":"Die bestehende Einzelvariante verwendet worker3. Bei drei Workern verarbeitet er zusammen mit worker1 und worker2 die vollständige Eingabe.","ref":""},{"id":"w2","x":600,"y":300,"kind":"container","name":"worker2","sub":"2 vCPU · 3 GiB RAM · im Lauf mit drei Workern aktiv","note":"Alle Rechenworker des aktuellen Laufs nutzen dieselbe Technologie. Sie teilen sich die verfügbare SSD-Bandbreite.","ref":""},{"id":"load","x":300,"y":450,"kind":"storage","name":"Cassandra","sub":"Danach starten 3 Knoten für Import und Abfrage.","note":"Das Gateway arbeitet als Client und importiert das geprüfte Profil. Die drei Cassandra-Container nutzen jeweils 2 vCPU und 3 GiB RAM. Kein Rechenworker läuft gleichzeitig mit dem Cassandra-Test.","ref":"cass"}],"edges":[{"id":"e-win-wsl","a":"win","b":"wsl","label":"","kind":"infra","note":""},{"id":"e-wsl-ssd","a":"wsl","b":"ssd","label":"Volume","kind":"infra","note":""},{"id":"e-wsl-gate","a":"wsl","b":"gate","label":"Steuer-Container","kind":"infra","note":""},{"id":"e-gate-w1","a":"gate","b":"w1","label":"3 Worker","kind":"ctrl","note":""},{"id":"e-gate-w3","a":"gate","b":"w3","label":"1 oder 3","kind":"ctrl","note":""},{"id":"e-gate-w2","a":"gate","b":"w2","label":"3 Worker","kind":"ctrl","note":""},{"id":"e-w3-load","a":"w3","b":"load","label":"Worker stoppen","kind":"phase","note":"Die Steuerung stoppt alle Rechenworker vor dem Start der Datenbankknoten. Es gibt keine direkte Datenübertragung vom Worker an Cassandra."}]},{"id":"beispiel","code":"04","title":"Warum der Verlauf zählt","subtitle":"HTM-Tram 3 am 15. Juli 2024 · Fahrt 30001, Halt 1122. Eine Warnung gilt ab 300 Sekunden Verspätung. Jeder Stichtag nutzt nur Informationen, die bis dahin vorlagen.","group":"KV8 · Zielarchitektur","page":0,"nodes":[{"id":"plan","x":300,"y":0,"kind":"data","name":"Planabfahrt 05:48:11","sub":"Haltposition 27 · dieselbe Fahrt in allen Meldungen","note":"Der Fahrthalt steckt in sieben Kennungen. Die geplante Abfahrt ist die gemeinsame Bezugszeit für die Prognosen und den später registrierten Wert.","ref":""},{"id":"t30","x":0,"y":150,"kind":"step","name":"Stand um 05:18:11","sub":"30 Minuten vorher · Prognose für 05:48:39 Uhr","note":"Die späteste bis 05:18:11 Uhr eingetroffene Meldung nennt eine Abfahrt 28 Sekunden nach Plan. Diese Prognose liegt unter dem Schwellenwert.","ref":""},{"id":"t15","x":300,"y":150,"kind":"step","name":"Stand um 05:33:11","sub":"15 Minuten vorher · Prognose für 05:53:40 Uhr","note":"Die bis 05:33:11 Uhr bekannte Prognose liegt 329 Sekunden über der Planzeit und überschreitet die Schwelle von 300 Sekunden.","ref":""},{"id":"actual","x":600,"y":150,"kind":"event","name":"Registrierte Abfahrt","sub":"05:56:49 Uhr · 518 Sekunden später als geplant","note":"Erst im Rückblick steht fest, ob die Vorhersage zutraf. Die registrierte Abfahrt mit Status PASSED darf nicht in die frühere Prognose einfließen.","ref":""},{"id":"w30","x":0,"y":300,"kind":"step","name":"Keine Warnung","sub":"+28 Sekunden · unter der Schwelle","note":"Verglichen mit der registrierten Abfahrt hat die Prognose 30 Minuten vor Plan die spätere Verspätung verfehlt.","ref":""},{"id":"w15","x":300,"y":300,"kind":"check","name":"Warnung","sub":"+329 Sekunden · über der Schwelle","note":"Die Prognose 15 Minuten vor Plan hat die spätere Verspätung erkannt.","ref":""},{"id":"label","x":600,"y":300,"kind":"check","name":"Verspätet","sub":"+518 Sekunden · über der Schwelle","note":"Der registrierte Wert bestätigt, dass die Abfahrt mindestens fünf Minuten verspätet war.","ref":""},{"id":"class","x":300,"y":450,"kind":"check","name":"Ein Halt, zwei Urteile","sub":"30 Min. vorher verpasst · 15 Min. vorher erkannt","note":"Beide Systeme sollen diese Einordnung selbst vornehmen. Stehen in der Eingabe nur die neuesten Meldungen, lässt sich die frühere Informationslage nicht mehr zuverlässig rekonstruieren.","ref":""}],"edges":[{"id":"e-plan-t30","a":"plan","b":"t30","label":"−30 min","kind":"data","note":""},{"id":"e-plan-t15","a":"plan","b":"t15","label":"−15 min","kind":"data","note":""},{"id":"e-plan-actual","a":"plan","b":"actual","label":"später","kind":"data","note":""},{"id":"e-t30-w30","a":"t30","b":"w30","label":"28 \u003c 300","kind":"data","note":""},{"id":"e-t15-w15","a":"t15","b":"w15","label":"329 ≥ 300","kind":"data","note":""},{"id":"e-actual-label","a":"actual","b":"label","label":"518 ≥ 300","kind":"data","note":""},{"id":"e-w30-class","a":"w30","b":"class","label":"","kind":"check","note":""},{"id":"e-w15-class","a":"w15","b":"class","label":"","kind":"check","note":""},{"id":"e-label-class","a":"label","b":"class","label":"","kind":"check","note":""}]},{"id":"messen","code":"05","title":"Welche Zeit zählt?","subtitle":"Die Aufbereitung wird einmal je Datenstand gemessen. Der Profilaufbau beginnt beim Lesen der Eingabe und endet beim vollständigen Ergebnis. Für den ersten Lauf zählen beide Zeiten.","group":"Vergleich und Prüfung","page":0,"nodes":[{"id":"source","x":300,"y":0,"kind":"data","name":"Drei Archivtage","sub":"Dieselben XZ-Dateien für beide Wege","note":"Die Referenz nutzt die Archivtage 14. bis 16. Juli 2024. Die Kontrolle umfasst die vollständigen Tage und die gemeinsame Behandlung der 75.380 Halte, die in mehreren Archivdateien vorkommen.","ref":""},{"id":"raw","x":105,"y":150,"kind":"step","name":"Rohtext bereitstellen","sub":"Gemessen · 369,02 s für die erste Bereitstellung","note":"Im bisherigen Versuch wurden die vollständigen XZ-Archive geprüft und als 64 Rohtextteile bereitgestellt. Die 369,02 Sekunden gehören nur zu diesem ursprünglichen Verfahren.","ref":""},{"id":"pq","x":495,"y":150,"kind":"step","name":"Parquet bereitstellen","sub":"Geplant · Zeit für Lesen, Auswahl, Schreiben und Prüfung","note":"Die Direktumwandlung vom XZ-Stream in Parquet ist ein eigener Messabschnitt im Gateway. Aus dem Prototyp sind Größe und fachliche Gleichheit bekannt. Der neue Zeitwert ist noch offen.","ref":""},{"id":"legacy","x":105,"y":300,"kind":"engine","name":"Decoder und SQL","sub":"Gemessen · C++ verdichtet die Meldungen vor dem SQL-Teil.","note":"Der gemeinsame Decoder berechnete bereits Warn- und Istwerte. DuckDB und Spark übernahmen die Zusammenführung. Die alten Gesamtzeiten enthalten den Decoder.","ref":""},{"id":"native","x":495,"y":300,"kind":"engine","name":"Direkt aus Parquet","sub":"Geplant · DuckDB und Spark SQL berechnen selbst.","note":"Je System mit einem und drei Workern nacheinander messen. Einlesen, Zeitvergleich, Zusammenführung über Dateigrenzen und das Schreiben des Profils gehören zur Laufzeit. Den Bedarf an CPU, RAM, SSD, Spill und Shuffle getrennt erfassen.","ref":""},{"id":"equal","x":300,"y":450,"kind":"check","name":"Ergebnis zuerst","sub":"4.209 Zeilen vollständig gegen die Referenz prüfen.","note":"Erst bei vollständiger Gleichheit vergleichen wir Zeiten. Die beiden Wege unterscheiden sich im Format und im Ort der Berechnung. Ein Laufzeitunterschied lässt sich daher nicht allein dem Parquet-Format zuschreiben.","ref":""}],"edges":[{"id":"e-source-raw","a":"source","b":"raw","label":"Referenz","kind":"data","note":""},{"id":"e-source-pq","a":"source","b":"pq","label":"Ziel","kind":"data","note":""},{"id":"e-raw-legacy","a":"raw","b":"legacy","label":"67,47 GB","kind":"data","note":""},{"id":"e-pq-native","a":"pq","b":"native","label":"1,40 GB","kind":"data","note":""},{"id":"e-legacy-equal","a":"legacy","b":"equal","label":"Vergleich","kind":"check","note":""},{"id":"e-native-equal","a":"native","b":"equal","label":"Vergleich","kind":"check","note":""}]},{"id":"nachweis","code":"06","title":"Was ist bereits belegt?","subtitle":"Die Arbeitskopie enthält alle 151.254.522 Meldungen. Wir haben das Profil aus ihr rekonstruiert und mit den zwölf früheren Läufen verglichen. Der direkte SQL-Vergleich steht noch aus.","group":"Vergleich und Prüfung","page":0,"nodes":[{"id":"orig","x":300,"y":0,"kind":"data","name":"Rohtext · 67,47 GB","sub":"76 Felder · im Schnitt 34,8 Meldungen je Fahrthalt","note":"Die drei komprimierten Originale belegen 2,63 GB. Die 67,47 GB bezeichnen den gesamten entpackten Text und sind keine RAM-Anforderung.","ref":""},{"id":"runs","x":0,"y":150,"kind":"engine","name":"12 Referenzläufe","sub":"DuckDB und Spark · jeweils 1 und 3 Worker, je 3 Runden","note":"Alle Varianten lesen die Rohtexte über den gemeinsamen Decoder. Sie liefern die gleichen vier Schlüssel und zwölf Zähler je Profilzeile.","ref":""},{"id":"thin","x":600,"y":150,"kind":"step","name":"17 Spalten · 18,85 GB","sub":"15 ausgewählte KV8-Felder plus Archivtag und Eingangsstempel","note":"Diese Größe wurde für einen flachen Textstrom mit einer Meldung pro Zeile ermittelt. Es wird keine zusätzliche Kopie dieses Texts benötigt.","ref":""},{"id":"p","x":600,"y":300,"kind":"storage","name":"Parquet · 1,40 GB","sub":"64 geprüfte Dateien · 97,9 % kleiner als der Rohtext","note":"Der Prototyp hat jede Meldung inklusive Zeitstempel erhalten. Ein Vergleich aller Spalten nach dem Einlesen hat die Umwandlung geprüft. Gegenüber den komprimierten XZ-Originalen beträgt die Ersparnis 46,7 %.","ref":""},{"id":"ref","x":0,"y":300,"kind":"check","name":"Referenzprofil","sub":"4.346.839 Fahrthalte · 4.209 Profilzeilen","note":"Der Vergleich berücksichtigt auch die unabhängige Rohdatenkontrolle und alle regulären DuckDB- und Spark-Läufe.","ref":""},{"id":"read","x":600,"y":450,"kind":"engine","name":"Profil rekonstruieren","sub":"Nur die Parquet-Kopie als Eingabe · Decoder und DuckDB","note":"Für die Kontrolle wurden ausgewählte Felder je Teil kurz in das Format des bisherigen C++-Decoders zurückübersetzt. Die Originaldaten waren dabei nicht eingebunden. Das prüft die Vollständigkeit des Datensatzes.","ref":""},{"id":"pass","x":0,"y":450,"kind":"check","name":"Alle Werte stimmen","sub":"4.209 identische Profilzeilen · keine Abweichung","note":"Auch die Reihenfolge der 16 Profilspalten stimmt überein. Das Ergebnis belegt die Eignung der 17 Eingabespalten für diese Fragestellung. Über die Geschwindigkeit der neuen Architektur sagt es noch nichts aus.","ref":""}],"edges":[{"id":"e-orig-runs","a":"orig","b":"runs","label":"bisher","kind":"data","note":""},{"id":"e-orig-thin","a":"orig","b":"thin","label":"Auswahl","kind":"data","note":""},{"id":"e-runs-ref","a":"runs","b":"ref","label":"Profil","kind":"data","note":""},{"id":"e-thin-p","a":"thin","b":"p","label":"Zstandard","kind":"data","note":""},{"id":"e-ref-pass","a":"ref","b":"pass","label":"","kind":"check","note":""},{"id":"e-p-read","a":"p","b":"read","label":"Kontrolllauf","kind":"data","note":""},{"id":"e-read-pass","a":"read","b":"pass","label":"16 Spalten","kind":"check","note":""}]}]}</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const originalTemplate=document.documentElement.cloneNode(true);
+const icons={
+ topology:'<rect x="8" y="2.5" width="8" height="5" rx="1"/><path d="M12 7.5v4M4 16v-4h16v4"/><rect x="1" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="17" y="16" width="6" height="5" rx="1"/><path d="M12 12v4"/>',
+ monitor:'<rect x="2.7" y="3.7" width="18.6" height="13" rx="2"/><path d="M12 17v3.5m-4 0h8"/>',
+ server:'<rect x="3" y="3.5" width="18" height="7" rx="1.7"/><rect x="3" y="13.5" width="18" height="7" rx="1.7"/><path d="M6.5 7h.15m3.3 0H13m-6.5 10h.15m3.3 0H13"/>',
+ cpu:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".7"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/>',
+ database:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v12c0 4 16 4 16 0v-12M4 11.5c0 4 16 4 16 0"/>',
+ layers:'<path d="m3 8 9-5 9 5-9 5-9-5Zm0 4.5 9 5 9-5M3 17l9 5 9-5"/>',
+ check:'<path d="m3.5 12 5 5 12-12M12 19h8"/>',
+ client:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-6 14.5-6 15 0"/>',
+ workflow:'<rect x="2" y="8" width="6" height="7" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M8 11.5h4V5h4m-4 6.5V19h4"/>',
+ bolt:'<path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.3"/><path d="m15.4 15.4 4.7 4.7"/>',
+ menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5"/>',
+ save:'<path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h10V3M7 21v-7h10v7"/>',
+ chevDown:'<path d="m6 9 6 6 6-6"/>',chevRight:'<path d="m9 6 6 6-6 6"/>',
+ plus:'<path d="M12 4v16M4 12h16"/>',minus:'<path d="M5 12h14"/>',squarePlus:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8m-4-4v8"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.3 8.6a2.8 2.8 0 0 1 5.5.6c0 2.3-2.8 2.5-2.8 4.5M12 17h.05"/>',
+ cursor:'<path d="m5 3 14 9-6 1.1 3.2 6.5-3 1.4-3.1-6.4-4.3 4L5 3Z"/>',
+ hand:'<path d="M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v6c0 5-2.5 7-6.5 7-2.5 0-4.5-1-6.5-4l-3.3-4.7a1.5 1.5 0 0 1 2.3-1.9L8 13Z"/>',
+ link:'<rect x="2" y="3" width="5" height="5" rx="1"/><rect x="17" y="16" width="5" height="5" rx="1"/><path d="M7 5.5h4.5v13H17"/>',
+ undo:'<path d="M4 11h10a5.5 5.5 0 0 1 0 11M4 11l5-5m-5 5 5 5" transform="translate(0 -3)"/>',
+ redo:'<path d="M20 11H10a5.5 5.5 0 0 0 0 11m10-11-5-5m5 5-5 5" transform="translate(0 -3)"/>',
+ sliders:'<path d="M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+ fit:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+ panelClose:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16m-7-11 3 3-3 3"/>',
+ close:'<path d="m5 5 14 14m0-14L5 19"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M6 16H4V3h12v3"/>',
+ paste:'<path d="M8 5H5v16h14V5h-3"/><rect x="8" y="2.5" width="8" height="5" rx="1.5"/>',
+ trash:'<path d="M3 6h18M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/>',
+ out:'<path d="M14 3h7v7m0-7L11 13M11 5H4v15h15v-7"/>',
+ folder:'<path d="M3 6h7l2 3h9l-2 11H3V6Zm0 3h10"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+ image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8" r="1.5"/><path d="m3 18 5-5 3 3 4.5-6 5.5 7"/>',
+ edit:'<path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4"/>',arrow:'<path d="M3 12h16m-6-6 6 6-6 6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+};
+const kinds={
+ container:["Container","server","#286548","#e5f3e8"],
+ host:["Host","monitor","#17634d","#e1f3e7"],vm:["Virtuelle Maschine","server","#286548","#e5f3e8"],engine:["Berechnung","cpu","#61508f","#f0eaf8"],storage:["Speicher","database","#96601a","#fbefd8"],data:["Datenquelle","layers","#365d85","#e5eff9"],step:["Verarbeitung","workflow","#48666d","#e6f0ee"],check:["Kontrolle","check","#146c6a","#dcf3ee"],client:["Client","client","#855438","#f8ebe0"],event:["Ereignis","bolt","#a34b42","#fbe9e5"]
+};
+const edgeKinds={phase:["Phasenwechsel","#8a6c38","4 3"],infra:["Infrastruktur","#74877b",""],ctrl:["Steuerung","#756193","5 4"],data:["Datenfluss","#217a67",""],check:["Prüfung","#44758a","3 3"],rep:["Replikation","#a06b2c","5 3"]};
+const BW=216,BH=87;
+function svg(name,attrs={},parent){const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))if(v!=null)e.setAttribute(k,String(v));if(parent)parent.append(e);return e}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function icon(name){const s=svg("svg",{viewBox:"0 0 24 24",class:"icon","aria-hidden":"true"});s.innerHTML=icons[name]||icons.grid;return s}
+function button(label,symbol,cb,cls="btn"){const b=el("button",cls);if(symbol)b.append(icon(symbol));b.append(document.createTextNode(label));b.onclick=cb;return b}
+function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n))}
+function uid(){return "i"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,"")}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function str(s,max=5000){return typeof s==="string"?s.slice(0,max):""}
+function objectId(id){if(typeof id!=="string"||!/^[-_a-zA-Z0-9]{1,100}$/.test(id))throw Error("Ungültige Objektkennung.");return id}
+function checkProject(data){
+ if(data?.format!=="ade-architektur"||data.version!==1||!Array.isArray(data.views)||!data.views.length||data.views.length>120)throw Error("Kein gültiges ADE-Architekturprojekt.");
+ const views=[];const ids=new Set();
+ for(const v of data.views){
+  const id=objectId(v.id);if(ids.has(id)||!Array.isArray(v.nodes)||!Array.isArray(v.edges)||v.nodes.length>600||v.edges.length>1800)throw Error("Ansicht oder Elementzahl ist ungültig.");ids.add(id);
+  const local=new Set();const nodes=v.nodes.map(n=>{
+   const id=objectId(n.id);if(local.has(id)||!Number.isFinite(n.x)||!Number.isFinite(n.y))throw Error("Baustein mit ungültiger Kennung oder Position.");local.add(id);
+   return {id,x:clamp(n.x,-20000,20000),y:clamp(n.y,-20000,20000),kind:Object.hasOwn(kinds,n.kind)?n.kind:"step",name:str(n.name,240),sub:str(n.sub,500),note:str(n.note),ref:str(n.ref,100)};
+  });const edgeIds=new Set();const edges=v.edges.map(e=>{
+   const id=objectId(e.id);if(edgeIds.has(id)||local.has(id)||!local.has(e.a)||!local.has(e.b)||e.a===e.b)throw Error("Verbindung ohne gültige Endpunkte.");edgeIds.add(id);
+   return {id,a:e.a,b:e.b,label:str(e.label,250),kind:Object.hasOwn(edgeKinds,e.kind)?e.kind:"data",note:str(e.note)};
+  });
+  views.push({id,group:str(v.group,90)||"Eigene Ansichten",code:str(v.code,18)||"Eigene",title:str(v.title,180),subtitle:str(v.subtitle,1500),page:clamp(Math.trunc(Number(v.page)||0),0,10000),nodes,edges});
+ }
+ return {format:data.format,version:1,documentId:objectId(data.documentId),revision:objectId(data.revision),startView:ids.has(data.startView)?data.startView:views[0].id,views};
+}
+const embedded=checkProject(JSON.parse($("documentData").textContent));
+const storageKey="ADE-Architektur.v1|"+location.pathname+"|"+embedded.documentId+"|"+embedded.revision;
+let project=clone(embedded), restored=false, draftTimer, toastTimer, localAvailable=true;
+try {const saved=localStorage.getItem(storageKey);if(saved){project=checkProject(JSON.parse(saved));restored=true;}}catch{localAvailable=false}
+let active=project.startView,selection=new Set(),tool="pointer",sourceId=null,clipboardCache=null,pasteCount=0;
+let cam={x:0,y:0,k:1}, fitted=true, viewsCamera=new Map(),history=[],future=[],textGroup=null;
+let expanded=new Set(["KV8 · Zielarchitektur","Vergleich und Prüfung"]),drag=null,spaceDown=false;
+const view=()=>project.views.find(s=>s.id===active)||project.views[0];
+function target(id){return view().nodes.find(s=>s.id===id)||view().edges.find(s=>s.id===id)}
+function picked(){return [...selection].map(target).filter(Boolean)}
+function stamp(text,warn=false){$("saveStatus").querySelector("span").textContent=text;$("saveStatus").classList.toggle("warn",warn)}
+function persist(){clearTimeout(draftTimer);try{const p={...project,startView:active};localStorage.setItem(storageKey,JSON.stringify(p));localAvailable=true;stamp("Entwurf lokal gespeichert");}catch{localAvailable=false;stamp("HTML-Kopie zum Sichern",true)}}
+function changed(){stamp("Änderungen im Entwurf",true);clearTimeout(draftTimer);draftTimer=setTimeout(persist,260)}
+function toast(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2800)}
+function snapshot(){return {p:JSON.stringify(project),v:active,ids:[...selection]}}
+function push(s){history.push(s);if(history.length>55)history.shift();future=[];textGroup=null;updateButtons()}
+function restoreSnap(s){project=JSON.parse(s.p);active=project.views.some(v=>v.id===s.v)?s.v:project.views[0].id;selection=new Set(s.ids.filter(id=>target(id)));expanded.add(view().group);sourceId=null;tool="pointer";textGroup=null;fitView();refresh();changed()}
+function undo(){if(!history.length)return;future.push(snapshot());restoreSnap(history.pop())}
+function redo(){if(!future.length)return;history.push(snapshot());restoreSnap(future.pop())}
+function transact(fn){const s=snapshot();fn();push(s);refresh();changed()}
+function updateButtons(){$("undo").disabled=!history.length;$("redo").disabled=!future.length}
+function textEdit(key,apply){if(textGroup!==key){push(snapshot());textGroup=key}apply();renderNav();renderHeader();draw();changed()}
+function modal(title){$("dlgTitle").textContent=title;$("dlgBody").replaceChildren();if(!$("dialog").open)$("dialog").showModal();return $("dlgBody")}
+function endModal(){$("dialog").close()}
+function help(){
+ const d=modal("Bedienung");d.append(el("p","","Bausteine und Verbindungen lassen sich anklicken und rechts bearbeiten. Die Positionsänderung gilt für die aktuelle Ansicht. Ein verknüpfter Name wird in allen zugehörigen Ansichten aktualisiert."));
+ const box=el("div","keys");for(const [what,key] of [["Umbenennen","Doppelklick / F2"],["Mehrfachauswahl","Umschalt + Klick"],["Kopieren / Einfügen","Strg+C / Strg+V"],["Duplizieren","Strg+D"],["Auswahl entfernen","Entf"],["Position fein / grob","Pfeile / Umschalt+Pfeile"],["Rückgängig / Wiederholen","Strg+Z / Strg+Umschalt+Z"],["Zeichenfläche bewegen","Leertaste + Ziehen"],["Zoomen / Einpassen","Mausrad / F"],["Neue Verbindung","L, Start, Ziel"],["Bearbeitbare Datei sichern","Strg+S"]]){box.append(el("span","",what),el("kbd","",key))}
+ d.append(box,el("hr","divider"),el("p","","„HTML speichern“ lädt den vollständigen bearbeitbaren Plan herunter. Im Dateimenü kannst du die aktuelle Ansicht auch als Grafik ausgeben."))
+}
+
+
+const board=$("board");
+const measure=document.createElement("canvas").getContext("2d");
+function width(text,size,bold=false){measure.font=(bold?"650 ":"400 ")+size+'px "Segoe UI", Arial, sans-serif';return measure.measureText(text).width}
+function trimLine(text,max,size,bold=false){if(width(text,size,bold)<=max)return text;const chars=Array.from(text);while(chars.length&&width(chars.join("")+"…",size,bold)>max)chars.pop();return chars.join("")+"…"}
+function wrap(value,max,size,limit=2){
+ const words=value.trim().split(/\s+/),lines=[];let current="";
+ for(const [index,word] of words.entries()){
+  const next=current?current+" "+word:word;if(width(next,size)<=max){current=next;continue}
+  if(current){lines.push(current);current=word}else{lines.push(trimLine(word,max,size));current=""}
+  if(lines.length===limit-1){const remaining=words.slice(index+1);current=[current,...remaining].filter(Boolean).join(" ");break}
+ }
+ if(current)lines.push(trimLine(current,max,size));return lines.slice(0,limit)
+}
+function txt(parent,x,y,value,attrs={}){const t=svg("text",{x,y,"font-family":"Segoe UI, Arial, sans-serif",...attrs},parent);t.textContent=value;return t}
+function bounds(){
+ const nodes=view().nodes;if(!nodes.length)return{x:0,y:0,w:620,h:300};
+ const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x=Math.min(...xs),y=Math.min(...ys);
+ return{x:x-22,y:y-22,w:Math.max(...xs)+BW-x+44,h:Math.max(...ys)+BH-y+44}
+}
+function fitView(){
+ const r=board.getBoundingClientRect(),b=bounds();if(r.width<2||r.height<2)return;
+ const marginX=r.width<500?10:21,marginY=r.height<420?25:37;
+ const k=clamp(Math.min((r.width-marginX*2)/b.w,(r.height-marginY*2)/b.h),.12,1.35);
+ cam={k,x:b.x+b.w/2-r.width/(2*k),y:b.y+b.h/2-r.height/(2*k)+9/k};fitted=true;applyCamera()
+}
+function applyCamera(){const r=board.getBoundingClientRect();if(!r.width||!r.height)return;
+ board.setAttribute("viewBox",[cam.x,cam.y,r.width/cam.k,r.height/cam.k].join(" "));$("zoomRead").textContent=Math.round(cam.k*100)+" %";
+ const f=$("frame");f.style.backgroundSize=clamp(16*cam.k,8,35)+"px "+clamp(16*cam.k,8,35)+"px";
+}
+function point(clientX,clientY){const r=board.getBoundingClientRect();return{x:cam.x+(clientX-r.left)/cam.k,y:cam.y+(clientY-r.top)/cam.k}}
+function zoom(factor,clientX,clientY){const r=board.getBoundingClientRect();const cx=clientX??(r.left+r.width/2),cy=clientY??(r.top+r.height/2),p=point(cx,cy),k=clamp(cam.k*factor,.12,3);
+ cam={k,x:p.x-(cx-r.left)/k,y:p.y-(cy-r.top)/k};fitted=false;applyCamera()}
+function center(){const r=board.getBoundingClientRect();return point(r.left+r.width/2,r.top+r.height/2)}
+function port(n,side){const p={t:[BW/2,0,0,-1],b:[BW/2,BH,0,1],l:[0,BH/2,-1,0],r:[BW,BH/2,1,0]}[side];return{x:n.x+p[0],y:n.y+p[1],dx:p[2],dy:p[3]}}
+function simplify(points){
+ const out=[];for(const p of points){const b=out.at(-1),a=out.at(-2);
+ if(b&&b.x===p.x&&b.y===p.y)continue;
+ if(a&&b&&((a.x===b.x&&b.x===p.x&&(b.y-a.y)*(p.y-b.y)>=0)||(a.y===b.y&&b.y===p.y&&(b.x-a.x)*(p.x-b.x)>=0)))out.pop();
+ out.push({x:p.x,y:p.y})}return out
+}
+function hitRect(a,b,n){const pad=3;let l=n.x+pad,r=n.x+BW-pad,t=n.y+pad,d=n.y+BH-pad;
+ return a.x===b.x?(a.x>l&&a.x<r&&Math.min(a.y,b.y)<d&&Math.max(a.y,b.y)>t):(a.y>t&&a.y<d&&Math.min(a.x,b.x)<r&&Math.max(a.x,b.x)>l)}
+function route(a,b,nodes){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const vertical=Math.abs(dy)>.28*Math.abs(dx)&&Math.abs(dy)>4;
+ const sv=dy>=0?["b","t"]:["t","b"],sh=dx>=0?["r","l"]:["l","r"];
+ const pairs=vertical?[sv,sh,["r","r"],["l","l"]]:[sh,sv,["b","b"],["t","t"]];
+ let best=null,score=Infinity;
+ for(const [idx,[sa,sb]] of pairs.entries()){
+ const s=port(a,sa),t=port(b,sb),p={x:s.x+13*s.dx,y:s.y+13*s.dy},q={x:t.x+13*t.dx,y:t.y+13*t.dy};
+ const mx=(p.x+q.x)/2,my=(p.y+q.y)/2;
+ const variations=[
+  [p,{x:p.x,y:my},{x:q.x,y:my},q], [p,{x:mx,y:p.y},{x:mx,y:q.y},q],
+  [p,{x:p.x,y:q.y},q],[p,{x:q.x,y:p.y},q]
+ ];
+ for(const x of [Math.min(a.x,b.x)-22,Math.max(a.x,b.x)+BW+22])variations.push([p,{x,y:p.y},{x,y:q.y},q]);
+ for(const y of [Math.min(a.y,b.y)-20,Math.max(a.y,b.y)+BH+20])variations.push([p,{x:p.x,y},{x:q.x,y},q]);
+ for(const path of variations){const pts=simplify([s,...path,t]);let cost=idx*180+(pts.length-2)*7;
+ for(let i=1;i<pts.length;i++){const u=pts[i-1],v=pts[i];cost+=Math.abs(v.x-u.x)+Math.abs(v.y-u.y);for(const n of nodes)if(hitRect(u,v,n))cost+=4000}
+ if(cost<score){score=cost;best=pts}}
+ }return best
+}
+function roundPath(p){
+ let d="M"+p[0].x+","+p[0].y;for(let i=1;i<p.length-1;i++){
+ const a=p[i-1],b=p[i],c=p[i+1],l1=Math.hypot(b.x-a.x,b.y-a.y),l2=Math.hypot(c.x-b.x,c.y-b.y),r=Math.min(8,l1/2,l2/2);
+ d+=" L"+(b.x+(a.x-b.x)*r/l1)+","+(b.y+(a.y-b.y)*r/l1)+" Q"+b.x+","+b.y+" "+(b.x+(c.x-b.x)*r/l2)+","+(b.y+(c.y-b.y)*r/l2)
+ }return d+" L"+p.at(-1).x+","+p.at(-1).y
+}
+function placeLabel(route,word,nodes,occupied){
+ const w=width(word,10,true)+11,h=16;
+ const segments=route.slice(1).map((b,i)=>({a:route[i],b,len:Math.abs(b.x-route[i].x)+Math.abs(b.y-route[i].y)})).sort((a,b)=>b.len-a.len);
+ let best,score=Infinity;const intersects=(a,b)=>!(a.x+a.w<b.x||b.x+b.w<a.x||a.y+a.h<b.y||b.y+b.h<a.y);
+ for(const [i,s] of segments.entries()){for(const t of [.5,.34,.66]){for(const shift of [0,1,-1]){
+   const vert=s.a.x===s.b.x,px=s.a.x+(s.b.x-s.a.x)*t,py=s.a.y+(s.b.y-s.a.y)*t;
+   const box={x:px-w/2+(vert?shift*(w/2+5):0),y:py-h/2+(vert?0:shift*13-10),w,h};
+   let cost=i*3+Math.abs(t-.5)*8+Math.abs(shift)*2;
+   for(const n of nodes)if(intersects(box,{x:n.x-1,y:n.y-1,w:BW+2,h:BH+2}))cost+=500;
+   for(const o of occupied)if(intersects(box,o))cost+=200;
+   if(cost<score){score=cost;best=box}
+ }}}occupied.push(best);return best
+}
+function scene(selected,interactive){
+ const root=svg("g",{"font-family":"Segoe UI, Arial, sans-serif"}),defs=svg("defs",{},root),nodes=view().nodes,by=new Map(nodes.map(n=>[n.id,n]));
+ for(const [k,[,col]] of Object.entries(edgeKinds)){const m=svg("marker",{id:"arr-"+k,viewBox:"0 0 8 8",markerWidth:8,markerHeight:8,refX:7.3,refY:4,orient:"auto",markerUnits:"userSpaceOnUse"},defs);svg("path",{d:"M0.7 0.9 7 4 0.7 7.1",fill:"none",stroke:col,"stroke-width":1.5,"stroke-linecap":"round","stroke-linejoin":"round"},m)}
+ const pathLayer=svg("g",{},root),labelLayer=svg("g",{},root),nodeLayer=svg("g",{},root),occupied=[];
+ for(const edge of view().edges){const a=by.get(edge.a),b=by.get(edge.b);if(!a||!b)continue;const line=route(a,b,nodes),d=roundPath(line),[,col,dash]=edgeKinds[edge.kind];
+ const g=svg("g",interactive?{class:"edge","data-key":edge.id,tabindex:"0",role:"button","aria-label":(edge.label||"Verbindung")+" von "+a.name+" nach "+b.name}:{},pathLayer);
+ const t=svg("title",{},g);t.textContent=a.name+" → "+b.name+(edge.label?" · "+edge.label:"");
+ if(interactive)svg("path",{d,fill:"none",stroke:"transparent","stroke-width":15},g);
+ if(selected.has(edge.id))svg("path",{d,fill:"none",stroke:"#b7dcc8","stroke-width":7},g);
+ svg("path",{d,fill:"none",stroke:col,"stroke-width":1.7,"stroke-dasharray":dash||null,"marker-end":"url(#arr-"+edge.kind+")"},g);
+ if(edge.label){const word=trimLine(edge.label,96,10,true),b=placeLabel(line,word,nodes,occupied),lg=svg("g",interactive?{class:"edge","data-key":edge.id}:{},labelLayer);
+ svg("rect",{x:b.x,y:b.y,width:b.w,height:b.h,rx:4,fill:selected.has(edge.id)?"#dcefe1":"#f8faf6"},lg);
+ txt(lg,b.x+b.w/2,b.y+11.4,word,{"text-anchor":"middle",fill:col,"font-weight":600,"font-size":10})}
+ }
+ for(const n of nodes){const [kind,sym,col,tint]=kinds[n.kind],sel=selected.has(n.id),g=svg("g",{transform:"translate("+n.x+" "+n.y+")",...(interactive?{class:"node","data-key":n.id,tabindex:"0",role:"button","aria-label":n.name+", "+kind}:{})},nodeLayer);
+ const title=svg("title",{},g);title.textContent=n.name+" · "+n.sub;
+ if(sel)svg("rect",{x:-3,y:-3,width:BW+6,height:BH+6,rx:12,fill:"none",stroke:"#72b59a","stroke-width":1.1},g);
+ svg("rect",{x:.6,y:1.9,width:BW,height:BH,rx:9,fill:"#dae2d9",opacity:.54},g);
+ svg("rect",{class:"surface",x:0,y:0,width:BW,height:BH,rx:9,fill:"#fff",stroke:sel?"#107654":"#bdcdbf","stroke-width":sel?1.8:1.15},g);
+ svg("rect",{x:11,y:8,width:24,height:22,rx:5,fill:tint},g);
+ const ic=svg("svg",{x:15,y:11,width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:col,"stroke-width":1.65,"stroke-linejoin":"round","stroke-linecap":"round"},g);ic.innerHTML=icons[sym];
+ txt(g,41,23.2,kind,{"font-size":10.7,"font-weight":600,fill:col});
+ const name=n.name||"Ohne Namen";let fontSize=16;
+ while(fontSize>13.5&&width(name,fontSize,true)>BW-24)fontSize-=.5;
+ txt(g,12,48,trimLine(name,BW-24,fontSize,true),{"font-size":fontSize,"font-weight":650,fill:"#182e27"});
+ wrap(n.sub,BW-24,11.8).forEach((line,i)=>txt(g,12,65+i*13,line,{"font-size":11.8,fill:"#53665b"}))
+ }return root
+}
+function draw(){board.replaceChildren(scene(selection,true));applyCamera();
+ const leg=$("legend");leg.replaceChildren();for(const kind of new Set(view().edges.map(e=>e.kind))){const [name,color,dashes]=edgeKinds[kind],s=el("span"),dash=el("i");dash.style.borderColor=color;dash.style.borderTopStyle=dashes?"dashed":"solid";s.append(dash,document.createTextNode(name));leg.append(s)}
+ $("counts").textContent=view().nodes.length+" Bausteine · "+view().edges.length+" Verbindungen";
+ $("frame").classList.toggle("tool-link",tool==="link");$("frame").classList.toggle("tool-pan",tool==="pan"||spaceDown);
+ for(const [id,mode] of [["pointer","pointer"],["pan","pan"],["connect","link"]]){$(id).classList.toggle("active",tool===mode);$(id).setAttribute("aria-pressed",tool===mode)}
+ $("modeHint").hidden=tool!=="link";$("modeHint").textContent=sourceId?"Jetzt den Zielbaustein wählen · Esc beendet":"Startbaustein wählen · Esc beendet";
+}
+
+
+function showPanel(){const w=$("workspace");w.classList.remove("hide-ins","show-nav");if(matchMedia("(max-width:760px)").matches)w.classList.add("mobile-ins")}
+function hidePanel(){const w=$("workspace");w.classList.remove("mobile-ins");w.classList.add("hide-ins")}
+function renderNav(){
+ const root=$("navitems"),scroll=root.scrollTop;root.replaceChildren();const q=$("filter").value.trim().toLocaleLowerCase("de");
+ for(const group of new Set(project.views.map(v=>v.group))){
+  const all=project.views.filter(v=>v.group===group),items=all.filter(v=>!q||[v.title,v.code,v.group,v.subtitle].join(" ").toLocaleLowerCase("de").includes(q));if(!items.length)continue;
+  const open=expanded.has(group)||!!q,row=el("button","grouptoggle");row.append(icon(open?"chevDown":"chevRight"),document.createTextNode(group),el("span","count",String(items.length)));row.setAttribute("aria-expanded",open);
+  row.onclick=()=>{if(expanded.has(group))expanded.delete(group);else expanded.add(group);renderNav()};root.append(row);
+  if(open)for(const v of items){const b=el("button","navrow"+(v.id===active?" active":""));b.dataset.view=v.id;b.title=v.code+" · "+v.title;b.append(el("span","code",v.code),el("span","",v.title||"Unbenannte Ansicht"));if(v.id===active)b.setAttribute("aria-current","page");b.onclick=()=>switchView(v.id);root.append(b)}
+ }
+ if(!root.childElementCount)root.append(el("div","emptymsg","Keine passende Ansicht gefunden."));root.scrollTop=scroll
+}
+function renderHeader(){$("groupName").textContent=view().group;$("viewCode").textContent=view().code==="SYS"?"Systemübersicht":view().code;$("pageTitle").textContent=view().title||"Unbenannte Ansicht";$("subtitle").textContent=view().subtitle}
+function switchView(id){
+ if(!project.views.some(v=>v.id===id))return;
+ viewsCamera.set(active,{cam:{...cam},fitted});active=id;selection.clear();sourceId=null;tool="pointer";textGroup=null;
+ expanded.add(view().group);$("workspace").classList.remove("show-nav","mobile-ins");
+ const saved=viewsCamera.get(id);if(saved&&!saved.fitted){cam={...saved.cam};fitted=false}else fitView();
+ refresh()
+}
+function selectKey(id,extend=false){if(!extend)selection.clear();if(id){if(extend&&selection.has(id))selection.delete(id);else selection.add(id)}textGroup=null;
+ draw();renderPanel();updateButtons()}
+function noteField(container,label,value,cb,opt={}){
+ const row=el("label","field");row.append(el("span","",label));let input;
+ if(opt.options){input=el("select");for(const [v,t] of opt.options){const o=el("option","",t);o.value=v;input.append(o)}}
+ else if(opt.rows){input=el("textarea");input.rows=opt.rows}else{input=el("input");input.type="text"}
+ input.value=value;input.dataset.field=opt.key||label;input.maxLength=opt.limit||5000;
+ input.addEventListener(opt.options?"change":"input",()=>cb(input.value));
+ input.addEventListener("blur",()=>{textGroup=null});row.append(input);if(opt.hint)row.append(el("small","",opt.hint));container.append(row);return input
+}
+function sourceLink(p){
+ if(!view().page)return;const a=el("a","ref");a.href="ADE-KV8-Docker-WSL2-Dreitagesversuch-2026-12-12.pdf#page="+view().page;a.target="_blank";a.rel="noopener";a.append(icon("file"),document.createTextNode("Ausarbeitung · Seite "+view().page),icon("out"));p.append(el("hr","divider"),a);
+}
+function summary(p,titleName,tag,symbol,col,bg){
+ const badge=el("div","summary-icon");badge.style.cssText="color:"+col+";background:"+bg;badge.append(icon(symbol));p.append(badge,el("div","asidekind",tag),el("div","asidetitle",titleName||"Ohne Namen"))
+}
+function actionRow(p,multiple=false){
+ p.append(el("hr","divider"));const row=el("div","rowbtns");row.append(button("Kopieren","copy",copySelected),button("Duplizieren","squarePlus",duplicateSelected));
+ const del=button("","trash",deleteSelected);del.setAttribute("aria-label","Auswahl löschen");del.title="Auswahl löschen";row.append(del);p.append(row);
+ if(!multiple&&picked()[0]&&"x" in picked()[0]){const cn=button("Ab hier verbinden","link",()=>{sourceId=picked()[0]?.id;tool="link";$("workspace").classList.remove("mobile-ins");draw()});cn.style.marginTop="7px";p.append(cn)}
+}
+function editView(){selectKey(null);showPanel();renderPanel();const i=$("panel").querySelector("input");i?.focus();i?.select()}
+function renderPanel(){
+ const p=$("panel"),scroll=p.scrollTop,key=active+"|"+[...selection].join("|"),oldKey=p.dataset.key;p.dataset.key=key;p.replaceChildren();const items=picked();
+ if(!items.length){
+  summary(p,view().title,"Ansicht","grid","#23624d","#e1f3e7");
+  noteField(p,"Ansichtstitel",view().title,v=>{textEdit("view-title",()=>view().title=v);p.querySelector(".asidetitle").textContent=v||"Ohne Namen"},{key:"view-title",limit:180});
+  noteField(p,"Einleitung",view().subtitle,v=>textEdit("view-sub",()=>view().subtitle=v),{key:"view-sub",rows:6,limit:1500});
+  const viewActions=el("div","rowbtns");viewActions.append(button("Ansicht duplizieren","copy",duplicateView));p.append(viewActions);
+  p.append(el("hr","divider"),el("span","smallhead","Bausteine"));for(const n of view().nodes){const b=button(n.name||"Ohne Namen",kinds[n.kind][1],()=>{selectKey(n.id);showPanel()},"relation");p.append(b)}
+  sourceLink(p);p.scrollTop=oldKey===key?scroll:0;return
+ }
+ if(items.length>1){
+  summary(p,items.length+" Elemente","Mehrfachauswahl","layers","#23624d","#e1f3e7");
+  p.append(el("p","inshelp","Beim Kopieren einer Bausteingruppe bleiben die Verbindungen zwischen den ausgewählten Bausteinen erhalten."));actionRow(p,true);return
+ }
+ const item=items[0],node="x" in item;
+ if(node){
+ const [k,s,c,bg]=kinds[item.kind];summary(p,item.name,k,s,c,bg);
+ const linked=item.ref?project.views.filter(v=>v.nodes.some(n=>n.ref===item.ref)).length:0;
+ noteField(p,"Name",item.name,value=>{textEdit(item.id+"-name",()=>{item.name=value;if(item.ref)for(const v of project.views)for(const n of v.nodes)if(n.ref===item.ref)n.name=value});p.querySelector(".asidetitle").textContent=value||"Ohne Namen"},
+ {key:"name",limit:240,hint:linked>1?"Name in "+linked+" Ansichten verknüpft.":""});
+ noteField(p,"Kurztext im Schaubild",item.sub,v=>textEdit(item.id+"-sub",()=>item.sub=v),{key:"sub",rows:2,limit:500});
+ noteField(p,"Typ",item.kind,v=>transact(()=>item.kind=v),{key:"kind",options:Object.entries(kinds).map(([v,a])=>[v,a[0]])});
+ noteField(p,"Technische Details",item.note,v=>textEdit(item.id+"-note",()=>item.note=v),{key:"note",rows:7});
+ }else{
+ const [k,c]=edgeKinds[item.kind];summary(p,item.label||"Verbindung",k,"link",c,"#eef4ef");
+ noteField(p,"Beschriftung",item.label,v=>{textEdit(item.id+"-label",()=>item.label=v);p.querySelector(".asidetitle").textContent=v||"Verbindung"},{key:"name",limit:250});
+ for(const [prop,label,other] of [["a","Von","b"],["b","Nach","a"]]){
+ noteField(p,label,item[prop],v=>transact(()=>item[prop]=v),{key:prop,options:view().nodes.filter(n=>n.id!==item[other]).map(n=>[n.id,n.name||"Ohne Namen"])})}
+ noteField(p,"Verbindungsart",item.kind,v=>transact(()=>item.kind=v),{key:"kind",options:Object.entries(edgeKinds).map(([v,a])=>[v,a[0]])});
+ noteField(p,"Technische Details",item.note,v=>textEdit(item.id+"-note",()=>item.note=v),{key:"note",rows:4})
+ }
+ actionRow(p);sourceLink(p);
+ if(node){const incident=view().edges.filter(e=>e.a===item.id||e.b===item.id);if(incident.length){p.append(el("hr","divider"),el("span","smallhead","Verbindungen"));for(const e of incident){const start=target(e.a),end=target(e.b);p.append(button(start.name+" → "+end.name,"arrow",()=>selectKey(e.id),"relation"))}}}
+ p.scrollTop=oldKey===key?scroll:0
+}
+function refresh(){renderNav();renderHeader();draw();renderPanel();updateButtons()}
+function rename(){if(!picked().length){editView();return}if(picked().length!==1)return;showPanel();const input=$("panel").querySelector('[data-field="name"]');input?.focus();input?.select()}
+function setTool(t){tool=t;sourceId=null;draw();if(t==="link")board.focus({preventScroll:true})}
+function linkClick(id){
+ const n=target(id);if(!n||!("x" in n)){toast("Für die Verbindung einen Baustein wählen.");return}
+ if(!sourceId){sourceId=id;selectKey(id);return}
+ if(sourceId===id){toast("Als Ziel einen zweiten Baustein wählen.");return}
+ const a=sourceId,e={id:uid(),a,b:id,label:"",kind:"data",note:""};
+ transact(()=>{view().edges.push(e);selection=new Set([e.id]);tool="pointer";sourceId=null});showPanel();rename()
+}
+function newNode(){
+ const p=center(),n={id:uid(),x:Math.round((p.x-BW/2)/10)*10,y:Math.round((p.y-BH/2)/10)*10,kind:"step",name:"Neuer Baustein",sub:"",note:"",ref:""};
+ while(view().nodes.some(v=>Math.abs(v.x-n.x)<20&&Math.abs(v.y-n.y)<20)){n.x+=26;n.y+=23}
+ transact(()=>{view().nodes.push(n);selection=new Set([n.id]);tool="pointer";sourceId=null});showPanel();rename()
+}
+function deleteSelected(){
+ if(!selection.size)return;const drop=new Set(selection);
+ transact(()=>{view().nodes=view().nodes.filter(n=>!drop.has(n.id));view().edges=view().edges.filter(e=>!drop.has(e.id)&&!drop.has(e.a)&&!drop.has(e.b));selection.clear();sourceId=null});
+ toast("Auswahl entfernt · mit Rückgängig wiederherstellbar.")
+}
+function newView(){
+ const d=modal("Ansicht hinzufügen"),name=noteField(d,"Titel","Neue Ansicht",()=>{},{limit:180});
+ const options=[...new Set([...project.views.map(v=>v.group),"Eigene Ansichten"])].map(g=>[g,g]);
+ const group=noteField(d,"Gruppe","Eigene Ansichten",()=>{},{options});
+ const add=()=>{if(!name.value.trim()){name.focus();return}const id=uid();endModal();
+ transact(()=>{const v={id,code:"Eigene",group:group.value,title:name.value.trim(),subtitle:"",page:0,nodes:[],edges:[]};project.views.push(v);active=id;expanded.add(v.group);selection.clear();sourceId=null;tool="pointer";$("filter").value="";$("workspace").classList.remove("show-nav");fitView()});editView()};
+ d.append(button("Ansicht anlegen","plus",add,"btn primary"));name.focus();name.select();name.onkeydown=ev=>{if(ev.key==="Enter")add()}
+}
+function duplicateView(){
+ const copy=clone(view());copy.id=uid();copy.code="Kopie";copy.title=(copy.title+" (Kopie)").slice(0,180);
+ const keys=new Map();for(const n of copy.nodes){const id=uid();keys.set(n.id,id);n.id=id;n.ref=""}
+ for(const e of copy.edges){e.id=uid();e.a=keys.get(e.a);e.b=keys.get(e.b)}
+ const index=project.views.findIndex(v=>v.id===active);
+ transact(()=>{project.views.splice(index+1,0,copy);active=copy.id;selection.clear();expanded.add(copy.group);$("filter").value="";sourceId=null;tool="pointer";fitView()});editView()
+}
+function makeClip(){
+ const nodes=view().nodes.filter(n=>selection.has(n.id)),ids=new Set(nodes.map(n=>n.id));
+ const edges=view().edges.filter(e=>selection.has(e.id)||(ids.has(e.a)&&ids.has(e.b)));
+ if(!nodes.length&&!edges.length)return null;
+ return {format:"ade-bausteine",version:1,view:active,nodes:clone(nodes),edges:clone(edges)}
+}
+function cacheClip(c){clipboardCache=c;pasteCount=0}
+async function copySelected(){const c=makeClip();if(!c){toast("Zuerst einen Baustein oder eine Verbindung auswählen.");return}cacheClip(c);try{await navigator.clipboard.writeText(JSON.stringify(c));toast("Auswahl in die Zwischenablage kopiert.")}catch{toast("Auswahl im Editor kopiert. Einfügen ist hier möglich.")}}
+function pasteClip(c,shift=null){
+ if(!c||c.format!=="ade-bausteine"||c.version!==1||!Array.isArray(c.nodes)||!Array.isArray(c.edges)||c.nodes.length>600||c.edges.length>1800){toast("Keine kopierbaren Architekturelemente gefunden.");return}
+ const ids=new Map(),dx=shift??(24*(1+(pasteCount++%8))),dy=dx;
+ const nodes=c.nodes.map(n=>{const id=uid();ids.set(n.id,id);return{id,kind:Object.hasOwn(kinds,n.kind)?n.kind:"step",name:str(n.name,240),sub:str(n.sub,500),note:str(n.note),ref:"",x:clamp((Number.isFinite(n.x)?n.x:0)+dx,-20000,20000),y:clamp((Number.isFinite(n.y)?n.y:0)+dy,-20000,20000)}});
+ const existing=new Set(view().nodes.map(n=>n.id));
+ const resolve=id=>ids.get(id)||(c.view===active&&existing.has(id)?id:null);
+ const edges=[];for(const e of c.edges){const a=resolve(e.a),b=resolve(e.b);if(a&&b&&a!==b)edges.push({id:uid(),a,b,kind:Object.hasOwn(edgeKinds,e.kind)?e.kind:"data",label:str(e.label,250),note:str(e.note)})}
+ if(!nodes.length&&!edges.length){toast("Zum Einfügen in eine andere Ansicht auch die beiden Endpunkte kopieren.");return}
+ transact(()=>{view().nodes.push(...nodes);view().edges.push(...edges);selection=new Set((nodes.length?nodes:edges).map(n=>n.id));tool="pointer";sourceId=null});
+ const r=board.getBoundingClientRect();if(nodes.length&&!nodes.some(n=>n.x+BW>cam.x&&n.x<cam.x+r.width/cam.k&&n.y+BH>cam.y&&n.y<cam.y+r.height/cam.k))fitView()
+}
+function duplicateSelected(){const c=makeClip();if(c)pasteClip(c,28)}
+async function pasteFrom(){if(clipboardCache){pasteClip(clipboardCache);return}let c=null;try{const t=await navigator.clipboard.readText();const parsed=JSON.parse(t);if(parsed?.format==="ade-bausteine")c=parsed}catch{}pasteClip(c)}
+
+
+function download(blob,name){const url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+function saveModel(){return {...clone(project),revision:uid(),startView:active}}
+function saveHtml(){
+ const root=originalTemplate.cloneNode(true),copy=saveModel();root.querySelector("#documentData").textContent=JSON.stringify(copy).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+ download(new Blob(["<!doctype html>\n",root.outerHTML],{type:"text/html;charset=utf-8"}),"ADE-KV8-Architektur.html");toast("Bearbeitbare HTML-Kopie heruntergeladen.")
+}
+function exportSvg(){
+ const picture=scene(new Set(),false);let b=bounds();
+ if(view().nodes.length){
+  const probe=svg("svg",{"aria-hidden":"true"});probe.style.cssText="position:fixed;left:-40000px;top:-40000px;width:1px;height:1px;visibility:hidden";
+  probe.append(picture);document.body.append(probe);
+  try{const extent=picture.getBBox();b={x:extent.x-20,y:extent.y-20,w:extent.width+40,h:extent.height+40}}finally{probe.remove()}
+ }
+ const w=Math.max(b.w,650),max=w-38;const title=view().title||"Architekturplan",sub=view().subtitle;
+ const cap=wrap(sub,max-16,14,2),head=73+cap.length*19,ht=b.h+head+32;
+ const out=svg("svg",{viewBox:"0 0 "+w+" "+ht,width:Math.ceil(w),height:Math.ceil(ht),role:"img","aria-label":title});
+ svg("title",{},out).textContent=title;svg("desc",{},out).textContent=sub;svg("rect",{width:w,height:ht,fill:"#f8faf6"},out);
+ txt(out,18,23,"ADE  /  "+view().group+"  /  "+view().code,{"font-size":12,"font-weight":600,fill:"#47735c"});
+ txt(out,18,52,trimLine(title,max,25,true),{"font-size":25,"font-weight":650,fill:"#173428"});
+ cap.forEach((s,i)=>txt(out,18,73+i*19,s,{"font-size":14,fill:"#546b5b"}));
+ const g=svg("g",{transform:"translate("+((w-b.w)/2-b.x)+" "+(head-b.y)+")"},out);g.append(picture);
+ txt(out,18,ht-10,"Hochschule Karlsruhe · Advanced Data Engineering",{"font-size":10,fill:"#5b7063"});
+ return {text:new XMLSerializer().serializeToString(out),w:Math.ceil(w),h:Math.ceil(ht)}
+}
+function fileName(){return ("ADE-"+view().code+"-"+view().title).replace(/[<>:"/\\|?*\x00-\x1f]/g,"-").slice(0,125)}
+function saveSvg(){const obj=exportSvg();download(new Blob([obj.text],{type:"image/svg+xml;charset=utf-8"}),fileName()+".svg");toast("Ansicht als Vektorgrafik heruntergeladen.")}
+async function makePng(){
+ const out=exportSvg(),blob=new Blob([out.text],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob);
+ try{const im=new Image();im.src=url;await im.decode();const scale=Math.min(2,4500/Math.max(out.w,out.h)),canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.ceil(out.w*scale));canvas.height=Math.max(1,Math.ceil(out.h*scale));canvas.getContext("2d").drawImage(im,0,0,canvas.width,canvas.height);
+ return await new Promise((ok,fail)=>canvas.toBlob(b=>b?ok(b):fail(Error("PNG konnte nicht erstellt werden.")),"image/png"))
+ }finally{URL.revokeObjectURL(url)}
+}
+async function copyGraphic(){try{
+ const png=makePng();if(navigator.clipboard?.write&&typeof ClipboardItem!=="undefined"){try{await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);toast("Ansicht als PNG in die Zwischenablage kopiert.");return}catch{}}
+ download(await png,fileName()+".png");toast("PNG heruntergeladen. Die Bild-Zwischenablage ist hier nicht verfügbar.")
+ }catch{toast("PNG-Ausgabe fehlgeschlagen. Die SVG-Ausgabe ist im Dateimenü verfügbar.")}}
+function projectMenu(){
+ const d=modal("Datei und Export");
+ const cmd=(name,symbol,cb)=>d.append(button(name,symbol,()=>{endModal();cb()},"cmd"));
+ cmd("Bearbeitbare HTML-Datei speichern","save",saveHtml);
+ cmd("Projekt als JSON sichern","download",()=>{download(new Blob([JSON.stringify(saveModel(),null,2)],{type:"application/json"}),"ADE-KV8-Architektur.json");toast("Projektdatei heruntergeladen.")});
+ cmd("Projekt öffnen (HTML oder JSON)","folder",()=>$("importFile").click());
+ d.append(el("hr","divider"));cmd("Ansicht als SVG herunterladen","image",saveSvg);cmd("Ansicht als Bild kopieren (PNG)","copy",copyGraphic);
+ d.append(el("hr","divider"));cmd("Auswahl einfügen","paste",pasteFrom);cmd("Ansicht umbenennen oder bearbeiten","edit",editView);cmd("Bedienung und Tastaturkürzel","help",help)
+}
+async function importFile(){
+ const f=$("importFile").files[0];$("importFile").value="";if(!f)return;
+ try{if(f.size>20*1024*1024)throw Error("Die Datei ist größer als 20 MiB.");
+ const text=await f.text();let raw;
+ if(text.trimStart().startsWith("<")){
+  const match=/<script\b[^>]*\bid=["']documentData["'][^>]*>([\s\S]*?)<[/]script\s*>/i.exec(text);if(!match)throw Error("Kein eingebettetes ADE-Projekt gefunden.");raw=JSON.parse(match[1]);
+ }else raw=JSON.parse(text);
+ const loaded=checkProject(raw);transact(()=>{project=loaded;active=loaded.startView;expanded.add(view().group);selection.clear();viewsCamera.clear();sourceId=null;tool="pointer";$("filter").value="";fitView()});toast("Projekt geöffnet.")
+ }catch(e){toast("Öffnen fehlgeschlagen. "+(e.message||"Ungültige Datei."))}
+}
+
+
+const textInput=target=>target instanceof Element&&!!target.closest("input,textarea,select,[contenteditable=true]");
+function pickId(evt){return evt.target.closest?.("[data-key]")?.getAttribute("data-key")||null}
+function startDrag(evt){
+ if(evt.button!==0&&evt.button!==1)return;
+ const id=pickId(evt),panMode=tool==="pan"||spaceDown||evt.button===1;
+ if(!panMode&&tool==="link"){if(id)linkClick(id);return}
+ const p=point(evt.clientX,evt.clientY);const common={pointer:evt.pointerId,sx:evt.clientX,sy:evt.clientY,moved:false,id,cam:{...cam}};
+ if(panMode){drag={...common,type:"pan"}}
+ else if(id){
+  const extend=evt.shiftKey||evt.ctrlKey||evt.metaKey;
+  if(extend)selectKey(id,true);else if(!selection.has(id))selectKey(id);
+  const items=picked().filter(n=>"x" in n);drag={...common,type:"node",p,items:items.map(n=>({n,x:n.x,y:n.y})),pre:snapshot(),moveable:!!target(id)&&"x" in target(id)&&selection.has(id)};
+ }else{drag={...common,type:"paper"}}
+ board.focus({preventScroll:true});board.setPointerCapture(evt.pointerId);evt.preventDefault()
+}
+function dragMove(evt){
+ if(!drag||drag.pointer!==evt.pointerId)return;const dx=evt.clientX-drag.sx,dy=evt.clientY-drag.sy;
+ if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=true;
+ if(drag.type==="pan"||drag.type==="paper"){cam={...drag.cam,x:drag.cam.x-dx/drag.cam.k,y:drag.cam.y-dy/drag.cam.k};fitted=false;$("frame").classList.add("dragging");applyCamera();return}
+ if(drag.moveable){for(const p of drag.items){p.n.x=clamp(Math.round(p.x+dx/drag.cam.k),-20000,20000);p.n.y=clamp(Math.round(p.y+dy/drag.cam.k),-20000,20000)}fitted=false;draw()}
+}
+let lastTap=null;
+function dragEnd(evt,cancelled=false){
+ if(!drag||evt.pointerId!==drag.pointer)return;const d=drag;drag=null;$("frame").classList.remove("dragging");
+ try{if(board.hasPointerCapture(evt.pointerId))board.releasePointerCapture(evt.pointerId)}catch{}
+ if(d.moved&&d.type==="node"&&d.moveable){
+  if(cancelled){for(const p of d.items){p.n.x=p.x;p.n.y=p.y}draw()}else{push(d.pre);changed();renderPanel()}lastTap=null
+ }else if(!cancelled&&!d.moved&&d.type==="paper"){selectKey(null);lastTap=null}
+ else if(!cancelled&&!d.moved&&d.type==="node"){
+  const twice=lastTap&&lastTap.id===d.id&&performance.now()-lastTap.time<380;lastTap={id:d.id,time:performance.now()};
+  if(twice){rename();lastTap=null}else if(matchMedia("(max-width:760px)").matches&&!(evt.shiftKey||evt.ctrlKey))showPanel()
+ }
+}
+function nudge(dx,dy){const ns=picked().filter(n=>"x" in n);if(!ns.length)return;transact(()=>{for(const n of ns){n.x=clamp(n.x+dx,-20000,20000);n.y=clamp(n.y+dy,-20000,20000)}})}
+function hotkeys(e){
+ const ctrl=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+ if($("dialog").open)return;
+ if(ctrl&&k==="s"){e.preventDefault();saveHtml();return}
+ if(textInput(e.target))return;
+ if(ctrl){
+  if(k==="z"){e.preventDefault();e.shiftKey?redo():undo()}
+  if(k==="y"){e.preventDefault();redo()}
+  if(k==="d"){e.preventDefault();duplicateSelected()}
+  if(k==="a"){e.preventDefault();selection=new Set(view().nodes.map(n=>n.id));draw();renderPanel()}
+  return
+ }
+ if(k==="escape"){sourceId=null;tool="pointer";$("workspace").classList.remove("show-nav","mobile-ins");draw();return}
+ if(e.key===" "&&e.target.closest?.("button,a"))return;
+ if(e.key===" "){e.preventDefault();if(!spaceDown){spaceDown=true;draw()}return}
+ if((k==="enter"||k==="f2")&&(!e.target.closest?.("button,a")||k==="f2")){
+  e.preventDefault();const id=e.target.getAttribute?.("data-key");if(id){if(tool==="link"){linkClick(id);return}selectKey(id)}rename();return}
+ if(["delete","backspace"].includes(k)){e.preventDefault();deleteSelected();return}
+ if(["arrowup","arrowdown","arrowleft","arrowright"].includes(k)){
+  if(!selection.size)return;e.preventDefault();const amount=e.shiftKey?10:1;nudge(k==="arrowleft"?-amount:k==="arrowright"?amount:0,k==="arrowup"?-amount:k==="arrowdown"?amount:0);return}
+ if(k==="v")setTool("pointer");if(k==="h")setTool("pan");if(k==="l")setTool("link");if(k==="f")fitView();if(k==="?")help()
+}
+function init(){
+ document.querySelectorAll("[data-icon]").forEach(node=>{node.append(icon(node.dataset.icon));if(node.tagName==="I")node.style.display="contents"});
+ $("openNav").onclick=()=>{$("workspace").classList.toggle("show-nav");$("workspace").classList.remove("mobile-ins")};
+ $("overlay").onclick=()=>$("workspace").classList.remove("show-nav","mobile-ins");
+ $("filter").oninput=renderNav;$("addView").onclick=newView;$("help").onclick=help;
+ $("projectMenu").onclick=projectMenu;$("saveHTML").onclick=saveHtml;$("importFile").onchange=importFile;
+ $("dlgClose").onclick=endModal;$("dialog").addEventListener("click",e=>{if(e.target===$("dialog")){const r=$("dialog").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)endModal()}});
+ $("pointer").onclick=()=>setTool("pointer");$("pan").onclick=()=>setTool("pan");$("connect").onclick=()=>setTool(tool==="link"?"pointer":"link");$("addNode").onclick=newNode;
+ $("insToggle").onclick=()=>{const w=$("workspace");if(matchMedia("(max-width:760px)").matches){if(w.classList.contains("mobile-ins"))hidePanel();else showPanel()}else if(w.classList.contains("hide-ins"))showPanel();else hidePanel()};
+ $("closeIns").onclick=hidePanel;$("undo").onclick=undo;$("redo").onclick=redo;$("fit").onclick=fitView;
+ $("zoomOut").onclick=()=>zoom(1/1.2);$("zoomIn").onclick=()=>zoom(1.2);
+ board.addEventListener("pointerdown",startDrag);board.addEventListener("pointermove",dragMove);board.addEventListener("pointerup",e=>dragEnd(e));board.addEventListener("pointercancel",e=>dragEnd(e,true));
+ board.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
+ document.addEventListener("keydown",hotkeys);document.addEventListener("keyup",e=>{if(e.key===" "&&spaceDown){spaceDown=false;draw()}});
+ window.addEventListener("blur",()=>{if(spaceDown){spaceDown=false;draw()}});
+ document.addEventListener("copy",e=>{if(textInput(e.target)||$("dialog").open||window.getSelection()?.toString())return;const c=makeClip();if(!c||!e.clipboardData)return;cacheClip(c);e.clipboardData.setData("text/plain",JSON.stringify(c));e.preventDefault();toast("Auswahl kopiert.")});
+ document.addEventListener("cut",e=>{if(textInput(e.target)||$("dialog").open||window.getSelection()?.toString())return;const c=makeClip();if(!c||!e.clipboardData)return;cacheClip(c);e.clipboardData.setData("text/plain",JSON.stringify(c));e.preventDefault();deleteSelected();toast("Auswahl ausgeschnitten.")});
+ document.addEventListener("paste",e=>{if(textInput(e.target)||$("dialog").open)return;const t=e.clipboardData?.getData("text/plain");let c=null;if(t){try{c=JSON.parse(t)}catch{}if(c?.format!=="ade-bausteine")return}if(!c)c=clipboardCache;if(c){e.preventDefault();pasteClip(c)}});
+ new ResizeObserver(()=>{if(fitted)fitView();else applyCamera()}).observe(board);
+ window.addEventListener("pagehide",()=>{if(draftTimer)persist()});
+ expanded.add(view().group);if(view().id==="fluss"&&view().nodes.some(n=>n.id==="gateway"))selection.add("gateway");
+ if(restored)stamp("Lokaler Entwurf geladen");else if(!localAvailable)stamp("HTML-Kopie zum Sichern",true);
+ refresh();fitView()
+}
+init();
+
+
+})();
+</script>
+</body></html>

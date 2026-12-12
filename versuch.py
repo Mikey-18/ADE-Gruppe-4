@@ -14,6 +14,8 @@ import subprocess
 import time
 import uuid
 from vorbereiten import ROOT, ARCHIVES, archives, excerpt, load, prepare_image, save
+from ressourcen import observe
+from warnfaelle import make_parts, expected as control_rows, criteria
 
 DOCKER = [shutil.which("docker") or r"C:\Program Files\Docker\Docker\resources\bin\docker.exe", "--context", "desktop-linux"]
 APP = "/var/lib/ade/work/kv8-mehrtag"
@@ -157,11 +159,10 @@ def stage(mode, folder):
     records = archives()
     base = "/versuch/eingaben-" + mode
     node("gateway", "mkdir", "-p", base+"/input", base+"/archive", base+"/runs")
-    if mode == "funktion":
-        example = excerpt(records)
+    if mode in ("funktion","warnfaelle"):
+        example = excerpt(records) if mode=="funktion" else make_parts()
         copy_in(example/"eingabeteile.json", base+"/eingabeteile.json")
-        for piece in sorted((example/"input").glob("*.raw")):
-            copy_in(piece, base+"/input/"+piece.name)
+        copy_in(example/"input", base+"/")
     else:
         inputfile = ROOT/"Eingaben"/"archivtage.json"
         copy_in(inputfile, base+"/eingaben.json")
@@ -178,7 +179,7 @@ def stage(mode, folder):
     node("gateway","python3","-c",verify,base,timeout=1800)
     return base, sum(r["raw_bytes"] for r in manifests)
 
-def compute(variant, base, remote, folder):
+def compute(variant, base, remote, folder, worker_loss=False):
     node("gateway","mkdir","-p",remote)
     def execute(role, kind, i=0):
         out = node(role, "python3", "-u", APP+"/messen.py", base, remote, kind, str(i),
@@ -188,8 +189,14 @@ def compute(variant, base, remote, folder):
     if variant == "duck3":
         with ThreadPoolExecutor(3) as pool:
             maps = list(pool.map(lambda i: execute(WORKERS[i], "duck3-map", i),range(3)))
+        parallel_s = time.perf_counter()-start_s
         result = execute("gateway","duck3-finish")
-        for counter in ["rows_read","with_plan","headers","unsupported_headers","envelopes","partial_stop_keys","native_cpu_s"]:
+        result["parallel_phase_s"]=parallel_s
+        result["finish_in_engine_s"]=result.pop("in_engine_s")
+        result["finish_sql_s"]=result.pop("score_s")
+        result["max_worker_map_s"]=max(m["map_s"] for m in maps)
+        result.pop("map_s")
+        for counter in ["input_raw_B","input_parts","rows_read","with_plan","headers","unsupported_headers","envelopes","partial_stop_keys","native_cpu_s"]:
             result[counter] = sum(m[counter] for m in maps)
         result["hosts"] = sorted({h for m in maps for h in m["hosts"]})
         result["maps"] = maps
@@ -197,11 +204,36 @@ def compute(variant, base, remote, folder):
         result = execute("worker3" if variant == "duck1" else "gateway",variant)
     result["wall_s"] = time.perf_counter() - start_s
     result["variant"] = variant
-    if len(result["hosts"]) != (3 if variant.endswith("3") else 1):
+    allowed_counts={2,3} if worker_loss and variant=="spark3" else {3 if variant.endswith("3") else 1}
+    if len(result["hosts"]) not in allowed_counts:
         raise RuntimeError(f"Rechenarbeit lief auf unerwarteten Knoten: {variant}, {result['hosts']}")
-    copy_out(remote+"/profil.json",folder/f"{variant}-profil.json")
     print(f"{variant}: {result['rows_read']:,} Meldungszeilen, {result['profile_rows']} Profilzeilen, {result['wall_s']:.1f} s", flush=True)
     return result
+
+def collect_files(remote,folder,variant):
+    copy_out(remote+"/profil.json",folder/f"{variant}-profil.json")
+    if variant.startswith("spark"):
+        copy_out(remote+"/tasks.json",folder/f"{variant}-tasks.json")
+    else:
+        names=["duck1-0"] if variant=="duck1" else ["duck3-finish-0",*[f"duck3-map-{i}" for i in range(3)]]
+        for name in names:
+            copy_out(remote+f"/{name}-profiling.json",folder/f"{name}-profiling.json")
+
+
+def release_input_cache(base, remote=None):
+    """Best-effort POSIX file hints for our own staged files only. No global cache flush."""
+    code = """from pathlib import Path
+import os,sys
+base=Path(sys.argv[1])
+files=[*base.glob("input/*.raw"),*base.glob("archive/*.xz")]
+if len(sys.argv)>2:
+    files.extend(Path(sys.argv[2]).rglob("*.parquet"))
+for path in files:
+    with path.open("rb") as f:
+        os.posix_fadvise(f.fileno(),0,0,os.POSIX_FADV_DONTNEED)
+print(len(files))"""
+    return int(node("gateway","python3","-c",code,base,*([remote] if remote else []),timeout=300))
+
 
 def cass_ready(count, env):
     end = time.monotonic()+240
@@ -223,6 +255,7 @@ def cass_ready(count, env):
 BUILDS = ("duck1","spark1","duck3","spark3")
 LOOKUPS = ("abruf-duckdb","abruf-spark","abruf-cassandra")
 CONTROL = {
+    "warnfaelle": (22, 7, "937981c1005c54eb4fdd31952930c0fc58346faf5a2a9d89a658944474cf7890"),
     "funktion": (70422, 802, "55b030e161c7ee5a12117bb7056c272146cb1e7854c6aeb04257588b8cdef2b0"),
     "drei-tage": (151254522, 4209, "9e8224df6ae145ddec165867d0c3e42c44545cffbdd0e08a3202215567209db3"),
 }
@@ -249,7 +282,19 @@ def build_profile(phase, report, folder):
     topology = activate(engine,workers)
     base, tag = report["eingabe_im_container"], report["lauf"]
     remote = f"{base}/runs/{tag}/{tag}-{phase}-{uuid.uuid4().hex[:8]}"
-    result = compute(phase,base,remote,folder)
+    sessions={row["dienst"]:compose("ps","-q",row["dienst"]) for row in topology["aktive_container"]}
+    if report["umfang"]=="drei-tage":
+        hint=release_input_cache(base)
+    stamp=datetime.now(timezone.utc).isoformat()
+    with observe(DOCKER,sessions,folder,phase) as resource:
+        result = compute(phase,base,remote,folder)
+    result.update(resources=resource,started_utc=stamp,ended_utc=datetime.now(timezone.utc).isoformat())
+    if resource["oom_kill"]:
+        raise RuntimeError("Ein Prozess wurde wegen Speichermangel beendet.")
+    collect_files(remote,folder,phase)
+    if report["umfang"]=="drei-tage":
+        result["cache_hint_files_before"]=hint
+        result["cache_hint_files_after"]=release_input_cache(base,remote)
     if {h.removeprefix("ade-") for h in result["hosts"]} != set(workers):
         raise ValueError(f"Tatsächlich rechnende Worker stimmen nicht mit der Topologie überein: {result['hosts']}")
     if result["input_raw_B"]!=report["rohbytes"]:
@@ -258,6 +303,10 @@ def build_profile(phase, report, folder):
     if (result["rows_read"],result["profile_rows"],result["sha256"])!=control:
         raise ValueError(f"Abweichung vom archivierten Kontrollprofil bei {phase}")
     current = load(folder/f"{phase}-profil.json")
+    if report["umfang"]=="warnfaelle":
+        wanted={x["key"].replace("|","~"):x["warn30_warn15_late"] for x in criteria()["cases"]}
+        if current["rows"]!=control_rows() or result["warnfaelle"]!=wanted:
+            raise ValueError(f"{phase}: Warnungen oder Gruppenschlüssel weichen ab")
     if report["aufbau"]:
         first = report["aufbau"][0]["variant"]
         if current != load(folder/f"{first}-profil.json"):
@@ -276,7 +325,64 @@ def lookup(engine, profile, folder):
     copy_out(remote,folder/name)
     return load(folder/name)
 
-def lookup_cassandra(profile, folder):
+def check_cassandra_loss(profile,folder,env):
+    """Only stop this project's third replica. Keep volumes and restore it in finally."""
+    remote=profile["ordner_im_container"]
+    target="192.168.248.5"
+    case={}
+
+    def topology(phase,down):
+        deadline=time.monotonic()+210
+        last=""
+        while time.monotonic()<deadline:
+            last=compose("exec","-T","--user","ade","-e","CASSANDRA_CONF=/zustand/conf","cassandra1",
+                "/opt/ade/cassandra/bin/nodetool","status","ade_kv8_v1",env=env,timeout=50)
+            states={ip:status for status,ip in re.findall(r"^([UD][NLJM])\s+(192\.168\.248\.\d+)\s",last,re.M)}
+            if states=={"192.168.248.3":"UN","192.168.248.4":"UN",target:"DN" if down else "UN"}:
+                (folder/f"cassandra-{phase}-status.txt").write_text(last+"\n",encoding="utf-8")
+                return states
+            time.sleep(2)
+        raise RuntimeError(f"Knotenzustand {phase} fehlt: {last[-600:]}")
+
+    def probe(phase,down=False):
+        nodes=topology(phase,down)
+        name=f"ausfall-cassandra-{phase}"
+        node("gateway","python3",APP+"/ausfall_cassandra.py",remote,phase,target,
+             log=folder/(name+".log"),timeout=480)
+        copy_out(remote+"/"+name+".json",folder/(name+".json"))
+        raw=load(folder/(name+".json"))
+        rates={}
+        for label in ("LOCAL_QUORUM","LOCAL_ONE"):
+            obs=[x for x in raw["observations"] if x["consistency"]==label]
+            rates[label]={"n":len(obs),"ok":sum(o["status"]=="OK" for o in obs),
+                          "unavailable":sum(o["status"]=="Unavailable" for o in obs),
+                          "affected":sum(o["target_replica"] for o in obs)}
+        case[phase]={"states":nodes,"verified":raw["verified"],"queries":rates,
+                     "restored_rows":raw.get("restored_rows"),"restored_sha256":raw.get("restored_sha256")}
+        save(folder/"ausfall-cassandra.json",case)
+        print("Cassandra",phase,rates,flush=True)
+
+    probe("vorher")
+    if not case["vorher"]["verified"]:
+        raise ValueError("Keine fehlerfreie Ausgangslage für Cassandra")
+    container=compose("ps","-q","cassandra3",env=env)
+    if not container:
+        raise RuntimeError("Testcontainer ist nicht aktiv")
+    try:
+        compose("stop","-t","90","cassandra3",env=env,timeout=130)
+        probe("gestoppt",True)
+    finally:
+        compose("start","cassandra3",env=env,timeout=130)
+        cass_ready(3,env)
+        if container!=compose("ps","-q","cassandra3",env=env):
+            raise RuntimeError("Knoten wurde ausgetauscht")
+    probe("wiederhergestellt")
+    if not all(r["verified"] for r in case.values()) or case["wiederhergestellt"]["restored_sha256"]!=profile["sha256"]:
+        raise RuntimeError("Cassandra-Ausfalltest weicht von der Erwartung ab. Einzelwerte prüfen.")
+    return case
+
+
+def lookup_cassandra(profile, folder,full=False):
     activate("bereit",[])
     # An interrupted import must use fresh volumes on retry.
     volumes = folder.name+"-"+uuid.uuid4().hex[:8]
@@ -291,6 +397,8 @@ def lookup_cassandra(profile, folder):
         result = lookup("cassandra",profile,folder)
         if result["rf"]!=2 or len(result["nodes"])!=3 or len(result["replicas"])!=2:
             raise ValueError("Unerwartete Cassandra-Topologie")
+        if full:
+            result["ausfall"]=check_cassandra_loss(profile,folder,env)
         return result,topology
     finally:
         compose("stop",*CASS,env=env,timeout=190)
@@ -300,13 +408,18 @@ def query_profile(engine, report, folder):
         raise ValueError("Vor den Abfragen müssen vier identische Profile vorliegen.")
     source = next(r for r in report["aufbau"] if r["variant"]=="duck1")
     if engine=="cassandra":
-        result,topology = lookup_cassandra(source,folder)
+        result,topology = lookup_cassandra(source,folder,report["umfang"]=="drei-tage")
     else:
         topology = activate(engine,WORKERS if engine=="spark" else ["worker3"])
         result = lookup(engine,source,folder)
     if result["profile_sha256"]!=source["sha256"] or result["rows_verified"]!=source["profile_rows"]:
         raise ValueError(f"{engine} hat ein abweichendes Gesamtprofil gelesen.")
+    if report["umfang"]=="drei-tage" and (not result["mix"] or len(result["mix"]["keys"])!=48):
+        raise ValueError("Für den vollständigen Lauf sind 48 unterschiedliche Abfragen vorgesehen.")
     for previous in report["abruf"]:
+        if bool(result["mix"])!=bool(previous["mix"]) or (result["mix"] and any(
+                result["mix"][k]!=previous["mix"][k] for k in ("keys","sequence","expected_sha256"))):
+            raise ValueError("Unterschiedliche Linien, Reihenfolge oder Tageswerte")
         if any(result[k]!=previous[k] for k in ("key","range","lookup_rows")):
             raise ValueError(f"Die Antwort von {engine} weicht ab.")
     result["topologie"] = topology
@@ -316,7 +429,7 @@ def query_profile(engine, report, folder):
     print(f"Abruf {engine}: {result['rows_verified']} Profilzeilen geprüft, {len(result['lookup_rows'])} Tageswerte",flush=True)
 
 def step(tag, phase):
-    if not re.fullmatch(r"[0-9]{8}t[0-9]{12}z-(funktion|drei-tage)",tag):
+    if not re.fullmatch(r"[0-9]{8}t[0-9]{12}z-(funktion|warnfaelle|drei-tage)",tag):
         raise ValueError("Bitte die Laufkennung aus dem Ergebnisordner verwenden.")
     folder = ROOT/"Ergebnisse"/tag
     report = load(folder/"vergleich.json")
@@ -349,7 +462,7 @@ def lock():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     cli = parser.add_subparsers(dest="aktion",required=True)
-    for action in ("status","start","stop","funktion","drei-tage"):
+    for action in ("status","start","stop","funktion","warnfaelle","drei-tage"):
         cli.add_parser(action)
     manual = cli.add_parser("neu",help="Umgebung und Eingaben für einen Handlauf vorbereiten")
     manual.add_argument("umfang",choices=CONTROL)
@@ -375,10 +488,12 @@ if __name__ == "__main__":
             else:
                 status()
                 try:
-                    tag = new_run(action)
-                    for phase in (*BUILDS,*LOOKUPS):
-                        print(f"Starte {phase}",flush=True)
-                        step(tag,phase)
-                    print("Ergebnisdatei:",ROOT/"Ergebnisse"/tag/"vergleich.json",flush=True)
+                    for mode in (("warnfaelle","funktion") if action=="funktion" else (action,)):
+                        tag = new_run(mode)
+                        print("Lauf",tag,flush=True)
+                        for phase in (BUILDS if mode=="warnfaelle" else (*BUILDS,*LOOKUPS)):
+                            print(f"Starte {phase}",flush=True)
+                            step(tag,phase)
+                        print("Ergebnisdatei:",ROOT/"Ergebnisse"/tag/"vergleich.json",flush=True)
                 finally:
                     compose("stop",timeout=240)
