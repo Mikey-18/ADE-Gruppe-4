@@ -71,6 +71,8 @@ python ade.py einrichten --pakete "D:\ADE-Pakete" --basis "D:\ADE-Daten"
 
 Der [Docker-Bauplan](../docker/Dockerfile) benötigt BuildKit. Der Build läuft ohne Paketinstallation über das Netz. Die Einrichtung prüft die Softwareversionen, Zeitzone, XZ und den Schreibzugriff im Zielordner. Auf einem Rechner mit kompatiblem ADE-Image kann `python ade.py einrichten --image NAME_ODER_ID` den Neubau ersetzen. Bei gesetzter Umgebungsvariable `ADE_IMAGE` hat diese Vorrang vor der gespeicherten Image-ID. Ebenso hat `ADE_BASIS` Vorrang vor der gespeicherten Basis.
 
+**Bei knappem Host-RAM** zuerst nur `python ade.py einrichten --nur-pakete` ausführen. Beim Neubau muss Docker zusätzlich zum laufenden Linux-Gast gut 1,1 GB Build-Kontext verarbeiten. Auch bei einer RAM-Obergrenze von 12 GiB braucht der Windows-Host freie Kapazität. Bei Abbruch während „transferring context“ zuerst andere speicherintensive Arbeiten abschließen und denselben Einrichtungsbefehl erneut ausführen. Bereits geprüfte Pakete bleiben im Cache. Die lokale Konfiguration wird erst nach erfolgreicher Image-Prüfung gespeichert.
+
 ## 4. Kleiner Docker-Test
 
 ```powershell
@@ -80,6 +82,8 @@ python ade.py test sparsam
 Zunächst werden zwei mitgelieferte KV8-Proben lokal komprimiert und im Container wieder nach Parquet umgewandelt. Anschließend prüfen beide Systeme dieselben Referenzdateien. Ein erfolgreicher Test meldet je System 802 Zeilen für `klein`, 7 für `kontrolle`, 10 für `grenzen` und 7 für `zeit`. Die sieben Kontrollzeilen gruppieren acht einzelne Fahrthaltfälle. `python ade.py test verteilt` startet dafür drei echte Spark-Worker. Die CPU ist bei den Funktionstests gedrosselt.
 
 Für die erste Messung im [Messplan](Messplan.md) einen Auftrag auswählen. Ein Start ohne Argumente, `plan`, `pruefen` und `lauf … --plan` führen keine Vergleichsmessung aus.
+
+**Optionale Fachprüfung unter Linux.** Wer bereits Python 3.12 mit DuckDB 2.0.1, PyArrow 20.0.0, PySpark 4.0.1 sowie Java 17 und XZ hat, kann `python3 tests/fachtest.py` ausführen. Dieser [kleine Test](../tests/fachtest.py) rechnet die SQL-Abfragen mit je einem Thread bzw. Spark-Slot direkt auf den Beispieldaten durch. Für den Leistungsvergleich gelten weiterhin die definierten Docker-Läufe.
 
 ## 5. Typische Probleme
 
