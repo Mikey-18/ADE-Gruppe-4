@@ -19,8 +19,6 @@ Jede Zelle steht für **einen Vergleich beider Systeme auf demselben Rechner**. 
 
 ¹ Maximaler Download der Verkehrsdaten beim ersten Durchlauf. Vorhandene geprüfte Eingaben werden wiederverwendet. Im sechsjährigen Bestand fehlen 42 Tagesdateien und acht XZ-Indizes sind beschädigt.
 
-**Empfohlener Einstieg für die Gruppe** ist eine Woche mit `gross` und `verteilt` auf demselben Rechner. Beide Varianten haben zusammen sechs Rechenkerne für die Worker. So lässt sich mit nur einem Download prüfen, ob die Aufteilung auf drei Worker Zeit spart.
-
 ## Erste Schritte
 
 Im privaten Repository brauchen alle Mitwirkenden Lesezugriff. Auf dem Host genügt für die erste Prüfung Python ab 3.11. Die folgenden Befehle starten weder Docker noch einen Archivdownload.
