@@ -48,7 +48,7 @@ cd ADE-Gruppe-4
 | **Nur Offline-Prüfung ohne Docker (ca. 3 s)** | `python ade.py demo --ohne-docker` (oder `python ade.py pruefen`) |
 | **Echten 3-Worker-Spark-Cluster live testen** | `python ade.py demo --modus verteilt` *(benötigt ca. 8 vCPU / 12 GiB in Docker)* |
 | **Datenmengen & freien Speicher planen (kein Download)** | `python ade.py plan` |
-| **Volle Wochenmessung (1 großer Container) starten** | `python ade.py lauf woche gross --stunden 8` *(vorab mit `--plan` prüfen)* |
+| **Volle Wochenmessung (1 großer Container) starten** | `python ade.py lauf woche gross --stunden 8` *(oder interaktiv per [Messlauf.cmd](Messlauf.cmd))* |
 | **Fortschritt eines Laufs live verfolgen** | `python ade.py status --live` |
 
 ---
@@ -81,7 +81,7 @@ flowchart TD
 
 | Pfad | Aufgabe |
 |---|---|
-| [ade.py](ade.py) / [Start.cmd](Start.cmd) / [start.sh](start.sh) | Zentraler Einstieg für Demo, Offline-Prüfung, Einrichtung, Messläufe und Export |
+| [ade.py](ade.py) / [Start.cmd](Start.cmd) / [start.sh](start.sh) / [Messlauf.cmd](Messlauf.cmd) | Einstieg für Demo, Offline-Prüfung, Einrichtung, große Messläufe und Export |
 | [Skalierung/demo.py](Skalierung/demo.py) | Ein-Befehl-Ablauf für die Vorabgabe (Prüfung → Setup → Live-Lauf → Zusammenfassung) |
 | [docker/Dockerfile.standard](docker/Dockerfile.standard) & [docker/Dockerfile](docker/Dockerfile) | Reproduzierbare Linux-Laufzeit (Python 3.12, Java 17, DuckDB 2.0.1, Spark 4.0.1, PyArrow 20.0.0) |
 | [Skalierung/aufbereitung.py](Skalierung/aufbereitung.py) & [bereit.py](Skalierung/bereit.py) | Streaming-Entpacken (`.xz`) und Projektion 76 → 17 Spalten in Zstd-Parquet ohne Rohtext auf Disk |

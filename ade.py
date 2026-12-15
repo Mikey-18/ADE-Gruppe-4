@@ -38,7 +38,7 @@ def parse(argv=None):
     setup.add_argument("--image", help="Bereits vorhandenes, kompatibles ADE-Image prüfen und verwenden")
     test = sub.add_parser("test", help="Kleine Docker-Prüfung mit mitgelieferten Daten")
     test.add_argument("modus", choices=BUDGETS, nargs="?", default="sparsam")
-    sub.add_parser("nacht", help="Interaktive Auswahl mit Bestätigung")
+    sub.add_parser("messlauf", aliases=["nacht"], help="Interaktive Auswahl für große Messläufe (Woche/Monat/Jahr/6 Jahre)")
     for action,desc in [("lauf","Beide Systeme starten oder am Prüfpunkt fortsetzen"),
                         ("export","Abgeschlossenen Lauf prüfen und kompakt für die Gruppe verpacken")]:
         p = sub.add_parser(action, help=desc)
@@ -113,7 +113,7 @@ def main(argv=None):
                                 "-s", "tests", "-v"],cwd=HERE)
     if a.action == "test":
         return child("kontrolle.py", a.modus)
-    if a.action == "nacht":
+    if a.action in ("messlauf", "nacht"):
         return child("nacht.py")
     if a.action == "lauf":
         flags = (["--plan"] if a.plan else []) + (["--rollierend"] if a.rollierend else [])

@@ -166,6 +166,9 @@ class Team(unittest.TestCase):
         with patch("ade.child",return_value=0) as call:
             self.assertEqual(ade.main(["demo","--modus","verteilt","--ohne-docker"]),0)
             call.assert_called_once_with("demo.py","--modus","verteilt","--ohne-docker",extra_env={})
+        with patch("ade.child",return_value=0) as call:
+            self.assertEqual(ade.main(["messlauf"]),0)
+            call.assert_called_once_with("nacht.py")
         self.assertEqual(quellen.sha_stream(io.BytesIO(b"abc")),hashlib.sha256(b"abc").hexdigest())
 
 
