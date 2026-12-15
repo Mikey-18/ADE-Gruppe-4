@@ -164,12 +164,24 @@ class Team(unittest.TestCase):
 
     def test_demo_cli_and_sha_stream(self):
         with patch("ade.child",return_value=0) as call:
-            self.assertEqual(ade.main(["demo","--modus","verteilt","--ohne-docker"]),0)
-            call.assert_called_once_with("demo.py","--modus","verteilt","--ohne-docker",extra_env={})
+            self.assertEqual(ade.main(["demo","--modus","verteilt","--ohne-docker","--kein-browser"]),0)
+            call.assert_called_once_with("demo.py","--modus","verteilt","--ohne-docker","--kein-browser",extra_env={})
         with patch("ade.child",return_value=0) as call:
             self.assertEqual(ade.main(["messlauf"]),0)
             call.assert_called_once_with("nacht.py")
+        with patch("ade.child",return_value=0) as call:
+            self.assertEqual(ade.main(["bericht","--kein-browser"]),0)
+            call.assert_called_once_with("bericht.py","--kein-browser")
         self.assertEqual(quellen.sha_stream(io.BytesIO(b"abc")),hashlib.sha256(b"abc").hexdigest())
+
+    def test_html_report_generation(self):
+        import bericht
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "Ergebnisbericht.html"
+            bericht.generate(output=out, base_root=Path(td), mode_label="Testlauf")
+            text = out.read_text(encoding="utf-8")
+            for needle in ("<!DOCTYPE html>", "350.946.303", "9.395", "101,01 s", "850,63 s", "HTM", "Bus", "Tram"):
+                self.assertIn(needle, text)
 
 
 if __name__=="__main__":

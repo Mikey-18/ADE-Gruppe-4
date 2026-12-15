@@ -27,6 +27,9 @@ def parse(argv=None):
                       help="Ressourcenmodus für den Live-Test (verteilt startet 3 echte Spark-Worker)")
     demo.add_argument("--ohne-docker", action="store_true", help="Nur Offline-Referenzprüfung und Unit-Tests")
     demo.add_argument("--basis", type=Path, help="Optionaler SSD-Datenordner (standardmäßig .ade im Projekt)")
+    demo.add_argument("--kein-browser", action="store_true", help="Ergebnisbericht.html erzeugen, aber nicht im Browser öffnen")
+    rep = sub.add_parser("bericht", help="Ergebnisbericht.html im Projektordner erzeugen und im Browser öffnen")
+    rep.add_argument("--kein-browser", action="store_true", help="Bericht erzeugen, ohne den Browser zu öffnen")
     sub.add_parser("plan", help="Datenfenster, freie Kapazität und offene Versuche, ohne Download")
     sub.add_parser("pruefen", help="Wochenreferenz und lokale Tests ohne Docker und Internet")
     setup = sub.add_parser("einrichten", help="Lokales Laufzeit-Image bauen, keine Verkehrsarchive laden")
@@ -92,7 +95,11 @@ def main(argv=None):
             args.append("--ohne-docker")
         if a.basis:
             args += ["--basis", a.basis.expanduser().resolve()]
+        if a.kein_browser:
+            args.append("--kein-browser")
         return child("demo.py", *args, extra_env=env)
+    if a.action == "bericht":
+        return child("bericht.py", *(["--kein-browser"] if a.kein_browser else []))
     if a.action == "einrichten":
         # Der Unterprozess lädt Pfade und Konfiguration genau einmal, nach Auswahl des Zielordners.
         env = {"ADE_BASIS":str(a.basis.expanduser().resolve())} if a.basis else {}

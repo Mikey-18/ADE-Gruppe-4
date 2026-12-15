@@ -10,6 +10,7 @@ import sys
 import time
 
 from basis import TAG, resolve_image, server
+from bericht import generate as generate_report, open_report
 from dockerjobs import BUDGETS
 from nachpruefen import inspect
 from quellen import HERE, REPO, ROOT, SETTINGS, read
@@ -85,6 +86,7 @@ def main(argv=None):
     parser.add_argument("--modus", choices=BUDGETS, default="sparsam")
     parser.add_argument("--ohne-docker", action="store_true")
     parser.add_argument("--basis", type=Path)
+    parser.add_argument("--kein-browser", action="store_true")
     args = parser.parse_args(argv)
 
     extra_env = {"ADE_BASIS": str(args.basis.expanduser().resolve())} if args.basis else {}
@@ -109,6 +111,10 @@ def main(argv=None):
     if args.ohne_docker:
         heading("2/2", "Zusammenfassung (Offline-Modus ohne Docker)")
         print_reference_summary()
+        report_file = generate_report(base_root=base_root, mode_label="Offline-Prüfung ohne Docker")
+        print(f"\nÜbersichtlicher Ergebnisbericht: {report_file}", flush=True)
+        if not args.kein_browser:
+            open_report(report_file)
         print("\nAlle Offline-Prüfungen erfolgreich bestanden.")
         return 0
 
@@ -152,6 +158,15 @@ def main(argv=None):
     print(f"  - Spark-SQL & Plan-Text:   {spark_dir}")
 
     print_reference_summary()
+
+    report_file = generate_report(
+        base_root=base_root,
+        demo_dir=dest,
+        mode_label=f"Live-Demo ({args.modus})",
+    )
+    print(f"\nÜbersichtlicher Ergebnisbericht: {report_file}", flush=True)
+    if not args.kein_browser:
+        open_report(report_file)
 
     print("\nOptionale nächste Schritte:")
     if args.modus != "verteilt":

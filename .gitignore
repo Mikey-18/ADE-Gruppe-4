@@ -1,6 +1,7 @@
 # Rechenverzeichnis, Cache und persönliche Konfiguration
 /.ade/
 /.ade.local.json
+/Ergebnisbericht.html
 /Daten/
 /Ergebnisse/
 /Export/

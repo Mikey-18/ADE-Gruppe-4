@@ -39,13 +39,14 @@ cd ADE-Gruppe-4
 3. **Live-Lauf beider Systeme auf echten KV8-Proben:**
    - **Aufbereitung (`aufbereitung.py`):** Entpackt echte KV8-Rohdaten beider historischen Schemavarianten (2020: 65 Felder, 2024: 76 Felder) im Container und schreibt 17-Spalten-Parquet (Zstd).
    - **Berechnung & Abgleich (`teilstand.sql` → `profil.sql`):** DuckDB und Spark SQL berechnen nacheinander alle vier Prüfdatensätze (**70.422 echte Meldungen → 802 Profilzeilen**, 8 echte Kontrollhalte inkl. HTM Tram 3, 10 synthetische Grenzfälle, 7 Zeitumstellungs-/Nachtfälle) und prüfen jedes Ergebnis **zeilenweise und per SHA-256**.
-4. **Übersichtliche Ausgabe:** Zeigt die Live-Ergebnisse, die Pfade zu den frisch erzeugten SQL-Abfragen und Ausführungsplänen (`*-plan.json`, `*-plan.txt`) sowie die verifizierten Zahlen des 1-Wochen-Referenzlaufs.
+4. **Übersichtliche Ausgabe & automatischer HTML-Bericht:** Erzeugt direkt im Hauptordner die Datei **`Ergebnisbericht.html`** und öffnet sie automatisch im Browser (mit Live-Ergebnissen, Laufzeitbalken, Verkehrsmittel-Auswertung, interaktiver Liniensuche und Direktlinks zu den erzeugten SQLs & Ausführungsplänen). Mit `--kein-browser` wird der Bericht ohne Browserstart erzeugt.
 
 ### Weitere nützliche Einzeiler
 
 | Ziel | Befehl |
 |---|---|
 | **Nur Offline-Prüfung ohne Docker (ca. 3 s)** | `python ade.py demo --ohne-docker` (oder `python ade.py pruefen`) |
+| **HTML-Ergebnisbericht jederzeit neu erzeugen & öffnen** | `python ade.py bericht` |
 | **Echten 3-Worker-Spark-Cluster live testen** | `python ade.py demo --modus verteilt` *(benötigt ca. 8 vCPU / 12 GiB in Docker)* |
 | **Datenmengen & freien Speicher planen (kein Download)** | `python ade.py plan` |
 | **Volle Wochenmessung (1 großer Container) starten** | `python ade.py lauf woche gross --stunden 8` *(oder interaktiv per [Messlauf.cmd](Messlauf.cmd))* |
