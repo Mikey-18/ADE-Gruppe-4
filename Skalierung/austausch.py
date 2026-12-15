@@ -9,13 +9,13 @@ import tempfile
 import zipfile
 
 from nachpruefen import check_results, inspect
-from quellen import HERE, ROOT, REPO, check, read, sha
+from quellen import HERE, ROOT, REPO, check, read, sha, sha_stream
 
 FILES = {"ergebnis.json": 2, "archivtage.json": 64, "profil.csv": 1024, "messungen.csv": 48}
 
 
 def checksum(file):
-    return hashlib.file_digest(file,"sha256").hexdigest()
+    return sha_stream(file)
 
 
 def verify(path):

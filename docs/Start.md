@@ -1,101 +1,102 @@
-# Einrichtung auf einem neuen Rechner
+# Einrichtung und Fehlerhilfe
 
-Zum [Messplan](Messplan.md) · Zur [Startseite](../README.md)
+Zur [Startseite](../README.md) · Zur [Architektur & Erklärung](Architektur_und_Ablauf.md) · Zum [Messplan](Messplan.md)
 
-## 1. Repository holen
+---
 
-Das Projekt und das Python-Laufzeitpaket sind privat. Ein Gruppenmitglied braucht Lesezugriff für den eigenen GitHub-Account. Es werden keine Kennwörter oder Zugriffsschlüssel in Projektdateien eingetragen.
+## 1. Schnellstart (empfohlen für Vorabgabe & neuen Rechner)
+
+Benötigt werden **Python 3.9 oder neuer** (nur Standardbibliothek auf dem Host) sowie eine lokale Docker-Installation (**Docker Desktop** unter Windows/macOS oder **Docker Engine** unter Linux). Eine GitHub-CLI-Anmeldung ist **nicht erforderlich**.
+
+### Windows
 
 ```powershell
 git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
 cd ADE-Gruppe-4
-python --version
-python ade.py pruefen
-python ade.py plan
+.\Start.cmd
 ```
 
-Python 3.11 oder neuer reicht dafür aus. Bei Bedarf unter Windows `py -3.11` oder unter Linux `python3` statt `python` verwenden. Der geschützte Nachweis der Woche liegt unter `Nachweis`. Die Offline-Prüfung liest keine persönliche Messung und startet keinen Docker-Dienst.
+*(Oder direkt im Terminal: `python ade.py demo`)*
 
-## 2. Docker vorbereiten
+### Linux / macOS
 
-Der Referenzrechner arbeitet mit Windows, [Docker Desktop mit WSL 2](https://docs.docker.com/desktop/features/wsl/) und Linux-Containern auf x86-64. Für alle drei Modi zusammen genügt eine gemeinsame VM mit 8 vCPU und bis zu 12 GiB. Während der Messung verwenden die Systeme den Rechner nacheinander. Die Skripte ändern die WSL-Konfiguration nicht.
+```bash
+git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
+cd ADE-Gruppe-4
+./start.sh
+```
 
-| Modus | Budget der Rechencontainer | Dienst für Spark | Ziel für die gemeinsame Docker-VM |
+*(Oder direkt im Terminal: `python3 ade.py demo`)*
+
+Der Befehl führt alle Schritte automatisch aus:
+1. Offline-Prüfung der archivierten Wochenreferenz (**9.395 Profilzeilen**) und aller Unit-Tests.
+2. Einmaliger Bau des Docker-Images ([`docker/Dockerfile.standard`](../docker/Dockerfile.standard), ca. 2–5 Min.) mit den fixierten Versionen `Python 3.12`, `Java 17`, `DuckDB 2.0.1`, `PySpark 4.0.1`, `PyArrow 20.0.0`, `xz` und Zeitzone `Europe/Amsterdam`. Funktioniert auf **x86-64 und ARM64** (inkl. Apple Silicon).
+3. Live-Ausführung von Aufbereitung (`aufbereitung.py`), DuckDB und Spark SQL auf den mitgelieferten KV8-Prüfdaten mit zeilenweisem Abgleich.
+
+**Ohne Docker (reine Offline-Prüfung in ca. 3 Sekunden):**
+
+```powershell
+python ade.py demo --ohne-docker
+```
+
+---
+
+## 2. Docker-Ressourcen je Modus
+
+Während einer Messung laufen DuckDB und Spark nacheinander. Für die Demo im Standardmodus `sparsam` genügen bereits **2 vCPU und 4 GiB RAM** in Docker.
+
+| Modus | Budget der Rechencontainer | Dienst für Spark | Empfehlung für Docker-VM |
 |---|---|---|---|
 | `sparsam` | 1 × 2 vCPU und 3 GiB | im Container, `local[2]` | ab ca. 2 vCPU und 4 GiB |
 | `gross` | 1 × 6 vCPU und 9 GiB | im Container, `local[6]` | ab ca. 6 vCPU und 10 GiB |
-| `verteilt` | 3 × 2 vCPU und jeweils 3 GiB | zusätzlich Master und Treiber mit 2 vCPU und 3 GiB | 8 vCPU und 12 GiB |
+| `verteilt` | 3 × 2 vCPU und jeweils 3 GiB | zusätzlich Master/Treiber (2 vCPU, 3 GiB) | 8 vCPU und 12 GiB |
 
-Der Windows-Host benötigt zusätzlich freien RAM. Vor einem vollständigen Lauf prüft das Programm mindestens 3 GiB verfügbar für `sparsam` und 7 GiB für `gross` bzw. `verteilt`. Ein zurückgewinnbarer Dateicache der Docker-VM kann teilweise mitgezählt werden. Weniger als 3 GiB freier Host-RAM stoppen den Start eines Messschritts.
+- **Windows:** Docker Desktop mit **Linux-Containern** (empfohlen: WSL-2-Backend). Falls Docker Desktop beim Start noch geschlossen ist, versucht `ade.py demo` bzw. `ade.py einrichten`, es automatisch zu starten.
+- **Linux / macOS:** Lokaler Docker-Socket (`unix://`). Bei abweichendem lokalen Docker-Kontext kann `ADE_DOCKER_CONTEXT` gesetzt werden.
+- **Speicherort für eigene Daten:** Standardmäßig liegen alle lokalen Dateien im von Git ignorierten Ordner `.ade/`. Für eine andere SSD gleich bei der Einrichtung `--basis` angeben:
+  ```powershell
+  python ade.py einrichten --basis "D:\ADE-Daten"
+  ```
+  Die gespeicherte Zuordnung steht in `.ade.local.json` (ebenfalls von Git ignoriert). Umgebungsvariablen `ADE_BASIS` und `ADE_IMAGE` haben Vorrang.
 
-Unter Windows erwartet das Programm den lokalen Kontext `desktop-linux`. Für Linux x86-64 sind die Pfade, Prozesssperre, curl und die Benutzer-ID für eine lokale Docker Engine ausgelegt. Der Referenzlauf wurde unter Windows mit WSL 2 gemessen. Bei nativem Linux muss der Docker-Benutzer in den ausgewählten Ordner schreiben können. Für andere Prozessorarchitekturen sind die mitgelieferten Linux-Pakete ungeeignet.
+---
 
-Im Terminal prüfen, dass `docker info` einen Linux-Server meldet. Bei abweichendem lokalen Kontext kann `ADE_DOCKER_CONTEXT` gesetzt werden. Für den Download wird curl benötigt. Ein lokaler Docker-Kontext ist wegen der eingebundenen Ordner erforderlich.
+## 3. Einzelne Schritte manuell aufrufen
 
-## 3. Softwarepakete und Datenordner
-
-**Mit GitHub CLI** einmalig `gh auth login` im eigenen Konto durchführen. Wer bereits angemeldet ist, kann diesen Schritt überspringen.
-
-```powershell
-python ade.py einrichten
-```
-
-Eigenen SSD-Ordner direkt bei der Einrichtung festlegen, wenn das Repository selbst auf einer kleinen Platte liegt. Folgender Befehl ist eine Alternative zum vorigen.
+Falls Einrichtung und Tests getrennt ausgeführt werden sollen:
 
 ```powershell
-python ade.py einrichten --basis "D:\ADE-Daten"
+python ade.py pruefen              # Offline-Referenz (9.395 Zeilen) + Unit-Tests
+python ade.py plan                 # Datenfenster, Cache-Stand und freien Platz anzeigen
+python ade.py einrichten           # Docker-Image einmalig bauen und prüfen
+python ade.py test sparsam         # Kleiner Live-Vergleich (1 Container je System)
+python ade.py test verteilt        # Live-Vergleich mit 3 echten Spark-Workern
 ```
 
-Die Dateien des Klons bleiben an ihrem Platz. Die Option `--basis` bestimmt den Speicherort für Eingaben, Ergebnisse und den Paketcache. Ohne Angabe verwendet der erste Start `.ade` im Projekt. Das Programm speichert die lokale Image-ID und den Ordner in der von Git ignorierten Datei `.ade.local.json`. Der Datenträger des Docker-Diensts und die dortigen temporären Volumes bleiben an ihrem bisherigen Ort.
+**Optionale Fachprüfung direkt unter Linux (ohne Docker):** Wer bereits lokal Python 3.12 mit DuckDB 2.0.1, PyArrow 20.0.0, PySpark 4.0.1, Java 17 und `xz` installiert hat, kann `python3 tests/fachtest.py` ausführen.
 
-### Ohne GitHub CLI
+---
 
-1. Im Browser mit dem eigenen GitHub-Konto [das vorhandene Projekt-Release](https://github.com/Mikey-18/ADE-Gruppe-4/releases/tag/kv8-wsl2-pilot-2026-12-11) öffnen.
-2. Unter **Assets** die Datei `python-runtime.tar` herunterladen. Unverändert in den gewählten Paketordner legen. Bei der Standardkonfiguration ist dies `.ade/Pakete` im Klon. Bei anderer Basis liegt `Pakete` direkt unter dem gewählten Verzeichnis.
-3. `python ade.py einrichten` ggf. zusammen mit dem gewählten `--basis` aufrufen. Das Programm lädt die noch fehlenden öffentlichen Pakete und prüft alle drei Prüfsummen.
+## 4. Reproduzierbarer Offline-Bau aus drei SHA-256-geprüften Paketen (optional)
 
-### Vorhandene Pakete weiterverwenden
+Für vollständig netzunabhängige Docker-Builds (Referenzaufbau auf x86-64) unterstützt `ade.py einrichten` weiterhin die drei in [`docker/pakete.json`](../docker/pakete.json) festgeschriebenen Pakete (`python-runtime.tar`, `ubuntu-root.tar.xz`, `java.tgz`, zusammen ~1,11 GB):
 
-Eine Gruppe kann die drei [festgelegten Pakete](../docker/pakete.json) lokal bereitstellen. Die Prüfung kontrolliert Größe und SHA-256. Dateien mit unpassender Prüfsumme werden nicht überschrieben.
+- Sind alle drei Dateien bereits im Paketordner vorhanden, oder wird `--offline-pakete` bzw. `--pakete "PFAD"` angegeben, nutzt `einrichtung.py` automatisch das Offline-[`docker/Dockerfile`](../docker/Dockerfile) mit `--network=none`.
+- Für den automatischen Bezug von `python-runtime.tar` aus dem privaten Release (`kv8-wsl2-pilot-2026-12-11`) einmalig `gh auth login` ausführen oder das Asset manuell aus dem [GitHub-Release](https://github.com/Mikey-18/ADE-Gruppe-4/releases/tag/kv8-wsl2-pilot-2026-12-11) unter `.ade/Pakete/python-runtime.tar` ablegen.
+- Nur Pakete vorab laden/prüfen: `python ade.py einrichten --pakete "D:\ADE-Pakete" --nur-pakete`.
+- Bereits vorhandenes kompatibles Image direkt nutzen: `python ade.py einrichten --image NAME_ODER_ID`.
 
-```powershell
-python ade.py einrichten --pakete "D:\ADE-Pakete" --nur-pakete
-python ade.py einrichten --pakete "D:\ADE-Pakete" --basis "D:\ADE-Daten"
-```
+---
 
-| Datei | Inhalt | Download |
-|---|---|---:|
-| `python-runtime.tar` | DuckDB 2.0.1, PySpark 4.0.1, PyArrow 20.0.0 und Abhängigkeiten | 687,74 MB |
-| `ubuntu-root.tar.xz` | Ubuntu 24.04 für AMD64 mit Python 3.12 und XZ | 227,21 MB |
-| `java.tgz` | Temurin OpenJDK 17 | 193,63 MB |
+## 5. Typische Probleme & schnelle Lösungen
 
-Der [Docker-Bauplan](../docker/Dockerfile) benötigt BuildKit. Der Build läuft ohne Paketinstallation über das Netz. Die Einrichtung prüft die Softwareversionen, Zeitzone, XZ und den Schreibzugriff im Zielordner. Auf einem Rechner mit kompatiblem ADE-Image kann `python ade.py einrichten --image NAME_ODER_ID` den Neubau ersetzen. Bei gesetzter Umgebungsvariable `ADE_IMAGE` hat diese Vorrang vor der gespeicherten Image-ID. Ebenso hat `ADE_BASIS` Vorrang vor der gespeicherten Basis.
-
-**Bei knappem Host-RAM** zuerst nur `python ade.py einrichten --nur-pakete` ausführen. Beim Neubau muss Docker zusätzlich zum laufenden Linux-Gast gut 1,1 GB Build-Kontext verarbeiten. Auch bei einer RAM-Obergrenze von 12 GiB braucht der Windows-Host freie Kapazität. Bei Abbruch während „transferring context“ zuerst andere speicherintensive Arbeiten abschließen und denselben Einrichtungsbefehl erneut ausführen. Bereits geprüfte Pakete bleiben im Cache. Die lokale Konfiguration wird erst nach erfolgreicher Image-Prüfung gespeichert.
-
-## 4. Kleiner Docker-Test
-
-```powershell
-python ade.py test sparsam
-```
-
-Zunächst werden zwei mitgelieferte KV8-Proben lokal komprimiert und im Container wieder nach Parquet umgewandelt. Anschließend prüfen beide Systeme dieselben Referenzdateien. Ein erfolgreicher Test meldet je System 802 Zeilen für `klein`, 7 für `kontrolle`, 10 für `grenzen` und 7 für `zeit`. Die sieben Kontrollzeilen gruppieren acht einzelne Fahrthaltfälle. `python ade.py test verteilt` startet dafür drei echte Spark-Worker. Die CPU ist bei den Funktionstests gedrosselt.
-
-Für die erste Messung im [Messplan](Messplan.md) einen Auftrag auswählen. Ein Start ohne Argumente, `plan`, `pruefen` und `lauf … --plan` führen keine Vergleichsmessung aus.
-
-**Optionale Fachprüfung unter Linux.** Wer bereits Python 3.12 mit DuckDB 2.0.1, PyArrow 20.0.0, PySpark 4.0.1 sowie Java 17 und XZ hat, kann `python3 tests/fachtest.py` ausführen. Dieser [kleine Test](../tests/fachtest.py) rechnet die SQL-Abfragen mit je einem Thread bzw. Spark-Slot direkt auf den Beispieldaten durch. Für den Leistungsvergleich gelten weiterhin die definierten Docker-Läufe.
-
-## 5. Typische Probleme
-
-| Beobachtung | Vorgehen |
+| Beobachtung | Lösung |
 |---|---|
-| GitHub meldet `404` oder `repository not found` | Konto und angenommene Einladung prüfen. Der Paketdownload braucht ebenfalls Lesezugriff. |
-| Docker ist nicht erreichbar | Desktop starten, Linux-Container und den lokalen Kontext mit `docker context ls` prüfen. Danach den Befehl wiederholen. |
-| Ordner kann nicht eingebunden werden | Lokales beschreibbares Verzeichnis ohne Komma wählen. Pfade mit Leerzeichen in Anführungszeichen setzen. |
-| Speicherprüfung stoppt den Lauf | Freien RAM und Platz im gewählten Datenordner und auf dem Docker-Datenträger prüfen. Nach Freigabe mit demselben Befehl fortfahren. |
-| Unterbrochene Internetverbindung | Den Befehl erneut ausführen. Unvollständige Downloads liegen als `.partial` vor und werden fortgesetzt. |
-| Quellstand oder Image hat sich während des Laufs geändert | Passenden Git-Stand und ursprüngliches Image wiederherstellen oder mit einer anderen Rundennummer eine getrennte Messung beginnen. |
-| Der Aufruf meldet „bereits abgeschlossen“ | `python ade.py vergleich` aufrufen. Für eine weitere Messung `--runde 2` verwenden. |
-| Das Profil weicht ab | Laufordner sichern, SQL, Eingabe-Hash und betroffenen Betriebstag vergleichen. Laufzeiten erst nach übereinstimmenden Ergebnissen werten. |
-
-Der [PDF-Bericht](ADE-KV8-Skalierung.pdf) protokolliert den ursprünglichen Arbeitsplatz. Für einen frischen Klon gelten die hier beschriebenen Einstiegspunkte. Die früheren absoluten Laufwerkspfade im Bericht gelten nur für das Referenzsystem.
+| `python` wird unter Windows/Linux nicht gefunden | Windows: `py -3 ade.py demo` oder `.\Start.cmd`. Linux/macOS: `python3 ade.py demo` oder `./start.sh`. |
+| Docker ist nicht erreichbar | Docker Desktop öffnen, auf **Linux-Container** achten, kurz warten bis die Engine bereit ist, dann Befehl wiederholen. |
+| `verteilt` meldet zu wenig vCPU/RAM | In Docker Desktop unter *Settings → Resources* (bzw. `.wslconfig`) mindestens 8 vCPU / 12 GiB zuweisen – oder im Modus `sparsam` testen (`python ade.py demo`). |
+| Ordner kann nicht eingebunden werden | Lokales beschreibbares Verzeichnis ohne Komma im Pfad wählen; Pfade mit Leerzeichen in Anführungszeichen setzen. |
+| Speicherprüfung stoppt einen großen Messlauf (`lauf`) | Mindestens 35 GiB freien Platz auf dem Datenlaufwerk sicherstellen (oder `--rollierend` für `monat`/`jahr` nutzen) und mit demselben Befehl fortsetzen. |
+| Unterbrochene Internetverbindung beim Archivdownload | Denselben Befehl erneut ausführen – unvollständige Downloads (`.partial`) werden automatisch fortgesetzt. |
+| Der Aufruf meldet „bereits abgeschlossen“ | `python ade.py vergleich` zeigt die Übersicht; für eine neue unabhängige Wiederholung `--runde 2` angeben. |
+| Das Profil weicht zwischen DuckDB und Spark ab | Laufordner sichern, ausgeführte SQL-Dateien, Eingabe-Hashes und betroffenen Betriebstag vergleichen. Laufzeiten erst nach 100 % Übereinstimmung werten. |

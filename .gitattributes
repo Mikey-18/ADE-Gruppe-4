@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+*.sh text eol=lf
+*.png binary
 *.parquet binary
 *.pdf binary
 *.raw -text

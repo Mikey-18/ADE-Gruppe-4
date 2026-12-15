@@ -8,8 +8,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-if sys.version_info < (3, 11):
-    sys.exit("Dieses Projekt benötigt Python 3.11 oder neuer.")
+if sys.version_info < (3, 9):
+    sys.exit("Dieses Projekt benötigt Python 3.9 oder neuer.")
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 CODE = HERE / "Skalierung"
@@ -22,11 +22,18 @@ from dockerjobs import BUDGETS
 def parse(argv=None):
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = cli.add_subparsers(dest="action", title="Befehle")
+    demo = sub.add_parser("demo", help="Ein-Befehl-Demo: Offline-Prüfung, automatisches Setup und Live-Vergleich")
+    demo.add_argument("--modus", choices=BUDGETS, default="sparsam",
+                      help="Ressourcenmodus für den Live-Test (verteilt startet 3 echte Spark-Worker)")
+    demo.add_argument("--ohne-docker", action="store_true", help="Nur Offline-Referenzprüfung und Unit-Tests")
+    demo.add_argument("--basis", type=Path, help="Optionaler SSD-Datenordner (standardmäßig .ade im Projekt)")
     sub.add_parser("plan", help="Datenfenster, freie Kapazität und offene Versuche, ohne Download")
     sub.add_parser("pruefen", help="Wochenreferenz und lokale Tests ohne Docker und Internet")
     setup = sub.add_parser("einrichten", help="Lokales Laufzeit-Image bauen, keine Verkehrsarchive laden")
     setup.add_argument("--basis", type=Path, help="SSD-Ordner, standardmäßig .ade im Projekt")
-    setup.add_argument("--pakete", type=Path, help="Ordner für die drei Installationspakete")
+    setup.add_argument("--pakete", type=Path, help="Ordner für die drei Offline-Installationspakete")
+    setup.add_argument("--offline-pakete", action="store_true",
+                       help="Bau aus den drei SHA-256-geprüften Offline-Paketen erzwingen")
     setup.add_argument("--nur-pakete", action="store_true", help="Nur Pakete beschaffen und prüfen")
     setup.add_argument("--image", help="Bereits vorhandenes, kompatibles ADE-Image prüfen und verwenden")
     test = sub.add_parser("test", help="Kleine Docker-Prüfung mit mitgelieferten Daten")
@@ -78,12 +85,22 @@ def main(argv=None):
             print(f"{key:12}" + "".join(f"{cell(m):>18}" for m in BUDGETS))
         print("\nJe Rechner und Variante getrennt messen. Kein Messlauf gestartet.")
         return 0
+    if a.action == "demo":
+        env = {"ADE_BASIS": str(a.basis.expanduser().resolve())} if a.basis else {}
+        args = ["--modus", a.modus]
+        if a.ohne_docker:
+            args.append("--ohne-docker")
+        if a.basis:
+            args += ["--basis", a.basis.expanduser().resolve()]
+        return child("demo.py", *args, extra_env=env)
     if a.action == "einrichten":
         # Der Unterprozess lädt Pfade und Konfiguration genau einmal, nach Auswahl des Zielordners.
         env = {"ADE_BASIS":str(a.basis.expanduser().resolve())} if a.basis else {}
         args = []
         if a.pakete:
             args += ["--pakete", a.pakete.expanduser().resolve()]
+        if a.offline_pakete:
+            args.append("--offline-pakete")
         if a.image:
             args += ["--image", a.image]
         if a.nur_pakete:

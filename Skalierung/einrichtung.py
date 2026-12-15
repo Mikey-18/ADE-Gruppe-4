@@ -70,9 +70,22 @@ def build(folder):
             except OSError:
                 shutil.copyfile(folder / name, stage / name)
         shutil.copyfile(BUILD / "Dockerfile", stage / "Dockerfile")
-        print("Baue das Linux-Image. Dieser Schritt lädt keine Verkehrsdaten.", flush=True)
+        print("Baue das Linux-Image aus den geprüften Offline-Paketen. Keine Verkehrsdaten werden geladen.", flush=True)
         subprocess.run(DOCKER + ["build", "--platform=linux/amd64", "--network=none", "--load",
                                   "--build-arg", f"ADE_UID={uid}", "-t", TAG, str(stage)], check=True)
+    return resolve_image(TAG)
+
+
+def build_standard():
+    """Standard-Build ohne GitHub-CLI und private Release-Pakete (funktioniert auf amd64 und arm64)."""
+    uid = os.getuid() if hasattr(os, "getuid") and os.getuid() > 0 else 1699
+    check(disk_free(BASE) > 2 * GiB, f"Zu wenig Speicherplatz für die Einrichtung auf {BASE}.")
+    with tempfile.TemporaryDirectory(prefix="ade-build-", dir=BASE) as tmp:
+        stage = Path(tmp)
+        shutil.copyfile(BUILD / "Dockerfile.standard", stage / "Dockerfile")
+        print("Baue das Linux-Image (Ubuntu 24.04, Python 3.12, Java 17, DuckDB 2.0.1, Spark 4.0.1, PyArrow 20.0.0) ...", flush=True)
+        print("Dieser einmalige Build benötigt keine GitHub-Anmeldung und lädt keine Verkehrsarchive.", flush=True)
+        subprocess.run(DOCKER + ["build", "--load", "--build-arg", f"ADE_UID={uid}", "-t", TAG, str(stage)], check=True)
     return resolve_image(TAG)
 
 
@@ -93,6 +106,8 @@ Path('/ziel/test').write_text('ok')
 print('Python',sys.version.split()[0], 'Java 17, DuckDB',duckdb.__version__,'Spark',pyspark.__version__,'PyArrow',pyarrow.__version__)
 """
     with tempfile.TemporaryDirectory(prefix="ade-probe-", dir=BASE) as tmp:
+        if os.name != "nt":
+            os.chmod(tmp, 0o777)
         argv = DOCKER + ["run", "--rm", "--pull=never", "--network=none", "--user", "ade",
                          "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
                          "--cpus=1", "--memory=512m", "--memory-swap=512m",
@@ -111,16 +126,24 @@ def setup(args):
         print("Nur die Pakete geprüft. Kein Docker-Start, keine Konfigurationsänderung.")
         return
     check(not (args.pakete and args.image), "Entweder --image oder --pakete angeben.")
+    offline_requested = bool(args.pakete or getattr(args, "offline_pakete", False))
+    offline_present = all((folder / name).is_file() for name in PACKAGES)
+    use_offline = not args.image and (offline_requested or offline_present)
     with lock("aktiv"):
         guard(2, reserve=1)
-        machine = server(start=True)
+        machine = server(start=True, require_amd64=use_offline)
         guard(2, reserve=1)
-        print("Docker", machine["docker"], machine["kernel"], machine["vcpus"], "vCPU,", round(machine["ram_B"]/GiB, 1), "GiB")
-        img = resolve_image(args.image) if args.image else build(obtain(folder))
+        print("Docker", machine["docker"], machine["kernel"], machine["vcpus"], "vCPU,", round(machine["ram_B"]/GiB, 1), "GiB", f"({machine['arch']})")
+        if args.image:
+            img = resolve_image(args.image)
+        elif use_offline:
+            img = build(obtain(folder))
+        else:
+            img = build_standard()
         probe(img)
         save(SETTINGS, {"basis": str(BASE), "image": img})
         print("Einrichtung abgeschlossen. Image-ID", img)
-        print("Nächster Schritt: python ade.py test sparsam")
+        print("Nächster Schritt: python ade.py test sparsam  (oder direkt: python ade.py demo)")
 
 
 if __name__ == "__main__":
@@ -130,6 +153,7 @@ if __name__ == "__main__":
     parser.add_argument("--pakete")
     parser.add_argument("--image")
     parser.add_argument("--nur-pakete", action="store_true")
+    parser.add_argument("--offline-pakete", action="store_true")
     try:
         setup(parser.parse_args())
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:

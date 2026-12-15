@@ -27,9 +27,17 @@ WINDOWS = {
 }
 GiB = 1 << 30
 
+def sha_stream(fileobj):
+    if hasattr(hashlib,"file_digest"):
+        return hashlib.file_digest(fileobj,"sha256").hexdigest()
+    digest=hashlib.sha256()
+    for chunk in iter(lambda: fileobj.read(1<<20),b""):
+        digest.update(chunk)
+    return digest.hexdigest()
+
 def sha(path):
     with open(path,"rb") as f:
-        return hashlib.file_digest(f,"sha256").hexdigest()
+        return sha_stream(f)
 
 def read(path):
     return json.loads(Path(path).read_bytes())

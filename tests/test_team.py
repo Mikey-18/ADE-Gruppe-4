@@ -162,6 +162,12 @@ class Team(unittest.TestCase):
         for file in ("arbeit.py","teilstand.sql","profil.sql","zeit.py","aufbereitung.py","inventar.json"):
             self.assertEqual(quellen.sha(REPO/"Skalierung"/file),frozen[file],file)
 
+    def test_demo_cli_and_sha_stream(self):
+        with patch("ade.child",return_value=0) as call:
+            self.assertEqual(ade.main(["demo","--modus","verteilt","--ohne-docker"]),0)
+            call.assert_called_once_with("demo.py","--modus","verteilt","--ohne-docker",extra_env={})
+        self.assertEqual(quellen.sha_stream(io.BytesIO(b"abc")),hashlib.sha256(b"abc").hexdigest())
+
 
 if __name__=="__main__":
     unittest.main()

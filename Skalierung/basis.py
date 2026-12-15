@@ -24,33 +24,73 @@ def command(argv, timeout=60):
     return subprocess.check_output(argv, encoding="utf-8", errors="replace", timeout=timeout).strip()
 
 
-def server(start=False):
+def _inspect_endpoint():
+    if os.environ.get("DOCKER_HOST") and not CONTEXT:
+        return os.environ["DOCKER_HOST"]
+    return command(DOCKER + ["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"])
+
+
+def server(start=False, require_amd64=False):
+    global CONTEXT
     if not shutil.which("docker"):
         raise RuntimeError("Docker fehlt. Benötigt werden Docker Desktop mit Linux-Containern oder Docker Engine.")
-    endpoint = (os.environ.get("DOCKER_HOST") if not CONTEXT else None) or command(
-        DOCKER + ["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"])
+    try:
+        endpoint = _inspect_endpoint()
+    except (subprocess.SubprocessError, OSError):
+        if not os.environ.get("ADE_DOCKER_CONTEXT") and CONTEXT:
+            CONTEXT = ""
+            DOCKER[:] = ["docker"]
+            endpoint = _inspect_endpoint()
+        else:
+            raise
     check(endpoint.startswith(("npipe://", "unix://")), "Die Messung benötigt einen lokalen Docker-Kontext.")
     probe = DOCKER + ["info", "--format",
         "{{.ServerVersion}}|{{.KernelVersion}}|{{.NCPU}}|{{.MemTotal}}|{{.OSType}}|{{.Architecture}}"]
     try:
         version = subprocess.check_output(probe, encoding="utf-8", stderr=subprocess.PIPE, timeout=25).strip()
     except (subprocess.SubprocessError, OSError) as exc:
-        if start and os.name == "nt" and CONTEXT == "desktop-linux":
-            subprocess.run(["docker", "desktop", "start", "--timeout", "150"], check=True, timeout=180)
-            return server(False)
-        raise RuntimeError("Docker läuft nicht oder ist nicht erreichbar. Docker starten und den Kontext prüfen.") from exc
+        if start and os.name == "nt" and CONTEXT in ("desktop-linux", ""):
+            print("Docker Desktop läuft noch nicht – starte Docker Desktop (kann bis zu 2 Minuten dauern) ...", flush=True)
+            try:
+                subprocess.run(["docker", "desktop", "start", "--timeout", "150"], check=True, timeout=180)
+            except (subprocess.SubprocessError, OSError) as start_exc:
+                raise RuntimeError(
+                    "Docker Desktop konnte nicht automatisch gestartet werden. "
+                    "Bitte Docker Desktop manuell starten, kurz warten und den Befehl erneut ausführen."
+                ) from start_exc
+            print("Warte auf Docker Linux-Engine ...", flush=True)
+            deadline = time.monotonic() + 90
+            while time.monotonic() < deadline:
+                try:
+                    return server(False, require_amd64=require_amd64)
+                except RuntimeError:
+                    time.sleep(3)
+        raise RuntimeError(
+            "Docker läuft nicht oder die Linux-Engine ist noch nicht bereit. "
+            "Bitte Docker Desktop öffnen (ggf. Hinweise/WSL-2-Status prüfen) und den Befehl wiederholen."
+        ) from exc
     ver, kernel, cores, mem, platform, arch = version.split("|")
-    check(platform == "linux" and arch in ("x86_64", "amd64"),
-          "Das festgelegte Laufzeitpaket benötigt Linux-Container auf x86-64.")
-    if os.name == "nt":
-        check("wsl2" in kernel.lower(), "In Docker Desktop das WSL-2-Backend für Linux-Container wählen.")
+    check(platform == "linux",
+          "Die Laufzeitumgebung benötigt Linux-Container (in Docker Desktop auf Linux-Container umschalten).")
+    if require_amd64:
+        check(arch in ("x86_64", "amd64"),
+              "Die offline geprüften Referenzpakete benötigen Linux-Container auf x86-64. "
+              "Ohne --offline-pakete baut 'python ade.py einrichten' automatisch ein Standard-Image.")
+    else:
+        check(arch in ("x86_64", "amd64", "aarch64", "arm64"),
+              f"Nicht unterstützte Container-Architektur: {arch}.")
+    if os.name == "nt" and "wsl2" not in kernel.lower():
+        print("Hinweis: Docker läuft ohne WSL-2-Backend. Für Referenzmessungen wird WSL 2 empfohlen.", flush=True)
     return dict(kernel=kernel, docker=ver, vcpus=int(cores), ram_B=int(mem), arch=arch)
 
 
 def resolve_image(ref):
     check(bool(ref) and not ref.startswith("-") and not any(c.isspace() for c in ref), "Image-Bezeichnung prüfen.")
     try:
-        return command(DOCKER + ["image", "inspect", "--format", "{{.Id}}", ref])
+        return subprocess.check_output(
+            DOCKER + ["image", "inspect", "--format", "{{.Id}}", ref],
+            encoding="utf-8", errors="replace", stderr=subprocess.DEVNULL, timeout=30,
+        ).strip()
     except subprocess.CalledProcessError as exc:
         raise RuntimeError("Das Laufzeit-Image fehlt. Zuerst python ade.py einrichten ausführen.") from exc
 

@@ -30,8 +30,12 @@ def scratch():
                          *vol,"--user","0:0","--entrypoint","/bin/bash",IMG,"-ec","chown ade /scratch"])
         yield vol
     finally:
-        rm=quiet(DOCKER+["volume","rm",name])
-        if rm.returncode:print("Temporäres Volume verblieben:",name,flush=True)
+        for attempt in range(3):
+            rm=quiet(DOCKER+["volume","rm",name])
+            if rm.returncode==0:break
+            if attempt<2:time.sleep(1)
+        else:
+            print("Temporäres Volume verblieben:",name,flush=True)
 
 def standalone(spec,inp,out,mini=False):
     """Echtes Spark Standalone nur im Modus mit drei Workern. Keine veröffentlichten Ports."""

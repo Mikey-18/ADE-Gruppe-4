@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import time
 import os
+import uuid
 from quellen import ROOT,HERE,sha,save,read,fetch,window,ARCH,check
 from basis import base,IMG,INPUT,LOG,bind,guard,logged,environment,lock
 
@@ -33,7 +34,7 @@ def prepare(row,speed="6M"):
     tmp.mkdir(parents=True)
     parser=sha(HERE/"aufbereitung.py")
     log=LOG/f"Parquet-{day}-{time.time_ns()}.log"
-    cmd=base(f"ade-projektion-{os.getpid()}",2,3)+bind(file,"/archiv.xz")+bind(tmp,"/ziel",False)
+    cmd=base(f"ade-projektion-{uuid.uuid4().hex[:10]}",2,3)+bind(file,"/archiv.xz")+bind(tmp,"/ziel",False)
     cmd+=["--entrypoint","python3",IMG,"-u","/code/aufbereitung.py",day,str(row["raw_bytes"])]
     print(day,"XZ -> Parquet gestartet",log.name,flush=True)
     wall=logged(cmd,log)
