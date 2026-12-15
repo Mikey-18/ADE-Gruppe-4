@@ -1,6 +1,6 @@
 # Architektur, Code-Ablauf & Erklär-Leitfaden
 
-[Zur Startseite](../README.md) · [Einrichtung & Fehlerhilfe](Start.md) · [Messmethode](Methode.md) · [Messplan](Messplan.md)
+[Zur Startseite](../README.md) · [Erkenntnisse & Entscheidungsregel](Erkenntnisse.md) · [Einrichtung & Fehlerhilfe](Start.md) · [Messmethode](Methode.md) · [Messplan](Messplan.md)
 
 Dieses Dokument erklärt Schritt für Schritt, **wie die Anwendung aufgebaut ist**, **was intern bei jedem Schritt passiert** und **wie sich die zentralen Big-Data-Fragen (Skalierung, Partitionierung, Spilling, Fehlertoleranz)** anhand des Codes und der Messwerte nachvollziehen lassen.
 
@@ -98,10 +98,11 @@ Beide Engines erhalten in `Skalierung/arbeit.py` dieselben Hardware-Grenzen:
 | `gross` | 1 × 6 vCPU, 9 GiB RAM | `threads=6`, `memory_limit=4992MiB`, Spill bis 24 GiB | `local[6]`, `4992m` Heap, 96 Shuffle-Partitionen, AQE |
 | `verteilt` | 3 × 2 vCPU, je 3 GiB RAM | 3 parallele Container (Dateien reihum verteilt) + 1 Merge-Container | Echtes **Spark Standalone**: 1 Master/Driver (`master`) + 3 Worker (`arbeit1..3`) im isolierten Docker-Netz |
 
-### Warum war DuckDB im Wochenlauf 8,4× schneller?
-- **Ausführungsplan:** Laut den mitgelieferten Plänen unter `Nachweis/woche-sparsam-r01/` gruppiert DuckDB per **vektorisierter Hash-Aggregation** in C++, während Spark SQL für den 7-Spalten-Gruppierungsschlüssel **Sort-based Aggregation + Shuffle** (1,98 GB Shuffle-Daten über 288 Tasks) sowie JVM-/Serialisierungskosten durchläuft.
-- **Konfiguration gegen Abstürze (Hinweis aus dem Projektgespräch):** Durch `preserve_insertion_order=false`, explizites `memory_limit` und `temp_directory` auf SSD stürzt DuckDB bei knappem RAM nicht ab, sondern lagert kontrolliert aus (`568 MB` Spill in der Referenzwoche).
-- **Wann kippt der Vorteil Richtung Spark?** Sobald Daten oder parallele Rechenlast die Kapazität **eines einzelnen Knotens** (RAM/CPU/SSD) überschreiten oder **automatische Fehlertoleranz im Cluster** erforderlich ist – denn bei DuckDB muss das Steuerskript die Verteilung auf mehrere Instanzen selbst übernehmen und kennt keinen automatischen Task-Retry.
+### Warum war DuckDB im Wochenlauf 6,5× bis 8,4× schneller?
+- **Ausführungsplan-Beweis (`SortAggregate` vs. `HASH_GROUP_BY`):** In [`2024-07-15-plan.txt`](../Nachweis/woche-sparsam-r01/Teilstaende/block-0001/spark/prozess/2024-07-15-plan.txt) wählt Spark SQL wegen der String-Aggregationen `min(mode)`, `min(src)` und `max(src)` kein `HashAggregate`, sondern **`SortAggregate` mit zwei vollständigen Sortierläufen** über bis zu 59,9 Mio. Zeilen/Tag + ~2 GB Shuffle + ~3 GB Disk-Spill. DuckDB führt dagegen in [`2024-07-15-plan.json`](../Nachweis/woche-sparsam-r01/Teilstaende/block-0001/duck/prozess/2024-07-15-plan.json) ein vektorisiertes C++-`HASH_GROUP_BY` ohne Shuffle aus.
+- **Skalierung auf derselben Hardware (15.12.2026, Ryzen 7 5800X):** Von `sparsam` (2 vCPU) auf `gross` (6 vCPU) skaliert **Spark (2,17×: 1.100,7 s → 506,3 s)** prozentual etwas besser als **DuckDB (1,98×: 154,2 s → 77,8 s)**. Bei `verteilt` (3 × 2 vCPU) spart DuckDB durch kleinere Dateiblöcke pro Container das komplette SSD-Spilling (0 MB statt 2.668 MB bei `gross`), während bei Spark der 3-Worker-Cluster-Start auf einem PC mehr Overhead verursacht (`686,1 s` inkl. Start vs. `586,8 s` bei `gross`).
+- **Konfiguration gegen Abstürze (Hinweis aus dem Projektgespräch):** Durch `preserve_insertion_order=false`, explizites `memory_limit` und `temp_directory` auf SSD stürzt DuckDB bei knappem RAM nicht ab, sondern lagert kontrolliert aus (`546–568 MB` bei `sparsam`, `2.668 MB` bei `gross`).
+- **Wann kippt der Vorteil Richtung Spark?** Eine vollständige Analyse mit Hochrechnung (1 Woche bis 6 Jahre / 57,1 TB) und allen 4 Kipppunkten (inkl. globaler Joins aus der DB-Anschlussanalyse, Scale-Out auf physische Knoten, HDFS/S3 und Fehlertoleranz) steht in **[Erkenntnisse.md](Erkenntnisse.md)**.
 
 ---
 

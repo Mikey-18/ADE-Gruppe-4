@@ -15,6 +15,7 @@ import webbrowser
 from quellen import HERE, REPO, ROOT, WINDOWS, read
 
 REFERENCE = REPO / "Nachweis" / "woche-sparsam-r01"
+MODE_SERIES = REPO / "Nachweis" / "woche-modi-2026-12-15"
 DEFAULT_OUT = REPO / "Ergebnisbericht.html"
 
 
@@ -102,6 +103,23 @@ def load_reference():
     }
 
 
+def load_mode_series():
+    series = []
+    if not MODE_SERIES.is_dir():
+        return series
+    labels = {
+        "sparsam": ("sparsam", "1 × 2 vCPU, 3 GiB"),
+        "gross": ("gross", "1 × 6 vCPU, 9 GiB"),
+        "verteilt": ("verteilt", "3 × 2 vCPU, je 3 GiB"),
+    }
+    for key in ("sparsam", "gross", "verteilt"):
+        path = MODE_SERIES / f"woche-{key}-r01-ergebnis.json"
+        if path.is_file():
+            rec = read(path)
+            series.append({"key": key, "label": labels[key][0], "budget": labels[key][1], "rec": rec})
+    return series
+
+
 def load_latest_demo(base_root=ROOT, demo_dir=None):
     target = Path(demo_dir) if demo_dir else None
     if target is None:
@@ -174,7 +192,7 @@ def file_link(path, label=None):
     return f'<a href="{html.escape(p.as_uri())}">{html.escape(text)}</a>'
 
 
-def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht"):
+def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabgabe-Bericht"):
     res = ref_data["result"]
     duck = res["messung"]["duck"]
     spark = res["messung"]["spark"]
@@ -263,13 +281,65 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
         </section>
         """
 
-    # Sektion 2: Wochenreferenz + Tagesverlauf + eigene Vollmessungen
+    # Sektion 2: 3-Modi-Wochenvergleich (Ryzen 7 5800X, 15.12.2026) + Referenz (Ryzen 7 7800X3D)
+    mode_series_block = ""
+    if mode_series:
+        max_series = max(
+            max(item["rec"]["messung"]["duck"]["sql_s"], item["rec"]["messung"]["spark"]["sql_s"])
+            for item in mode_series
+        )
+        s_bars = []
+        s_rows = []
+        base_d = next((i["rec"]["messung"]["duck"]["sql_s"] for i in mode_series if i["key"] == "sparsam"), None)
+        base_s = next((i["rec"]["messung"]["spark"]["sql_s"] for i in mode_series if i["key"] == "sparsam"), None)
+        for item in mode_series:
+            dm = item["rec"]["messung"]["duck"]
+            sm = item["rec"]["messung"]["spark"]
+            fac = sm["sql_s"] / dm["sql_s"]
+            sp_d = f" · Speedup {de(base_d / dm['sql_s'])}×" if base_d and item["key"] != "sparsam" else ""
+            sp_s = f" · Speedup {de(base_s / sm['sql_s'])}×" if base_s and item["key"] != "sparsam" else ""
+            s_bars.append(
+                bar_html(
+                    f"DuckDB · {item['label']}", dm["sql_s"], max_series, "#D62305",
+                    f"{item['budget']} · Spill {de(dm['spill_kumuliert_B']/1e6, 0)} MB{sp_d}",
+                )
+            )
+            s_bars.append(
+                bar_html(
+                    f"Spark SQL · {item['label']}", sm["sql_s"], max_series, "#64378C",
+                    f"{item['budget']} · Spill {de(sm['spill_kumuliert_B']/1e6, 0)} MB · Shuffle {de(sm['shuffle_write_B']/1e6, 0)} MB{sp_s}",
+                )
+            )
+            s_rows.append(
+                f"<tr><td><strong>{html.escape(item['label'])}</strong></td>"
+                f"<td>{html.escape(item['budget'])}</td>"
+                f"<td class=\"num\"><strong>{de(dm['sql_s'])} s</strong></td>"
+                f"<td class=\"num\">{de(dm['mit_start_s'])} s</td>"
+                f"<td class=\"num\">{de(dm['spill_kumuliert_B']/1e6, 1)} MB</td>"
+                f"<td class=\"num\"><strong>{de(sm['sql_s'])} s</strong></td>"
+                f"<td class=\"num\">{de(sm['mit_start_s'])} s</td>"
+                f"<td class=\"num\">{de(sm['spill_kumuliert_B']/1e6, 0)} / {de(sm['shuffle_write_B']/1e6, 0)} MB</td>"
+                f"<td class=\"num\"><strong>{de(fac)}×</strong></td></tr>"
+            )
+        mode_series_block = (
+            '<h3>Vollständiger 3-Modi-Vergleich auf derselben Maschine (15.12.2026 · AMD Ryzen 7 5800X · 16 vCPU / 15,6 GiB)</h3>'
+            '<div class="bars">' + "".join(s_bars) + '</div>'
+            '<div class="table-wrap"><table><thead><tr>'
+            '<th>Modus</th><th>Budget</th><th class="num">DuckDB SQL</th><th class="num">DuckDB inkl. Start</th>'
+            '<th class="num">DuckDB Spill</th><th class="num">Spark SQL</th><th class="num">Spark inkl. Start</th>'
+            '<th class="num">Spark Spill / Shuffle</th><th class="num">Faktor</th>'
+            '</tr></thead><tbody>' + "".join(s_rows) + '</tbody></table></div>'
+            '<p class="hint">Alle drei Modi erzeugten exakt dieselben 9.395 Profilzeilen (SHA-256 <code>439b47b8…</code>). '
+            'Skalierung von 2 auf 6 Kerne: DuckDB <strong>1,98×</strong>, Spark SQL <strong>2,17×</strong> (<code>gross</code>) bzw. <strong>2,07×</strong> (<code>verteilt</code>). '
+            'Bei <code>verteilt</code> entfiel DuckDBs SSD-Spill komplett (0,0 MB statt 2.668,5 MB bei <code>gross</code>); bei Spark kostet der 3-Worker-Clusterstart auf 1 PC +154 s Overhead gegenüber +81 s lokal.</p>'
+        )
+
     max_week = max(duck["sql_s"], spark["sql_s"])
     week_bars = (
         '<div class="bars">'
-        + bar_html("DuckDB 2.0.1", duck["sql_s"], max_week, "#D62305",
+        + bar_html("DuckDB 2.0.1 (Referenz)", duck["sql_s"], max_week, "#D62305",
                    f"Phase 1 Teilstände: {de(duck['teil_s'])} s · Phase 2 Profil: {de(duck['profil_s'])} s")
-        + bar_html("Spark SQL 4.0.1", spark["sql_s"], max_week, "#64378C",
+        + bar_html("Spark SQL 4.0.1 (Referenz)", spark["sql_s"], max_week, "#64378C",
                    f"Phase 1 Teilstände: {de(spark['teil_s'])} s · Phase 2 Profil: {de(spark['profil_s'])} s")
         + "</div>"
     )
@@ -304,7 +374,7 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
                 f"<td>{file_link(folder, folder.name)}</td></tr>"
             )
         local_runs_block = (
-            "<h3>Eigene abgeschlossene Vollmessungen auf diesem Rechner</h3>"
+            "<h3>Eigene abgeschlossene Vollmessungen auf diesem Rechner (<code>.ade/Skalierung/Ergebnisse</code>)</h3>"
             '<div class="table-wrap"><table><thead><tr>'
             "<th>Fenster</th><th>Modus</th><th class=\"num\">Runde</th><th class=\"num\">Meldungen</th>"
             "<th class=\"num\">DuckDB</th><th class=\"num\">Spark SQL</th><th class=\"num\">Faktor</th>"
@@ -312,7 +382,7 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
             "</tr></thead><tbody>" + "".join(l_rows) + "</tbody></table></div>"
         )
 
-    # Sektion 3: Verkehrsmittel + HTM Beispiel
+    # Sektion 4: Verkehrsmittel + HTM Beispiel
     mode_rows = []
     for mode, v in ref_data["modes"]:
         mq30 = pct(v["tp30"], v["fn30"])
@@ -349,12 +419,13 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
         file_link(p, label)
         for p, label in [
             (REPO / "README.md", "README.md"),
-            (REPO / "docs" / "Architektur_und_Ablauf.md", "Architektur & Erklärung"),
+            (REPO / "docs" / "Erkenntnisse.md", "Erkenntnisse & Entscheidungsregel"),
+            (REPO / "docs" / "Architektur_und_Ablauf.md", "Architektur & Code-Erklärung"),
             (REPO / "docs" / "ADE-KV8-Skalierung.pdf", "PDF-Bericht"),
             (HERE / "teilstand.sql", "teilstand.sql"),
             (HERE / "profil.sql", "profil.sql"),
             (REFERENCE / "profil.csv", "Alle 9.395 Profilzeilen (CSV)"),
-            (REFERENCE / "messungen.csv", "Einzelmessungen (CSV)"),
+            (MODE_SERIES / "Vergleich.csv", "3-Modi-Messreihe (CSV)"),
         ]
         if p.exists()
     )
@@ -438,9 +509,20 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
   }}
   .chk strong {{ display: block; color: var(--green); font-size: 13px; }}
   .chk span {{ font-size: 12.5px; color: var(--muted); }}
+  .insights {{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 12px 0;
+  }}
+  .ibox {{
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #FAFBFD;
+  }}
+  .ibox.duck {{ border-left: 4px solid var(--red); }}
+  .ibox.spark {{ border-left: 4px solid var(--violet); }}
+  .ibox.bigdata {{ border-left: 4px solid var(--green); }}
+  .ibox h4 {{ margin: 0 0 6px; font-size: 14.5px; }}
+  .ibox p {{ margin: 0; font-size: 13.5px; color: var(--muted); }}
   .bars {{ display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }}
   .bar-row {{
-    display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; gap: 12px;
+    display: grid; grid-template-columns: 260px 1fr 90px; align-items: center; gap: 12px;
   }}
   @media (max-width: 680px) {{
     .bar-row {{ grid-template-columns: 1fr; gap: 4px; }}
@@ -510,12 +592,12 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
     <div class="kpi accent-green">
       <div class="lbl">Korrektheitsprüfung</div>
       <div class="val">{de(res['profile_rows'], 0)} Zeilen</div>
-      <div class="sub">100 % identisch (DuckDB == Spark SQL) · {de(cnt['stops'], 0)} Fahrthalte</div>
+      <div class="sub">100 % identisch über alle Modi &amp; Rechner · {de(cnt['stops'], 0)} Fahrthalte</div>
     </div>
     <div class="kpi accent-red">
-      <div class="lbl">SQL-Laufzeit (2 vCPU / 3 GiB)</div>
-      <div class="val">{de(factor)}× schneller</div>
-      <div class="sub">DuckDB {de(duck['sql_s'])} s vs. Spark SQL {de(spark['sql_s'])} s</div>
+      <div class="lbl">SQL-Vergleich (Woche)</div>
+      <div class="val">6,5× – 8,4×</div>
+      <div class="sub">DuckDB schneller auf 1 PC (<code>gross</code>: 77,8 s vs. 506,3 s · <code>verteilt</code>: 78,1 s vs. 531,6 s)</div>
     </div>
     <div class="kpi accent-violet">
       <div class="lbl">Erkennungsquote (≥ 5 Min.)</div>
@@ -528,15 +610,19 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
 
   <section class="card">
     <div class="sec-head">
-      <h2>2. Verifizierter 1-Wochen-Benchmark (14.–20.07.2024, Modus <code>sparsam</code>)</h2>
+      <h2>2. Verifizierte 1-Wochen-Benchmarks (14.–20.07.2024 · 350,95 Mio. Meldungen)</h2>
       <span class="badge">Profil SHA-256: {html.escape(res['sha256'][:16])}…</span>
     </div>
+
+    {mode_series_block}
+
+    <h3>Git-Referenzmessung (12.12.2026 · AMD Ryzen 7 7800X3D · Modus <code>sparsam</code>, 1 × 2 vCPU / 3 GiB)</h3>
     {week_bars}
-    <p class="hint">Die einmalige gemeinsame Aufbereitung (6,14 GB XZ → 3,26 GB Parquet mit 17 Spalten) dauerte 19 min 55 s und ist separat ausgewiesen. Einzelmessung (Runde 1).</p>
+    <p class="hint">Die einmalige gemeinsame Aufbereitung (6,14 GB XZ → 3,26 GB Parquet mit 17 Spalten) dauerte 19 min 55 s (7800X3D) bzw. 27 min 16 s (5800X) und ist separat ausgewiesen.</p>
 
     <div class="grid-2">
       <div>
-        <h3>Ressourcenvergleich (gleiches Container-Budget)</h3>
+        <h3>Ressourcenvergleich (Referenz <code>sparsam</code>, 7800X3D)</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Messgröße</th><th class="num">DuckDB 2.0.1</th><th class="num">Spark SQL 4.0.1</th></tr></thead>
@@ -569,7 +655,45 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
 
   <section class="card">
     <div class="sec-head">
-      <h2>3. Fachliches Ergebnis: Wie zuverlässig waren die Verspätungswarnungen?</h2>
+      <h2>3. Kernerkenntnisse: Warum DuckDB schneller war &amp; ab wann sich Spark lohnt</h2>
+      <span class="badge">Entscheidungsregel</span>
+    </div>
+    <div class="insights">
+      <div class="ibox duck">
+        <h4>Warum DuckDB auf 1 PC 6,5×–8,4× schneller ist</h4>
+        <p><strong>Ausführungsplan-Beweis:</strong> Wegen <code>min(mode)</code>/<code>min(src)</code> auf Strings fällt Spark von <code>HashAggregate</code> auf langsames <strong><code>SortAggregate</code></strong> zurück (2× Sortieren über bis zu 59,9 Mio. Zeilen/Tag + ~2 GB Shuffle + ~3 GB Spill). DuckDB nutzt vektorisiertes C++-<code>HASH_GROUP_BY</code> ohne Shuffle.</p>
+      </div>
+      <div class="ibox spark">
+        <h4>Wann Spark trotzdem zwingend übernimmt</h4>
+        <p>Sobald <strong>(1) globale Joins</strong> den RAM einer Maschine sprengen (in unserer DB-Anschlussanalyse brach DuckDB bei 70 GiB Spill ab, Spark lief durch), <strong>(2) TB-Daten</strong> verteilt auf HDFS/S3 liegen (6 Jahre KV8 = 57 TB Text), <strong>(3) Scale-Out auf ≥ 4–8 Knoten</strong> nötig ist oder <strong>(4) automatische Fehlertoleranz</strong> zählt.</p>
+      </div>
+      <div class="ibox bigdata">
+        <h4>Skalierung 2 → 6 Kerne &amp; Big-Data-Bezug</h4>
+        <p>Von <code>sparsam</code> auf <code>gross</code> skaliert <strong>Spark (2,17×)</strong> sogar etwas besser als <strong>DuckDB (1,98×)</strong>. Auf 1 PC schlägt <code>gross</code> (1×6 vCPU) den 3-Worker-Cluster <code>verteilt</code> (weniger Start-Overhead). Erst unsere Streaming-ETL (−97,9 %) und die 2-Phasen-Aggregation machen 57 TB Rohtext überhaupt handhabbar.</p>
+      </div>
+    </div>
+
+    <h3>Hochrechnung auf größere KV8-Zeiträume (linear auf Basis von <code>woche gross</code>, 1×6 vCPU / 9 GiB, Ryzen 7 5800X)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Zeitraum</th><th class="num">Tage</th><th class="num">Rohtext</th><th class="num">Parquet (~)</th>
+          <th class="num">Aufbereitung (1 Kern)</th><th class="num">DuckDB SQL (6 vCPU)</th><th class="num">Spark SQL (6 vCPU)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><strong>1 Woche</strong> (gemessen)</td><td class="num">7</td><td class="num">156 GB</td><td class="num">3,26 GB</td><td class="num">27 Min.</td><td class="num"><strong>1,3 Min.</strong> (77,8 s)</td><td class="num"><strong>8,4 Min.</strong> (506,3 s)</td></tr>
+          <tr><td><strong>1 Monat</strong> (hochger.)</td><td class="num">30</td><td class="num">643 GB</td><td class="num">~13,4 GB</td><td class="num">~1,9 Std.</td><td class="num">~5,3 Min.</td><td class="num">~34,7 Min.</td></tr>
+          <tr><td><strong>1 Jahr 2024</strong> (hochger.)</td><td class="num">366</td><td class="num">9,6 TB</td><td class="num">~201 GB</td><td class="num">~28 Std.</td><td class="num">~1,3 Std.</td><td class="num">~8,7 Std.</td></tr>
+          <tr><td><strong>6 Jahre 2020–25</strong> (hochger.)</td><td class="num">2.142</td><td class="num"><strong>57,1 TB</strong></td><td class="num"><strong>~1,19 TB</strong></td><td class="num"><strong>~7 Tage</strong> (1 Kern)</td><td class="num">~7,9 Std.</td><td class="num">~51,4 Std. (1 PC)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Vollständige Analyse mit allen Belegen aus Ausführungsplänen, früheren Join-Messungen und Cassandra-Ausfalltests: <code>docs/Erkenntnisse.md</code>.</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>4. Fachliches Ergebnis: Wie zuverlässig waren die Verspätungswarnungen?</h2>
       <span class="badge">Schwelle: ≥ 5 Min. (300 s)</span>
     </div>
 
@@ -626,7 +750,7 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
 
   <section class="card">
     <div class="sec-head">
-      <h2>4. Projektdateien &amp; Nachweise</h2>
+      <h2>5. Projektdateien &amp; Nachweise</h2>
     </div>
     <p class="links">{doc_links}</p>
     <p class="hint">Diese Datei (<code>Ergebnisbericht.html</code>) wird von <code>01_Messlauf_Kurz_Demo.cmd</code>, <code>python ade.py demo</code>, <code>python ade.py bericht</code> und <code>python ade.py vergleich</code> automatisch aktualisiert und ist in <code>.gitignore</code> eingetragen.</p>
@@ -686,9 +810,10 @@ renderLines();
 def generate(output=DEFAULT_OUT, base_root=ROOT, demo_dir=None, mode_label="Vorabgabe-Bericht"):
     out_path = Path(output)
     ref_data = load_reference()
+    mode_series = load_mode_series()
     demo_data = load_latest_demo(base_root=base_root, demo_dir=demo_dir)
     local_runs = load_local_runs(base_root=base_root)
-    content = render_html(ref_data, demo_data, local_runs, mode_label=mode_label)
+    content = render_html(ref_data, mode_series, demo_data, local_runs, mode_label=mode_label)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_name(out_path.name + f".{os.getpid()}.new")
     tmp.write_text(content, encoding="utf-8")

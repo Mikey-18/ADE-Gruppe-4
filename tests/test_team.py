@@ -31,7 +31,8 @@ SMALL = REPO / "Skalierung"/"Beispiele"
 
 class Team(unittest.TestCase):
     def test_no_default_start(self):
-        with patch("ade.child",side_effect=AssertionError),contextlib.redirect_stdout(io.StringIO()) as out:
+        with tempfile.TemporaryDirectory() as td, patch.object(start,"RESULT",Path(td)), \
+                patch("ade.child",side_effect=AssertionError), contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(ade.main([]),0)
         self.assertIn("Referenz im Git",out.getvalue())
         self.assertIn("Kein Messlauf",out.getvalue())
@@ -180,7 +181,7 @@ class Team(unittest.TestCase):
             out = Path(td) / "Ergebnisbericht.html"
             bericht.generate(output=out, base_root=Path(td), mode_label="Testlauf")
             text = out.read_text(encoding="utf-8")
-            for needle in ("<!DOCTYPE html>", "350.946.303", "9.395", "101,01 s", "850,63 s", "HTM", "Bus", "Tram"):
+            for needle in ("<!DOCTYPE html>", "350.946.303", "9.395", "101,01 s", "850,63 s", "77,78 s", "506,32 s", "SortAggregate", "HTM", "Bus", "Tram"):
                 self.assertIn(needle, text)
 
 
