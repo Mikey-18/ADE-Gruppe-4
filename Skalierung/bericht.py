@@ -418,10 +418,11 @@ def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabg
     doc_links = " · ".join(
         file_link(p, label)
         for p, label in [
+            (REPO / "Vorabgabe_Ueberblick.pdf", "Vorabgabe_Ueberblick.pdf (4 Seiten)"),
             (REPO / "README.md", "README.md"),
             (REPO / "docs" / "Erkenntnisse.md", "Erkenntnisse & Entscheidungsregel"),
             (REPO / "docs" / "Architektur_und_Ablauf.md", "Architektur & Code-Erklärung"),
-            (REPO / "docs" / "ADE-KV8-Skalierung.pdf", "PDF-Bericht"),
+            (REPO / "docs" / "ADE-KV8-Skalierung.pdf", "Wochenbericht vom 12.12. (PDF)"),
             (HERE / "teilstand.sql", "teilstand.sql"),
             (HERE / "profil.sql", "profil.sql"),
             (REFERENCE / "profil.csv", "Alle 9.395 Profilzeilen (CSV)"),
