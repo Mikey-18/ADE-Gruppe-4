@@ -33,7 +33,7 @@ Die Verarbeitung teilt sich strikt in drei klar getrennte Stufen:
 ## 2. Aufrufkette im Code (wer ruft wen?)
 
 ```text
-Start.cmd / start.sh / python ade.py <befehl>
+01_Messlauf_Kurz_Demo.cmd / 01_messlauf_kurz_demo.sh / python ade.py <befehl>
 ├── ade.py demo         → Skalierung/demo.py
 │                         ├── nachpruefen.py (prüft Nachweis/woche-sparsam-r01 + SHA-256)
 │                         ├── unittest discover -s tests (inkl. selbsttest.py Wiederanlauf)

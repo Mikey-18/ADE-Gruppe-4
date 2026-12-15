@@ -8,12 +8,16 @@ Zur [Startseite](../README.md) · Zur [Architektur & Erklärung](Architektur_und
 
 Benötigt werden **Python 3.9 oder neuer** (nur Standardbibliothek auf dem Host) sowie eine lokale Docker-Installation (**Docker Desktop** unter Windows/macOS oder **Docker Engine** unter Linux). Eine GitHub-CLI-Anmeldung ist **nicht erforderlich**.
 
+> **Wichtig zur Dateiauswahl:**
+> - **`01_Messlauf_Kurz_Demo.cmd`** / **`01_messlauf_kurz_demo.sh`** → **Hiermit starten!** Kurze Vorabgabe-Demo auf den mitgelieferten Proben (ca. 30–40 s; beim allerersten Start einmalig ~3–5 Min. für das Docker-Image, kein Archivdownload) und automatischer `Ergebnisbericht.html`.
+> - **`02_Messlauf_Vollstaendig_Lang.cmd`** / **`02_messlauf_vollstaendig_lang.sh`** → **Nur für echte Langzeit-Benchmarks!** Lädt reale Tagesarchive herunter (**6,1 GB bis 2,37 TB**) und läuft je nach gewähltem Zeitraum **~30 Min. (1 Woche) bis viele Stunden oder mehrere Nächte** (Monat, Jahr 2024, 6 Jahre).
+
 ### Windows
 
 ```powershell
 git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
 cd ADE-Gruppe-4
-.\Start.cmd
+.\01_Messlauf_Kurz_Demo.cmd
 ```
 
 *(Oder direkt im Terminal: `python ade.py demo`)*
@@ -23,7 +27,7 @@ cd ADE-Gruppe-4
 ```bash
 git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
 cd ADE-Gruppe-4
-./start.sh
+./01_messlauf_kurz_demo.sh
 ```
 
 *(Oder direkt im Terminal: `python3 ade.py demo`)*
@@ -92,7 +96,7 @@ Für vollständig netzunabhängige Docker-Builds (Referenzaufbau auf x86-64) unt
 
 | Beobachtung | Lösung |
 |---|---|
-| `python` wird unter Windows/Linux nicht gefunden | Windows: `py -3 ade.py demo` oder `.\Start.cmd`. Linux/macOS: `python3 ade.py demo` oder `./start.sh`. |
+| `python` wird unter Windows/Linux nicht gefunden | Windows: `py -3 ade.py demo` oder `.\01_Messlauf_Kurz_Demo.cmd`. Linux/macOS: `python3 ade.py demo` oder `./01_messlauf_kurz_demo.sh`. |
 | Docker ist nicht erreichbar | Docker Desktop öffnen, auf **Linux-Container** achten, kurz warten bis die Engine bereit ist, dann Befehl wiederholen. |
 | `verteilt` meldet zu wenig vCPU/RAM | In Docker Desktop unter *Settings → Resources* (bzw. `.wslconfig`) mindestens 8 vCPU / 12 GiB zuweisen – oder im Modus `sparsam` testen (`python ade.py demo`). |
 | Ordner kann nicht eingebunden werden | Lokales beschreibbares Verzeichnis ohne Komma im Pfad wählen; Pfade mit Leerzeichen in Anführungszeichen setzen. |

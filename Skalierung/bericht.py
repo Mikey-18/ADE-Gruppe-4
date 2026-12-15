@@ -259,7 +259,7 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
             <h2>1. Live-Durchlauf im Container</h2>
             <span class="badge">Noch kein lokaler Docker-Lauf</span>
           </div>
-          <p>Starte <code>Start.cmd</code> (Windows), <code>./start.sh</code> (Linux/macOS) oder <code>python ade.py demo</code> mit laufendem Docker, um DuckDB und Spark SQL live auf den mitgelieferten KV8-Proben auszuführen. Danach erscheinen hier deine Live-Messwerte und frisch berechneten Profile.</p>
+          <p>Starte <code>01_Messlauf_Kurz_Demo.cmd</code> (Windows), <code>./01_messlauf_kurz_demo.sh</code> (Linux/macOS) oder <code>python ade.py demo</code> mit laufendem Docker, um DuckDB und Spark SQL live auf den mitgelieferten KV8-Proben auszuführen. Danach erscheinen hier deine Live-Messwerte und frisch berechneten Profile.</p>
         </section>
         """
 
@@ -629,7 +629,7 @@ def render_html(ref_data, demo_data, local_runs, mode_label="Vorabgabe-Bericht")
       <h2>4. Projektdateien &amp; Nachweise</h2>
     </div>
     <p class="links">{doc_links}</p>
-    <p class="hint">Diese Datei (<code>Ergebnisbericht.html</code>) wird von <code>Start.cmd</code>, <code>python ade.py demo</code>, <code>python ade.py bericht</code> und <code>python ade.py vergleich</code> automatisch aktualisiert und ist in <code>.gitignore</code> eingetragen.</p>
+    <p class="hint">Diese Datei (<code>Ergebnisbericht.html</code>) wird von <code>01_Messlauf_Kurz_Demo.cmd</code>, <code>python ade.py demo</code>, <code>python ade.py bericht</code> und <code>python ade.py vergleich</code> automatisch aktualisiert und ist in <code>.gitignore</code> eingetragen.</p>
   </section>
 </main>
 

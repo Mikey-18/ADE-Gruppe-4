@@ -8,16 +8,21 @@ Dieses Repository enthält die reproduzierbare, containerisierte Datenpipeline, 
 
 ---
 
-## Schnellstart – in einem Befehl lokal ausführen
+## Schnellstart – welche Datei soll ich starten?
 
 **Voraussetzungen:** Python 3.9+ (nur Standardbibliothek auf dem Host) und [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) bzw. Docker Engine (Linux). Eine GitHub-CLI-Anmeldung oder manuelle Paketdownloads sind **nicht erforderlich**.
 
-### Windows (PowerShell oder Doppelklick)
+| Datei | Zweck | Dauer & Datenmenge | Wann nutzen? |
+|---|---|---|---|
+| **[01_Messlauf_Kurz_Demo.cmd](01_Messlauf_Kurz_Demo.cmd)** *(Windows)*<br>**[01_messlauf_kurz_demo.sh](01_messlauf_kurz_demo.sh)** *(Linux/macOS)* | **Schnelltest & Vorabgabe-Demo** (Offline-Prüfung, automatisches Docker-Setup, Live-Vergleich DuckDB vs. Spark SQL auf echten Proben + `Ergebnisbericht.html`) | **ca. 30–40 s** *(beim allerersten Start einmalig ~3–5 Min. für das Docker-Image)* · **kein Archivdownload** | **Hiermit starten!** Empfohlen für Vorführung, Prüfung & schnellen Funktionstest |
+| **[02_Messlauf_Vollstaendig_Lang.cmd](02_Messlauf_Vollstaendig_Lang.cmd)** *(Windows)*<br>**[02_messlauf_vollstaendig_lang.sh](02_messlauf_vollstaendig_lang.sh)** *(Linux/macOS)* | **Vollständiger Langzeit-Messlauf** (Woche, Monat, Jahr 2024 oder 6 Jahre mit Zeitbudget, Checkpointing & Standby-Schutz) | **Achtung – extrem lange Laufzeit!** Lädt echte Archive (**6,1 GB bis 2,37 TB**) und läuft **~30 Min. (1 Woche) bis viele Stunden / mehrere Nächte** (Monat/Jahr/6 Jahre) | Nur wenn bewusst ein kompletter Skalierungs-Benchmark gemessen werden soll |
+
+### Windows (PowerShell oder Doppelklick – empfohlen)
 
 ```powershell
 git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
 cd ADE-Gruppe-4
-.\Start.cmd
+.\01_Messlauf_Kurz_Demo.cmd
 ```
 
 *(Alternativ direkt im Terminal: `python ade.py demo`)*
@@ -27,7 +32,7 @@ cd ADE-Gruppe-4
 ```bash
 git clone --depth 1 https://github.com/Mikey-18/ADE-Gruppe-4.git
 cd ADE-Gruppe-4
-./start.sh
+./01_messlauf_kurz_demo.sh
 ```
 
 *(Alternativ direkt im Terminal: `python3 ade.py demo`)*
@@ -49,7 +54,7 @@ cd ADE-Gruppe-4
 | **HTML-Ergebnisbericht jederzeit neu erzeugen & öffnen** | `python ade.py bericht` |
 | **Echten 3-Worker-Spark-Cluster live testen** | `python ade.py demo --modus verteilt` *(benötigt ca. 8 vCPU / 12 GiB in Docker)* |
 | **Datenmengen & freien Speicher planen (kein Download)** | `python ade.py plan` |
-| **Volle Wochenmessung (1 großer Container) starten** | `python ade.py lauf woche gross --stunden 8` *(oder interaktiv per [Messlauf.cmd](Messlauf.cmd))* |
+| **Volle Wochenmessung (1 großer Container) starten** | `python ade.py lauf woche gross --stunden 8` *(oder interaktiv per [02_Messlauf_Vollstaendig_Lang.cmd](02_Messlauf_Vollstaendig_Lang.cmd) – Achtung: langer Lauf + Download)* |
 | **Fortschritt eines Laufs live verfolgen** | `python ade.py status --live` |
 
 ---
@@ -82,7 +87,9 @@ flowchart TD
 
 | Pfad | Aufgabe |
 |---|---|
-| [ade.py](ade.py) / [Start.cmd](Start.cmd) / [start.sh](start.sh) / [Messlauf.cmd](Messlauf.cmd) | Einstieg für Demo, Offline-Prüfung, Einrichtung, große Messläufe und Export |
+| [01_Messlauf_Kurz_Demo.cmd](01_Messlauf_Kurz_Demo.cmd) / [01_messlauf_kurz_demo.sh](01_messlauf_kurz_demo.sh) | **Schnellstart:** Offline-Prüfung, automatisches Setup, Live-Demo & `Ergebnisbericht.html` |
+| [02_Messlauf_Vollstaendig_Lang.cmd](02_Messlauf_Vollstaendig_Lang.cmd) / [02_messlauf_vollstaendig_lang.sh](02_messlauf_vollstaendig_lang.sh) | **Langzeit-Messläufe:** Interaktiver Start für Woche / Monat / Jahr / 6 Jahre (große Downloads, mehrstündig) |
+| [ade.py](ade.py) | Zentrales CLI für alle Befehle (`demo`, `bericht`, `pruefen`, `plan`, `einrichten`, `test`, `messlauf`, `lauf`, `status`, `vergleich`, `export`) |
 | [Skalierung/demo.py](Skalierung/demo.py) | Ein-Befehl-Ablauf für die Vorabgabe (Prüfung → Setup → Live-Lauf → Zusammenfassung) |
 | [docker/Dockerfile.standard](docker/Dockerfile.standard) & [docker/Dockerfile](docker/Dockerfile) | Reproduzierbare Linux-Laufzeit (Python 3.12, Java 17, DuckDB 2.0.1, Spark 4.0.1, PyArrow 20.0.0) |
 | [Skalierung/aufbereitung.py](Skalierung/aufbereitung.py) & [bereit.py](Skalierung/bereit.py) | Streaming-Entpacken (`.xz`) und Projektion 76 → 17 Spalten in Zstd-Parquet ohne Rohtext auf Disk |
