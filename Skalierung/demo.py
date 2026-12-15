@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from basis import TAG, resolve_image, server
+from basis import TAG, require_budget, resolve_image, server
 from bericht import generate as generate_report, open_report
 from dockerjobs import BUDGETS
 from nachpruefen import inspect
@@ -49,13 +49,14 @@ def print_reference_summary():
     print(f"  Nachweis-Ordner: {REFERENCE}")
 
 
-def ensure_docker_ready(extra_env):
+def ensure_docker_ready(extra_env, variant="sparsam"):
     if not shutil.which("docker"):
         raise RuntimeError(
             "Docker wurde nicht gefunden. Bitte Docker Desktop (Windows/macOS) oder Docker Engine (Linux) installieren.\n"
             "Tipp: Für die reine Offline-Prüfung ohne Docker genügt: python ade.py demo --ohne-docker"
         )
     machine = server(start=True)
+    require_budget(machine, variant, mini=True)
     print(
         f"Docker bereit: {machine['docker']} | {machine['vcpus']} vCPU | "
         f"{machine['ram_B'] / (1 << 30):.1f} GiB RAM | Architektur {machine['arch']}",
@@ -120,7 +121,7 @@ def main(argv=None):
 
     # Schritt 2: Docker prüfen und bei Bedarf einmalig einrichten
     heading("2/4", "Docker-Umgebung prüfen (und bei Bedarf einmalig automatisch einrichten)")
-    rc = ensure_docker_ready(extra_env)
+    rc = ensure_docker_ready(extra_env, variant=args.modus)
     if rc != 0:
         return rc
 

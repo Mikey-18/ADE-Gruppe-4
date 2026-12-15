@@ -57,11 +57,12 @@ def report(results):
         tmp.replace(dest)
     print("\n".join(lines))
     print("Dateien:",results/"Vergleich.md","und",results/"Vergleich.csv")
-    try:
-        from bericht import generate as generate_report
-        out_html = generate_report(base_root=results.parent, mode_label="Messvergleich aktualisiert")
-        print("HTML-Bericht:", out_html)
-    except Exception:
-        pass
+    if Path(results).resolve() == (ROOT / "Ergebnisse").resolve():
+        try:
+            from bericht import generate as generate_report
+            out_html = generate_report(base_root=results.parent, mode_label="Messvergleich aktualisiert")
+            print("HTML-Bericht:", out_html)
+        except Exception:
+            pass
 
 if __name__=="__main__":report(ROOT/"Ergebnisse")

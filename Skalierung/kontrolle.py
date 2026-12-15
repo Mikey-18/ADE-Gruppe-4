@@ -79,9 +79,9 @@ if __name__=="__main__":
         raise SystemExit("Bitte zuerst python ade.py einrichten (oder python ade.py demo) ausführen.")
     try:
         with lock("aktiv"):
-            guard(3 if args.modus=="sparsam" else 5, reserve=1)
+            guard(2 if args.modus=="sparsam" else 4, reserve=1)
             require_budget(environment(True),args.modus,mini=True)
-            guard(3 if args.modus=="sparsam" else 5, reserve=1)
+            guard(2 if args.modus=="sparsam" else 4, reserve=1)
             kontrolliere(args.modus,[args.system] if args.system else ("duck","spark"),dest=args.dest)
     except (ValueError,RuntimeError,OSError) as exc:
         raise SystemExit(str(exc)) from exc

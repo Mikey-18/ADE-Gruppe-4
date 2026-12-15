@@ -1,4 +1,4 @@
-# Die elf offenen Vergleiche
+# Messplan: Woche bis sechs Jahre
 
 Jede Zeile unten ist **genau ein Auftrag**. Der Start führt DuckDB und Spark nacheinander aus. Vorab in der Gruppe Zeitraum, Modus, Rechnerkennung und Runde abstimmen. Für eine belastbare Aussage über die Skalierung gehören `gross` und `verteilt` auf denselben Rechner mit derselben SSD. Bei verschiedenen Rechnern die Laufzeiten getrennt ausweisen.
 
@@ -12,7 +12,7 @@ python ade.py plan
 python ade.py test sparsam
 ```
 
-Die [Wochenreferenz](../Nachweis/woche-sparsam-r01/ergebnis.json) ist die einzige bereits gemessene Zelle. Zu den übrigen Varianten existieren kleine Funktionstests. Ihre Laufzeiten sind keine Messwerte für vollständige Tage. Die Anzeige unter `plan` kennt nur diese Referenz und eigene lokale Ergebnisse.
+Für das **Wochenfenster** liegen sowohl die vollständige [Wochenreferenz](../Nachweis/woche-sparsam-r01/ergebnis.json) (`sparsam`, Ryzen 7 7800X3D) als auch die [komplette 3-Modi-Messreihe auf einer Maschine](../Nachweis/woche-modi-2026-12-15/Vergleich.md) (`sparsam`, `gross`, `verteilt`, Ryzen 7 5800X) geprüft im Repository vor. Die neun größeren Zellen (`monat`, `jahr`, `sechs`) sowie Wiederholungsrunden (`--runde 2`, `--runde 3`) sind für weiterführende Läufe vorbereitet. Die kleinen Kontrollen unter `Nachweis/Kontrollen` sind reine Funktionstests; ihre Laufzeiten sind keine Vollmessungen.
 
 1. Passenden Test einmal mit `python ade.py test gross` oder `python ade.py test verteilt` prüfen. Für `sparsam` genügt der Test oben.
 2. **Nur den eigenen Befehl** aus der Tabelle kopieren. Für eine Vorschau `--plan` anhängen. Ohne `--plan` beginnen Download und Verarbeitung.
@@ -20,7 +20,7 @@ Die [Wochenreferenz](../Nachweis/woche-sparsam-r01/ergebnis.json) ist die einzig
 
 ## Woche
 
-Sieben komplette Archive vom 14. bis 20. Juli 2024. Die erste Runde `sparsam` liegt bereits vor. Als erste neue Messung empfiehlt sich `gross`, direkt danach `verteilt`.
+Sieben komplette Archive vom 14. bis 20. Juli 2024. Alle drei Modi (`sparsam`, `gross`, `verteilt`) liegen in Runde 1 bereits verifiziert unter [`Nachweis/woche-modi-2026-12-15/`](../Nachweis/woche-modi-2026-12-15/) (sowie [`Nachweis/woche-sparsam-r01/`](../Nachweis/woche-sparsam-r01/)) vor und können auf weiteren Rechnern oder für zusätzliche Wiederholungsrunden reproduziert werden.
 
 | Modus | Tatsächlicher Start |
 |---|---|

@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from urllib.parse import quote
 import webbrowser
 
 from quellen import HERE, REPO, ROOT, WINDOWS, read
@@ -186,13 +187,18 @@ def bar_html(label, value_s, max_s, color, sub=""):
     )
 
 
-def file_link(path, label=None):
+def file_link(path, label=None, base_dir=REPO):
     p = Path(path).resolve()
     text = label or p.name
-    return f'<a href="{html.escape(p.as_uri())}">{html.escape(text)}</a>'
+    try:
+        rel = os.path.relpath(p, Path(base_dir).resolve())
+        href = "./" if rel == "." else "/".join(quote(part) for part in Path(rel).parts)
+        return f'<a href="{html.escape(href)}">{html.escape(text)}</a>'
+    except ValueError:
+        return f'<a href="{html.escape(p.as_uri())}">{html.escape(text)}</a>'
 
 
-def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabgabe-Bericht"):
+def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabgabe-Bericht", base_dir=REPO):
     res = ref_data["result"]
     duck = res["messung"]["duck"]
     spark = res["messung"]["spark"]
@@ -243,7 +249,7 @@ def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabg
         spark_plan = demo_data["spark_dir"] / "klein-plan.txt"
         klein_prof = demo_data["dir"] / "duck" / "profil" / "prozess" / "klein-profil.json"
         plan_links = " · ".join(
-            file_link(p, label)
+            file_link(p, label, base_dir=base_dir)
             for p, label in [
                 (demo_data["dir"], "Ergebnisordner öffnen"),
                 (klein_prof, "klein-profil.json (802 Zeilen)"),
@@ -371,7 +377,7 @@ def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabg
                 f"<td class=\"num\">{de(dm)} s</td><td class=\"num\">{de(sm)} s</td>"
                 f"<td class=\"num\"><strong>{de(sm / dm)}×</strong></td>"
                 f"<td class=\"num\">{de(rec['profile_rows'], 0)}</td>"
-                f"<td>{file_link(folder, folder.name)}</td></tr>"
+                f"<td>{file_link(folder, folder.name, base_dir=base_dir)}</td></tr>"
             )
         local_runs_block = (
             "<h3>Eigene abgeschlossene Vollmessungen auf diesem Rechner (<code>.ade/Skalierung/Ergebnisse</code>)</h3>"
@@ -416,7 +422,7 @@ def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabg
     lines_json = json.dumps(ref_data["lines"], ensure_ascii=False).replace("</", "<\\/")
 
     doc_links = " · ".join(
-        file_link(p, label)
+        file_link(p, label, base_dir=base_dir)
         for p, label in [
             (REPO / "Vorabgabe_Ueberblick.pdf", "Vorabgabe_Ueberblick.pdf (4 Seiten)"),
             (REPO / "README.md", "README.md"),
@@ -809,12 +815,12 @@ renderLines();
 
 
 def generate(output=DEFAULT_OUT, base_root=ROOT, demo_dir=None, mode_label="Vorabgabe-Bericht"):
-    out_path = Path(output)
+    out_path = Path(output).resolve()
     ref_data = load_reference()
     mode_series = load_mode_series()
     demo_data = load_latest_demo(base_root=base_root, demo_dir=demo_dir)
     local_runs = load_local_runs(base_root=base_root)
-    content = render_html(ref_data, mode_series, demo_data, local_runs, mode_label=mode_label)
+    content = render_html(ref_data, mode_series, demo_data, local_runs, mode_label=mode_label, base_dir=out_path.parent)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_name(out_path.name + f".{os.getpid()}.new")
     tmp.write_text(content, encoding="utf-8")
@@ -824,8 +830,11 @@ def generate(output=DEFAULT_OUT, base_root=ROOT, demo_dir=None, mode_label="Vora
 
 def open_report(path):
     try:
-        webbrowser.open(Path(path).resolve().as_uri())
-        return True
+        resolved = Path(path).resolve()
+        if os.name == "nt" and hasattr(os, "startfile"):
+            os.startfile(str(resolved))
+            return True
+        return webbrowser.open(resolved.as_uri())
     except Exception:
         return False
 

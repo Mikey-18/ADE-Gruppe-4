@@ -35,6 +35,7 @@ class Team(unittest.TestCase):
                 patch("ade.child",side_effect=AssertionError), contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(ade.main([]),0)
         self.assertIn("Referenz im Git",out.getvalue())
+        self.assertIn("Nachweis im Git",out.getvalue())
         self.assertIn("Kein Messlauf",out.getvalue())
 
     def test_all_twelve_plans_without_processes(self):
@@ -66,6 +67,9 @@ class Team(unittest.TestCase):
     def test_runtime_budget(self):
         for variant in ade.BUDGETS:
             basis.require_budget({"vcpus":8,"ram_B":12544802816},variant)
+        with patch("basis.server",return_value={"vcpus":2,"ram_B":int(3.75*quellen.GiB),"docker":"29","kernel":"linux","arch":"x86_64"}), \
+                patch("basis.resolve_image",return_value="sha256:test"):
+            self.assertEqual(basis.environment()["image"],"sha256:test")
         with self.assertRaises(ValueError):
             basis.require_budget({"vcpus":2,"ram_B":4*quellen.GiB},"verteilt")
         with patch("basis.disk_free",return_value=34*quellen.GiB),self.assertRaises(ValueError):
@@ -174,6 +178,12 @@ class Team(unittest.TestCase):
             self.assertEqual(ade.main(["bericht","--kein-browser"]),0)
             call.assert_called_once_with("bericht.py","--kein-browser")
         self.assertEqual(quellen.sha_stream(io.BytesIO(b"abc")),hashlib.sha256(b"abc").hexdigest())
+        for sh in REPO.glob("*.sh"):
+            self.assertNotIn(b"\r",sh.read_bytes(),sh.name)
+        for cmd in [*REPO.glob("*.cmd"),*(REPO/"Skalierung").glob("*.cmd")]:
+            raw=cmd.read_bytes()
+            self.assertNotIn(b"where python",raw,cmd.name)
+            self.assertNotIn(b"\n",raw.replace(b"\r\n",b""),cmd.name)
 
     def test_html_report_generation(self):
         import bericht
@@ -183,6 +193,9 @@ class Team(unittest.TestCase):
             text = out.read_text(encoding="utf-8")
             for needle in ("<!DOCTYPE html>", "350.946.303", "9.395", "101,01 s", "850,63 s", "77,78 s", "506,32 s", "SortAggregate", "HTM", "Bus", "Tram"):
                 self.assertIn(needle, text)
+        rel_link = bericht.file_link(REPO / "Vorabgabe_Ueberblick.pdf", base_dir=REPO)
+        self.assertIn('href="Vorabgabe_Ueberblick.pdf"', rel_link)
+        self.assertNotIn("file://", rel_link)
 
 
 if __name__=="__main__":

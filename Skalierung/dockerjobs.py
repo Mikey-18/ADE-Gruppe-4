@@ -94,7 +94,7 @@ def run(engine,phase,variant,jobs,inp,out,mini=False):
     budget=BUDGETS[variant].copy()
     check(engine in ("duck","spark") and phase in ("teil","profil") and jobs,"Ungültiger Auftrag")
     if mini:
-        guard(3 if variant=="sparsam" else 5, reserve=1)
+        guard(2 if variant=="sparsam" else 4, reserve=1)
     else:
         guard(3 if variant=="sparsam" else 7)
     out.mkdir(parents=True,exist_ok=False)

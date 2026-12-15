@@ -9,7 +9,8 @@ python ade.py plan
 
 | Datei | Aufgabe |
 |---|---|
-| [einrichtung.py](einrichtung.py) | Drei Laufzeitpakete anhand ihrer SHA-256-Werte prüfen, gemeinsames Image bauen und testen |
+| [demo.py](demo.py) und [bericht.py](bericht.py) | Ein-Befehl-Demo (Offline-Tests + Live-Vergleich) und automatischer interaktiver `Ergebnisbericht.html` |
+| [einrichtung.py](einrichtung.py) | Standard-Containerimage bauen (`Dockerfile.standard`) bzw. optional drei SHA-256-geprüfte Offline-Pakete verwenden und testen |
 | [basis.py](basis.py) | Docker-Engine, Ressourcen, Sperren und Dateifreigaben |
 | [quellen.py](quellen.py) | Zeitfenster, Inventar, wiederaufnehmbare XZ-Downloads |
 | [bereit.py](bereit.py) und [aufbereitung.py](aufbereitung.py) | Archivtag einmalig nach Parquet projizieren, Eingaben vor Wiederverwendung prüfen |

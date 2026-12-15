@@ -33,6 +33,7 @@ def obtain(folder):
                 print(f"Lade {name} ({meta['size']/1e6:.0f} MB)", flush=True)
                 if "url" in meta:
                     curl = "curl.exe" if os.name == "nt" else "curl"
+                    check(shutil.which(curl) is not None, "curl fehlt. Bitte curl installieren (z. B. sudo apt install curl).")
                     subprocess.run([curl, "--disable", "--fail", "--location", "--proto", "=https",
                                     "--proto-redir", "=https", "--retry", "3", "--connect-timeout", "25",
                                     "--progress-bar", "--output", str(tmp), meta["url"]], check=True)
@@ -57,10 +58,27 @@ def obtain(folder):
     return folder
 
 
+def _container_uid():
+    if not hasattr(os, "getuid"):
+        return 1699
+    uid = os.getuid()
+    if uid > 0:
+        return uid
+    sudo_uid = os.environ.get("SUDO_UID", "")
+    return int(sudo_uid) if sudo_uid.isdigit() and int(sudo_uid) > 0 else 1699
+
+
+def _build_load_flag():
+    try:
+        return ["--load"] if "--load" in command(DOCKER + ["build", "--help"], 15) else []
+    except (OSError, subprocess.SubprocessError):
+        return []
+
+
 def build(folder):
     # Der Build-Kontext enthält selbst dann nur die erlaubten Dateien,
     # wenn jemand mit --pakete auf einen größeren Downloadordner zeigt.
-    uid = os.getuid() if hasattr(os, "getuid") and os.getuid() > 0 else 1699
+    uid = _container_uid()
     check(disk_free(BASE) > 2 * GiB, f"Zu wenig Speicherplatz für die Einrichtung auf {BASE}.")
     with tempfile.TemporaryDirectory(prefix="ade-build-", dir=BASE) as tmp:
         stage = Path(tmp)
@@ -71,21 +89,21 @@ def build(folder):
                 shutil.copyfile(folder / name, stage / name)
         shutil.copyfile(BUILD / "Dockerfile", stage / "Dockerfile")
         print("Baue das Linux-Image aus den geprüften Offline-Paketen. Keine Verkehrsdaten werden geladen.", flush=True)
-        subprocess.run(DOCKER + ["build", "--platform=linux/amd64", "--network=none", "--load",
+        subprocess.run(DOCKER + ["build", "--platform=linux/amd64", "--network=none", *_build_load_flag(),
                                   "--build-arg", f"ADE_UID={uid}", "-t", TAG, str(stage)], check=True)
     return resolve_image(TAG)
 
 
 def build_standard():
     """Standard-Build ohne GitHub-CLI und private Release-Pakete (funktioniert auf amd64 und arm64)."""
-    uid = os.getuid() if hasattr(os, "getuid") and os.getuid() > 0 else 1699
+    uid = _container_uid()
     check(disk_free(BASE) > 2 * GiB, f"Zu wenig Speicherplatz für die Einrichtung auf {BASE}.")
     with tempfile.TemporaryDirectory(prefix="ade-build-", dir=BASE) as tmp:
         stage = Path(tmp)
         shutil.copyfile(BUILD / "Dockerfile.standard", stage / "Dockerfile")
         print("Baue das Linux-Image (Ubuntu 24.04, Python 3.12, Java 17, DuckDB 2.0.1, Spark 4.0.1, PyArrow 20.0.0) ...", flush=True)
         print("Dieser einmalige Build benötigt keine GitHub-Anmeldung und lädt keine Verkehrsarchive.", flush=True)
-        subprocess.run(DOCKER + ["build", "--load", "--build-arg", f"ADE_UID={uid}", "-t", TAG, str(stage)], check=True)
+        subprocess.run(DOCKER + ["build", *_build_load_flag(), "--build-arg", f"ADE_UID={uid}", "-t", TAG, str(stage)], check=True)
     return resolve_image(TAG)
 
 

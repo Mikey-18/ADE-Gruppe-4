@@ -103,10 +103,12 @@ def fetch(row,limit="6M"):
         check(before<=row['xz_bytes'],"Überlange Teildatei")
         if before<row['xz_bytes']:
             print(f"{day} | Download ab {before:,} von {row['xz_bytes']:,} Byte",flush=True)
+            curl_bin="curl.exe" if os.name=="nt" else "curl"
+            check(shutil.which(curl_bin) is not None,"curl fehlt. Bitte curl installieren (z. B. sudo apt install curl).")
             for i in range(4):
                 if tmp.exists() and tmp.stat().st_size==row["xz_bytes"]:
                     break
-                cmd=["curl.exe" if os.name=="nt" else "curl","--disable","--fail","--show-error","--silent","--proto","=https",
+                cmd=[curl_bin,"--disable","--fail","--show-error","--silent","--proto","=https",
                      "--connect-timeout","25","--speed-limit","1024","--speed-time","120",
                      "--limit-rate",limit,"--continue-at","-","--output",str(tmp),row["url"]]
                 ret=subprocess.run(cmd)

@@ -47,7 +47,9 @@ def main():
         return 0
     if menu and input("Diesen Lauf jetzt starten (ja)? ").strip().lower()!="ja":return 0
     if not SETTINGS.is_file() and not os.getenv("ADE_IMAGE"):
-        raise SystemExit("Erst python ade.py einrichten und python ade.py test sparsam ausführen.")
+        print("Erststart erkannt: Richte Docker-Laufzeitumgebung einmalig automatisch ein ...",flush=True)
+        rc=subprocess.call([sys.executable,"-X","utf8","-B","-u",str(Path(__file__).with_name("einrichtung.py"))])
+        if rc!=0:return rc
     if os.name=="nt":
         keep=ctypes.windll.kernel32.SetThreadExecutionState
         if not keep(0x80000001):print("Windows-Standby konnte nicht verhindert werden.")

@@ -84,7 +84,11 @@ def main(argv=None):
                     return "lokal fertig"
                 if (path/"plan.json").exists():
                     return "begonnen"
-                return "Referenz im Git" if (key,m)==("woche","sparsam") else "offen"
+                if (key,m)==("woche","sparsam"):
+                    return "Referenz im Git"
+                if (HERE/"Nachweis"/"woche-modi-2026-12-15"/f"{key}-{m}-r01-ergebnis.json").is_file():
+                    return "Nachweis im Git"
+                return "offen"
             print(f"{key:12}" + "".join(f"{cell(m):>18}" for m in BUDGETS))
         print("\nJe Rechner und Variante getrennt messen. Kein Messlauf gestartet.")
         return 0

@@ -97,7 +97,8 @@ def resolve_image(ref):
 
 def environment(start=False):
     machine = server(start)
-    check(machine["vcpus"] >= 2 and machine["ram_B"] >= 4 * GiB,
+    # MemTotal einer 4-GiB-Docker-/WSL-VM liegt wegen Kernel-Reservierung bei ca. 3,7–3,85 GiB.
+    check(machine["vcpus"] >= 2 and machine["ram_B"] >= (4 - 0.6) * GiB,
           "Für den kleinsten Modus mindestens 2 vCPU und 4 GiB für Docker bereitstellen.")
     return dict(**machine, image=resolve_image(IMG))
 
@@ -145,7 +146,8 @@ def guard(required_gib=3, reserve=35):
     if free is None:
         return
     cache = 0
-    if os.name == "nt" and 3*GiB <= free < required_gib*GiB:
+    floor = min(required_gib, 1.5 if reserve <= 1 else 3)
+    if os.name == "nt" and floor * GiB <= free < required_gib * GiB:
         try:
             txt = command(DOCKER+["run","--rm","--pull=never","--network","none","--cpus","0.25",
                           "--memory","64m","--entrypoint","/bin/cat",IMG,"/proc/meminfo"],12)
@@ -153,13 +155,20 @@ def guard(required_gib=3, reserve=35):
             cache = max(0, v.get("Cached", 0) - v.get("Shmem", 0))
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
-    check(free >= min(required_gib, 3)*GiB and free+cache >= required_gib*GiB,
+    check(free >= floor * GiB and free + cache >= required_gib * GiB,
           f"Wenig Host-RAM ({free/GiB:.1f} GiB frei, {cache/GiB:.1f} GiB Dateicache). Später fortsetzen.")
 
 
 def bind(host,target,ro=True):
     path=Path(host).resolve(strict=True)
     check("," not in str(path), "Docker-Pfad enthält ein Komma. Bitte einen anderen Projekt- oder Datenordner wählen.")
+    if not ro and os.name != "nt" and path.is_dir():
+        # Unter Linux mit sudo/root (UID 0) oder fremdem Image-UID braucht Container-User 'ade' Schreibrecht.
+        if hasattr(os, "getuid") and os.getuid() == 0:
+            with contextlib.suppress(OSError):
+                if (path.parent.stat().st_mode & 0o777) == 0o700:
+                    os.chmod(path.parent, 0o755)
+                os.chmod(path, 0o777)
     return ["--mount",f"type=bind,source={path},destination={target}"+(",readonly" if ro else "")]
 
 
