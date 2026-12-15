@@ -753,7 +753,7 @@ def render_html(ref_data, mode_series, demo_data, local_runs, mode_label="Vorabg
       <h2>5. Projektdateien &amp; Nachweise</h2>
     </div>
     <p class="links">{doc_links}</p>
-    <p class="hint">Diese Datei (<code>Ergebnisbericht.html</code>) wird von <code>01_Messlauf_Kurz_Demo.cmd</code>, <code>python ade.py demo</code>, <code>python ade.py bericht</code> und <code>python ade.py vergleich</code> automatisch aktualisiert und ist in <code>.gitignore</code> eingetragen.</p>
+    <p class="hint">Diese Datei (<code>Ergebnisbericht.html</code>) wird automatisch nach <code>01_Messlauf_Kurz_Demo.cmd</code>, <code>02_Messlauf_Vollstaendig_Lang.cmd</code>, <code>python ade.py demo</code>, <code>python ade.py bericht</code> und <code>python ade.py vergleich</code> aktualisiert und ist in <code>.gitignore</code> eingetragen.</p>
   </section>
 </main>
 

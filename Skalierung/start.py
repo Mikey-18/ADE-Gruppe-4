@@ -246,6 +246,13 @@ def measure(opts):
         save(out/"ergebnis.json",result)
         status("Bestanden",profilzeilen=result["profile_rows"],sha256=result["sha256"])
         print(out/"ergebnis.json",flush=True)
+        if RESULT==ROOT/"Ergebnisse":
+            try:
+                from bericht import generate as generate_report
+                html_path=generate_report(base_root=ROOT,mode_label=f"Messlauf abgeschlossen ({key} / {variant} / Runde {repeat})")
+                print("HTML-Ergebnisbericht aktualisiert:",html_path,flush=True)
+            except Exception as exc:
+                print("Hinweis: HTML-Ergebnisbericht konnte nicht aktualisiert werden:",exc,flush=True)
     except Pause as reason:
         status("Pausiert",grund=str(reason))
         print("Denselben Befehl für die Fortsetzung erneut starten.")
