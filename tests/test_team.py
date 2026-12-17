@@ -70,6 +70,18 @@ class Team(unittest.TestCase):
         with patch("basis.server",return_value={"vcpus":2,"ram_B":int(3.75*quellen.GiB),"docker":"29","kernel":"linux","arch":"x86_64"}), \
                 patch("basis.resolve_image",return_value="sha256:test"):
             self.assertEqual(basis.environment()["image"],"sha256:test")
+        with tempfile.TemporaryDirectory() as td:
+            fake_bin = Path(td)
+            exe = fake_bin / ("docker.exe" if os.name == "nt" else "docker")
+            exe.write_bytes(b"")
+            if os.name != "nt":
+                os.chmod(exe, 0o755)
+            with patch.dict(os.environ, {"PATH": ""}, clear=False), \
+                    patch("basis._docker_search_dirs", return_value=[str(fake_bin)]):
+                found = basis.find_docker()
+                self.assertIsNotNone(found)
+                self.assertEqual(Path(found).resolve(), exe.resolve())
+                self.assertIn(str(fake_bin), os.environ["PATH"])
         with self.assertRaises(ValueError):
             basis.require_budget({"vcpus":2,"ram_B":4*quellen.GiB},"verteilt")
         with patch("basis.disk_free",return_value=34*quellen.GiB),self.assertRaises(ValueError):

@@ -24,18 +24,94 @@ def command(argv, timeout=60):
     return subprocess.check_output(argv, encoding="utf-8", errors="replace", timeout=timeout).strip()
 
 
-def _inspect_endpoint():
+def _docker_search_dirs():
+    dirs = []
+    if os.name == "nt":
+        try:
+            import winreg
+            for hive, subkey in (
+                (winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"),
+                (winreg.HKEY_CURRENT_USER, r"Environment"),
+            ):
+                try:
+                    with winreg.OpenKey(hive, subkey) as key:
+                        raw_path, _ = winreg.QueryValueEx(key, "Path")
+                    for entry in raw_path.split(";"):
+                        expanded = os.path.expandvars(entry.strip().strip('"'))
+                        if expanded and "docker" in expanded.lower():
+                            dirs.append(expanded)
+                except OSError:
+                    pass
+        except ImportError:
+            pass
+        for env_var, tail in (
+            ("ProgramFiles", Path("Docker") / "Docker" / "resources" / "bin"),
+            ("ProgramFiles(x86)", Path("Docker") / "Docker" / "resources" / "bin"),
+            ("LOCALAPPDATA", Path("Programs") / "Docker" / "Docker" / "resources" / "bin"),
+            ("ProgramData", Path("DockerDesktop") / "version-bin"),
+        ):
+            base_dir = os.environ.get(env_var)
+            if base_dir:
+                dirs.append(str(Path(base_dir) / tail))
+        dirs.append(r"C:\Program Files\Docker\Docker\resources\bin")
+    elif sys.platform == "darwin":
+        dirs.extend([
+            "/Applications/Docker.app/Contents/Resources/bin",
+            "/usr/local/bin",
+            "/opt/homebrew/bin",
+            str(Path.home() / ".docker" / "bin"),
+        ])
+    else:
+        dirs.extend(["/usr/local/bin", "/usr/bin", "/snap/bin"])
+    seen = set()
+    result = []
+    for d in dirs:
+        norm = os.path.normcase(os.path.normpath(d))
+        if norm not in seen and Path(d).is_dir():
+            seen.add(norm)
+            result.append(d)
+    return result
+
+
+def find_docker():
+    found = shutil.which("docker")
+    if found:
+        return found
+    extra = _docker_search_dirs()
+    if not extra:
+        return None
+    found = shutil.which("docker", path=os.pathsep.join(extra))
+    if not found:
+        return None
+    docker_dir = str(Path(found).parent)
+    current = os.environ.get("PATH", "")
+    parts = [p for p in current.split(os.pathsep) if p]
+    norm_parts = {os.path.normcase(os.path.normpath(p)) for p in parts}
+    prepend = [d for d in [docker_dir, *extra] if os.path.normcase(os.path.normpath(d)) not in norm_parts]
+    if prepend:
+        os.environ["PATH"] = os.pathsep.join(prepend + parts)
+    return found
+
+
+def _inspect_endpoint(quiet=False):
     if os.environ.get("DOCKER_HOST") and not CONTEXT:
         return os.environ["DOCKER_HOST"]
-    return command(DOCKER + ["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"])
+    kwargs = {"stderr": subprocess.DEVNULL} if quiet else {}
+    return subprocess.check_output(
+        DOCKER + ["context", "inspect", "--format", "{{.Endpoints.docker.Host}}"],
+        encoding="utf-8", errors="replace", timeout=60, **kwargs,
+    ).strip()
 
 
 def server(start=False, require_amd64=False):
     global CONTEXT
-    if not shutil.which("docker"):
-        raise RuntimeError("Docker fehlt. Benötigt werden Docker Desktop mit Linux-Containern oder Docker Engine.")
+    if not find_docker():
+        raise RuntimeError(
+            "Docker fehlt. Benötigt werden Docker Desktop mit Linux-Containern oder Docker Engine. "
+            "(Falls Docker Desktop gerade erst installiert wurde, bitte Docker Desktop einmal öffnen oder Windows neu anmelden.)"
+        )
     try:
-        endpoint = _inspect_endpoint()
+        endpoint = _inspect_endpoint(quiet=bool(not os.environ.get("ADE_DOCKER_CONTEXT") and CONTEXT))
     except (subprocess.SubprocessError, OSError):
         if not os.environ.get("ADE_DOCKER_CONTEXT") and CONTEXT:
             CONTEXT = ""
@@ -56,8 +132,13 @@ def server(start=False, require_amd64=False):
             except (subprocess.SubprocessError, OSError) as start_exc:
                 raise RuntimeError(
                     "Docker Desktop konnte nicht automatisch gestartet werden. "
-                    "Bitte Docker Desktop manuell starten, kurz warten und den Befehl erneut ausführen."
+                    "Bei einer Erstinstallation bitte Docker Desktop einmal manuell öffnen, Lizenzbedingungen akzeptieren "
+                    "(Anmeldung kann übersprungen werden), ggf. nach WSL-2-Aktivierung Windows neu starten, "
+                    "kurz warten bis 'Engine running' angezeigt wird und den Befehl erneut ausführen."
                 ) from start_exc
+            if not os.environ.get("ADE_DOCKER_CONTEXT") and not CONTEXT:
+                CONTEXT = "desktop-linux"
+                DOCKER[:] = ["docker", "--context", CONTEXT]
             print("Warte auf Docker Linux-Engine ...", flush=True)
             deadline = time.monotonic() + 90
             while time.monotonic() < deadline:
@@ -67,7 +148,8 @@ def server(start=False, require_amd64=False):
                     time.sleep(3)
         raise RuntimeError(
             "Docker läuft nicht oder die Linux-Engine ist noch nicht bereit. "
-            "Bitte Docker Desktop öffnen (ggf. Hinweise/WSL-2-Status prüfen) und den Befehl wiederholen."
+            "Bitte Docker Desktop öffnen (bei Erstinstallation Lizenzbedingungen bestätigen und kurz auf 'Engine running' warten) "
+            "und den Befehl wiederholen."
         ) from exc
     ver, kernel, cores, mem, platform, arch = version.split("|")
     check(platform == "linux",
@@ -85,6 +167,7 @@ def server(start=False, require_amd64=False):
 
 
 def resolve_image(ref):
+    find_docker()
     check(bool(ref) and not ref.startswith("-") and not any(c.isspace() for c in ref), "Image-Bezeichnung prüfen.")
     try:
         return subprocess.check_output(

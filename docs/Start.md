@@ -97,7 +97,7 @@ Für vollständig netzunabhängige Docker-Builds (Referenzaufbau auf x86-64) unt
 | Beobachtung | Lösung |
 |---|---|
 | `python` wird unter Windows/Linux nicht gefunden | Windows: `py -3 ade.py demo` oder `.\01_Messlauf_Kurz_Demo.cmd`. Linux/macOS: `python3 ade.py demo` oder `./01_messlauf_kurz_demo.sh`. |
-| Docker ist nicht erreichbar | Docker Desktop öffnen, auf **Linux-Container** achten, kurz warten bis die Engine bereit ist, dann Befehl wiederholen. |
+| Docker ist nicht erreichbar / Erstinstallation | Nach der erstmaligen Installation Docker Desktop einmal manuell öffnen, Lizenzbedingungen akzeptieren (*Continue without signing in* genügt), ggf. nach WSL-2-Aktivierung Windows neu starten, auf **Linux-Container** und *Engine running* warten und Befehl wiederholen. |
 | `verteilt` meldet zu wenig vCPU/RAM | In Docker Desktop unter *Settings → Resources* (bzw. `.wslconfig`) mindestens 8 vCPU / 12 GiB zuweisen – oder im Modus `sparsam` testen (`python ade.py demo`). |
 | Ordner kann nicht eingebunden werden | Lokales beschreibbares Verzeichnis ohne Komma im Pfad wählen; Pfade mit Leerzeichen in Anführungszeichen setzen. |
 | Speicherprüfung stoppt einen großen Messlauf (`lauf`) | Mindestens 35 GiB freien Platz auf dem Datenlaufwerk sicherstellen (oder `--rollierend` für `monat`/`jahr` nutzen) und mit demselben Befehl fortsetzen. |

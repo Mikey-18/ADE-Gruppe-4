@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from basis import TAG, require_budget, resolve_image, server
+from basis import TAG, find_docker, require_budget, resolve_image, server
 from bericht import generate as generate_report, open_report
 from dockerjobs import BUDGETS
 from nachpruefen import inspect
@@ -50,9 +50,10 @@ def print_reference_summary():
 
 
 def ensure_docker_ready(extra_env, variant="sparsam"):
-    if not shutil.which("docker"):
+    if not find_docker():
         raise RuntimeError(
             "Docker wurde nicht gefunden. Bitte Docker Desktop (Windows/macOS) oder Docker Engine (Linux) installieren.\n"
+            "Hinweis bei Erstinstallation: Falls Docker Desktop gerade erst installiert wurde, Docker Desktop einmal öffnen (bzw. Windows neu anmelden).\n"
             "Tipp: Für die reine Offline-Prüfung ohne Docker genügt: python ade.py demo --ohne-docker"
         )
     machine = server(start=True)
